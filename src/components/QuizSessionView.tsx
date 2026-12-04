@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { ArrowLeft, BrainCircuit, Flame, Shuffle, Star, Trophy } from 'lucide-react';
+import { BrainCircuit, Flame, Shuffle, Star, Trophy, X } from 'lucide-react';
 import type { AdaptiveDeckResult, Question } from '../types/game';
 import { QuestionStage } from './QuestionStage';
 
 interface QuizSessionViewProps {
   title: string;
-  subtitle: string;
   questions: Question[];
   adaptiveMeta?: Omit<AdaptiveDeckResult, 'questions'>;
   onRecordAnswer: (question: Question, isCorrect: boolean, currentStreak: number) => void;
@@ -17,7 +16,6 @@ interface QuizSessionViewProps {
 
 export function QuizSessionView({
   title,
-  subtitle,
   questions,
   adaptiveMeta,
   onRecordAnswer,
@@ -34,17 +32,19 @@ export function QuizSessionView({
 
   if (questions.length === 0) {
     return (
-      <div className="container">
-        <div className="summary-card">
-          <Trophy size={42} color="var(--accent-emerald)" style={{ marginInline: 'auto' }} aria-hidden="true" />
-          <h1>¡Banco de fallos limpio!</h1>
-          <p className="hero-panel__lead" style={{ marginInline: 'auto' }}>
-            No tienes ninguna pregunta pendiente de repaso. Cada vez que falles un reto en cualquier módulo o en el
-            contrarreloj, aparecerá aquí automáticamente para reforzarlo.
-          </p>
-          <button type="button" className="btn btn--primary" onClick={onExit}>
-            Volver al Mapa de Planta
-          </button>
+      <div className="play-shell">
+        <div className="container--narrow">
+          <div className="celebration-card">
+            <Trophy size={48} color="var(--green)" style={{ marginInline: 'auto', marginBlockEnd: '0.75rem' }} aria-hidden="true" />
+            <h1 style={{ margin: '0 0 0.5rem' }}>¡Cero fallos pendientes!</h1>
+            <p style={{ color: 'var(--text-secondary)', margin: '0 0 1.4rem' }}>
+              Has limpiado por completo tu lista de repaso. Cada vez que falles una pregunta en cualquier módulo,
+              aparecerá aquí para reforzarla.
+            </p>
+            <button type="button" className="btn-3d btn-3d--primary" onClick={onExit}>
+              Volver a la Ruta
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -78,106 +78,105 @@ export function QuizSessionView({
     const pct = Math.round((correctCount / questions.length) * 100);
     const stars: 0 | 1 | 2 | 3 = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
     return (
-      <div className="container">
-        <section className="summary-card" aria-labelledby="summary-heading">
-          <div className="summary-stars" aria-label={`${stars} de 3 estrellas`}>
-            {[1, 2, 3].map((n) => (
-              <Star key={n} size={36} fill={stars >= n ? 'currentColor' : 'none'} aria-hidden="true" />
-            ))}
-          </div>
-          <span className="eyebrow">Informe de Turno · {title}</span>
-          <h1 id="summary-heading">
-            {pct >= 90
-              ? '¡Dominio de Planta!'
-              : pct >= 70
-                ? '¡Buen diagnóstico técnico!'
-                : pct >= 50
-                  ? 'Tanda superada · Motor adaptativo actualizado'
-                  : 'Puntos débiles detectados para tu próxima tanda'}
-          </h1>
-          <p className="summary-score">{pct}%</p>
-          <p className="hero-panel__lead" style={{ marginInline: 'auto' }}>
-            Has acertado <strong>{correctCount}</strong> de <strong>{questions.length}</strong> retos · Mejor racha:{' '}
-            <strong>{bestSessionStreak}</strong>. Tu perfil de competencias ya se ha actualizado para personalizar la
-            siguiente tanda.
-          </p>
-          <div className="hero-actions" style={{ justifyContent: 'center' }}>
-            {onPlayNewSet && (
-              <button type="button" className="btn btn--primary" onClick={onPlayNewSet}>
-                <Shuffle size={16} aria-hidden="true" />
-                Siguiente tanda (10 retos distintos)
+      <div className="play-shell">
+        <div className="container--narrow">
+          <section className="celebration-card" aria-labelledby="summary-heading">
+            <div className="celebration-stars" aria-label={`${stars} de 3 estrellas`}>
+              {[1, 2, 3].map((n) => (
+                <Star key={n} size={40} fill={stars >= n ? 'currentColor' : 'none'} aria-hidden="true" />
+              ))}
+            </div>
+            <span className="spotlight-pill">{title}</span>
+            <h1 id="summary-heading" style={{ margin: '0.25rem 0 0' }}>
+              {pct >= 90
+                ? '¡Nivel dominado!'
+                : pct >= 70
+                  ? '¡Muy buen trabajo!'
+                  : pct >= 50
+                    ? 'Tanda completada'
+                    : '¡Buen calentamiento!'}
+            </h1>
+            <p className="celebration-score">{pct}%</p>
+            <p style={{ color: 'var(--text-secondary)', margin: '0 0 1.5rem' }}>
+              Aciertos: <strong>{correctCount}/{questions.length}</strong> · Mejor racha: <strong>{bestSessionStreak}</strong>.
+              Tu mapa de competencias ya se ha actualizado.
+            </p>
+            <div className="spotlight-actions" style={{ justifyContent: 'center' }}>
+              {onPlayNewSet && (
+                <button type="button" className="btn-3d btn-3d--green" onClick={onPlayNewSet}>
+                  <Shuffle size={17} aria-hidden="true" />
+                  Siguiente tanda (10 retos nuevos)
+                </button>
+              )}
+              <button type="button" className="btn-3d btn-3d--neutral" onClick={onExit}>
+                Volver a la Ruta
               </button>
-            )}
-            <button type="button" className="btn btn--secondary" onClick={onExit}>
-              Volver al Mapa
-            </button>
-          </div>
-        </section>
+            </div>
+          </section>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="container stage-shell">
-      <div className="stage-topbar">
-        <div>
-          <button type="button" className="btn btn--ghost" onClick={onExit}>
-            <ArrowLeft size={16} aria-hidden="true" />
-            Mapa de Planta
+    <div className="play-shell">
+      <div className="play-topbar">
+        <div className="container--narrow play-topbar__inner">
+          <button
+            type="button"
+            className="round-icon-btn"
+            onClick={onExit}
+            aria-label="Salir de la sesión y volver a la ruta"
+          >
+            <X size={20} aria-hidden="true" />
           </button>
-        </div>
 
-        <div className="stage-metrics">
-          <span className="metric-pill">
-            Reto {index + 1} / {questions.length}
+          <div className="play-topbar__progress">
+            <div
+              className="progress-bar progress-bar--wide"
+              role="progressbar"
+              aria-label={`Progreso de ${title}`}
+              aria-valuenow={progressPct}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
+              <div className="progress-bar__fill" style={{ inlineSize: `${Math.max(progressPct, 4)}%` }} />
+            </div>
+          </div>
+
+          <span className="play-counter">
+            {index + 1}/{questions.length}
           </span>
-          <span className="metric-pill metric-pill--streak">
+
+          <span className="stat-pill stat-pill--streak" aria-label={`Racha actual: ${streak}`}>
             <Flame size={15} aria-hidden="true" />
-            Racha {streak}
+            {streak}
           </span>
         </div>
       </div>
 
-      <div style={{ marginBlockEnd: '1rem' }}>
-        <h1 style={{ margin: '0 0 0.25rem', fontSize: '1.25rem' }}>{title}</h1>
-        <p className="module-meta" style={{ margin: '0 0 0.55rem' }}>
-          {subtitle}
-        </p>
-
-        {adaptiveMeta && (
-          <div className="adaptive-banner">
+      <div className="container--narrow">
+        {adaptiveMeta && index === 0 && (
+          <div className="adaptive-chip">
             <BrainCircuit size={15} aria-hidden="true" />
             <span>
-              <strong>Selección Inteligente:</strong> {adaptiveMeta.freshCount} nuevas ·{' '}
-              {adaptiveMeta.reinforceCount} refuerzo adaptativo
+              Tanda inteligente: {adaptiveMeta.freshCount} nuevas · {adaptiveMeta.reinforceCount} de refuerzo
               {adaptiveMeta.targetedSkills.length > 0
-                ? ` (${adaptiveMeta.targetedSkills.slice(0, 3).join(', ')})`
+                ? ` (${adaptiveMeta.targetedSkills.slice(0, 2).join(', ')})`
                 : ''}
-              {adaptiveMeta.reviewCount > 0 ? ` · ${adaptiveMeta.reviewCount} consolidación` : ''}
             </span>
           </div>
         )}
 
-        <div
-          className="progress-track"
-          role="progressbar"
-          aria-label="Progreso de la tanda"
-          aria-valuenow={progressPct}
-          aria-valuemin={0}
-          aria-valuemax={100}
-        >
-          <div className="progress-fill" style={{ inlineSize: `${progressPct}%` }} />
-        </div>
+        <QuestionStage
+          key={currentQuestion.id}
+          question={currentQuestion}
+          onAnswered={handleAnswered}
+          onNext={handleNext}
+          isLast={index + 1 >= questions.length}
+          onOpenGlossary={onOpenGlossary}
+        />
       </div>
-
-      <QuestionStage
-        key={currentQuestion.id}
-        question={currentQuestion}
-        onAnswered={handleAnswered}
-        onNext={handleNext}
-        isLast={index + 1 >= questions.length}
-        onOpenGlossary={onOpenGlossary}
-      />
     </div>
   );
 }

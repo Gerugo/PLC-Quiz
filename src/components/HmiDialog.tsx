@@ -66,12 +66,12 @@ export function HmiDialog({ open, title, subtitle, onClose, children }: HmiDialo
       <div className="hmi-dialog__body">
         <div className="hmi-dialog__head">
           <div>
-            {subtitle && <span className="eyebrow">{subtitle}</span>}
+            {subtitle && <span className="spotlight-pill" style={{ marginBlockEnd: '0.45rem' }}>{subtitle}</span>}
             <h1 id={titleId}>{title}</h1>
           </div>
           <button
             type="button"
-            className="icon-btn"
+            className="round-icon-btn"
             aria-label="Cerrar ventana"
             onClick={() => dialogRef.current?.close()}
           >

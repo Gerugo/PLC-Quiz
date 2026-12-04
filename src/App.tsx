@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Trash2 } from 'lucide-react';
+import { ChallengesView } from './components/ChallengesView';
 import { DashboardView } from './components/DashboardView';
 import { EmergencyBlitzView } from './components/EmergencyBlitzView';
 import { EncyclopediaView } from './components/EncyclopediaView';
 import { HmiDialog } from './components/HmiDialog';
 import { HmiHeader } from './components/HmiHeader';
+import { ProgressView } from './components/ProgressView';
 import { QuizSessionView } from './components/QuizSessionView';
 import { ComponentVisual } from './components/visuals/ComponentVisual';
 import { ALL_QUESTIONS, MODULE_BY_ID, QUESTION_BY_ID } from './data/curriculum';
@@ -20,16 +22,24 @@ export function App() {
   const [activeGlossary, setActiveGlossary] = useState<GlossaryEntry | null>(null);
   const [infoOpen, setInfoOpen] = useState(false);
 
-  // Sync theme & localStorage
+  const isImmersivePlay =
+    view.name === 'play-module' ||
+    view.name === 'play-adaptive' ||
+    view.name === 'play-review' ||
+    view.name === 'play-emergency';
+
   useEffect(() => {
     document.documentElement.dataset.theme = progress.theme;
     saveProgress(progress);
   }, [progress]);
 
-  // Dynamic accessible page title per SPA view
   useEffect(() => {
     if (view.name === 'dashboard') {
-      document.title = 'Mapa de Planta | AutoQuiz Industrial';
+      document.title = 'Jugar · Ruta de Aprendizaje | AutoQuiz Industrial';
+    } else if (view.name === 'challenges') {
+      document.title = 'Retos y Contrarreloj | AutoQuiz Industrial';
+    } else if (view.name === 'progress') {
+      document.title = 'Mi Progreso | AutoQuiz Industrial';
     } else if (view.name === 'play-module') {
       const mod = MODULE_BY_ID[view.moduleId];
       document.title = `${mod?.title ?? 'Módulo'} | AutoQuiz Industrial`;
@@ -40,7 +50,7 @@ export function App() {
     } else if (view.name === 'play-emergency') {
       document.title = 'Parada de Emergencia (60s) | AutoQuiz Industrial';
     } else if (view.name === 'encyclopedia') {
-      document.title = 'Enciclopedia 3D Técnica | AutoQuiz Industrial';
+      document.title = 'Enciclopedia 3D | AutoQuiz Industrial';
     }
   }, [view]);
 
@@ -87,7 +97,6 @@ export function App() {
           lastCorrect: isCorrect,
         };
 
-        // Keep rolling window of last 30 distinct-ish question IDs to avoid immediate repetition
         const recentNext = [...prev.recentQuestionIds.filter((id) => id !== question.id), question.id].slice(-30);
 
         return {
@@ -143,7 +152,6 @@ export function App() {
     [progress.soundEnabled]
   );
 
-  // Snapshot adaptive module deck ONLY when entering a module or requesting a new nonce
   const moduleSessionNonce = view.name === 'play-module' ? `${view.moduleId}:${view.sessionNonce}` : '';
   const moduleDeck = useMemo(() => {
     if (view.name !== 'play-module') return null;
@@ -153,7 +161,6 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [moduleSessionNonce]);
 
-  // Snapshot cross-module Smart Adaptive Workout deck
   const adaptiveSessionNonce = view.name === 'play-adaptive' ? view.sessionNonce : 0;
   const adaptiveDeck = useMemo(() => {
     if (view.name !== 'play-adaptive') return null;
@@ -161,7 +168,6 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [adaptiveSessionNonce]);
 
-  // Snapshot review queue when entering review view
   const reviewSessionNonce = view.name === 'play-review' ? view.sessionNonce : 0;
   const reviewQuestions = useMemo(
     () =>
@@ -178,19 +184,21 @@ export function App() {
   }, []);
 
   return (
-    <div className="app-shell">
-      <HmiHeader
-        view={view}
-        progress={progress}
-        onNavigate={handleNavigate}
-        onToggleSound={() => setProgress((p) => ({ ...p, soundEnabled: !p.soundEnabled }))}
-        onToggleTheme={() =>
-          setProgress((p) => ({ ...p, theme: p.theme === 'dark' ? 'light' : 'dark' }))
-        }
-        onOpenInfo={() => setInfoOpen(true)}
-      />
+    <div className={`app-shell ${isImmersivePlay ? 'app-shell--immersive' : ''}`}>
+      {!isImmersivePlay && (
+        <HmiHeader
+          view={view}
+          progress={progress}
+          onNavigate={handleNavigate}
+          onToggleSound={() => setProgress((p) => ({ ...p, soundEnabled: !p.soundEnabled }))}
+          onToggleTheme={() =>
+            setProgress((p) => ({ ...p, theme: p.theme === 'dark' ? 'light' : 'dark' }))
+          }
+          onOpenInfo={() => setInfoOpen(true)}
+        />
+      )}
 
-      <main id="main-content" className="main-area" tabIndex={-1}>
+      <main id="main-content" className={isImmersivePlay ? '' : 'main-area'} tabIndex={-1}>
         {view.name === 'dashboard' && (
           <DashboardView
             progress={progress}
@@ -199,14 +207,21 @@ export function App() {
           />
         )}
 
+        {view.name === 'challenges' && (
+          <ChallengesView progress={progress} onNavigate={handleNavigate} />
+        )}
+
+        {view.name === 'progress' && (
+          <ProgressView progress={progress} onNavigate={handleNavigate} />
+        )}
+
         {view.name === 'play-module' && moduleDeck && (() => {
           const mod = MODULE_BY_ID[view.moduleId];
           if (!mod) return null;
           return (
             <QuizSessionView
               key={`${mod.id}-${view.sessionNonce}`}
-              title={`${mod.code} · ${mod.title}`}
-              subtitle={`Banco de ${mod.questions.length} retos · Tanda dinámica adaptativa de ${moduleDeck.questions.length}`}
+              title={mod.title}
               questions={moduleDeck.questions}
               adaptiveMeta={{
                 freshCount: moduleDeck.freshCount,
@@ -233,7 +248,6 @@ export function App() {
           <QuizSessionView
             key={`adaptive-${view.sessionNonce}`}
             title="Plan IA · Educación Inteligente"
-            subtitle="Sesión transversal diseñada automáticamente según tus competencias más débiles y temas por explorar."
             questions={adaptiveDeck.questions}
             adaptiveMeta={{
               freshCount: adaptiveDeck.freshCount,
@@ -257,12 +271,11 @@ export function App() {
         {view.name === 'play-review' && (
           <QuizSessionView
             key={`review-${view.sessionNonce}`}
-            title="Repaso Inteligente de Fallos"
-            subtitle="Al acertar aquí un reto que fallaste antes, se elimina automáticamente de tu lista de pendientes."
+            title="Repaso de Fallos"
             questions={reviewQuestions}
             onRecordAnswer={handleRecordAnswer}
             onCompleteSession={() => playHmiSound('complete', progress.soundEnabled)}
-            onExit={() => handleNavigate({ name: 'dashboard' })}
+            onExit={() => handleNavigate({ name: 'challenges' })}
             onOpenGlossary={openGlossaryById}
           />
         )}
@@ -272,7 +285,7 @@ export function App() {
             bestScore={progress.emergencyBestScore}
             onRecordAnswer={handleRecordAnswer}
             onFinishBlitz={handleFinishBlitz}
-            onExit={() => handleNavigate({ name: 'dashboard' })}
+            onExit={() => handleNavigate({ name: 'challenges' })}
           />
         )}
 
@@ -284,14 +297,16 @@ export function App() {
         )}
       </main>
 
-      <footer className="hmi-footer">
-        <div className="container hmi-footer__inner">
-          <span>
-            <strong>AutoQuiz Industrial v2.0</strong> · Entrenador Adaptativo de Automatización y Robótica
-          </span>
-          <span>114 retos Zona 1 · Ilustraciones 3D isométricas libres · Progreso local</span>
-        </div>
-      </footer>
+      {!isImmersivePlay && (
+        <footer className="app-footer">
+          <div className="container app-footer__inner">
+            <span>
+              <strong>AutoQuiz Industrial</strong> · Aprende Automatización y Robótica jugando
+            </span>
+            <span>114 retos adaptativos · Ilustraciones 3D · Progreso guardado en tu navegador</span>
+          </div>
+        </footer>
+      )}
 
       {/* Native <dialog> — Glossary Component Detail */}
       <HmiDialog
@@ -317,7 +332,7 @@ export function App() {
                 <dd>{activeGlossary.typicalUse}</dd>
               </div>
               <div className="spec-item">
-                <dt>Consejo práctico de taller</dt>
+                <dt>Truco de taller</dt>
                 <dd>{activeGlossary.workshopTip}</dd>
               </div>
             </dl>
@@ -325,49 +340,38 @@ export function App() {
         )}
       </HmiDialog>
 
-      {/* Native <dialog> — Project Info, Adaptive Engine & Reset Progress */}
+      {/* Native <dialog> — Info & Reset */}
       <HmiDialog
         open={infoOpen}
-        title="Acerca de AutoQuiz Industrial"
-        subtitle="v2.0 · Ilustraciones 3D + Educación Inteligente"
+        title="AutoQuiz Industrial"
+        subtitle="v3.0 · Aprendizaje Visual Adaptativo"
         onClose={() => setInfoOpen(false)}
       >
         <p style={{ marginTop: 0, color: 'var(--text-secondary)' }}>
-          Entrenador web educativo de código abierto para Automatización Industrial, PLCs, SCADA y Robótica.
-          Funciona 100 % en tu navegador (GitHub Pages) y guarda estadísticas y dominio de competencias en{' '}
-          <code>localStorage</code>.
+          Juego educativo abierto de Automatización Industrial y Robótica. Guarda tu progreso y tu perfil de competencias
+          en local sin necesidad de registro.
         </p>
 
         <dl className="spec-list">
           <div className="spec-item">
-            <dt>Motor de Educación Inteligente</dt>
+            <dt>Educación Inteligente ({ALL_QUESTIONS.length} retos)</dt>
             <dd>
-              Zona 1 reúne <strong>{ALL_QUESTIONS.length} retos únicos</strong> repartidos en 12 competencias técnicas.
-              Al repetir un tema, el algoritmo aplica enfriamiento anti-repetición, prioriza preguntas aún no vistas e
-              incide automáticamente en tus subtemas con menor dominio.
-            </dd>
-          </div>
-          <div className="spec-item">
-            <dt>Ilustraciones 3D y fotografías autorizadas</dt>
-            <dd>
-              Combina ilustraciones 3D isométricas originales y vectores 3D técnicos en estética unificada. Además,{' '}
-              <code>src/data/assetOverrides.ts</code> permite sustituir cualquier componente por fotografías reales si
-              un centro educativo autoriza su uso.
+              Cada tanda de 10 preguntas prioriza retos que aún no has visto y refuerza automáticamente los subtemas con
+              menor puntuación en <strong>Mi Progreso</strong>.
             </dd>
           </div>
           <div className="spec-item">
             <dt>Atajos de teclado</dt>
             <dd>
-              Pulsa <kbd>1</kbd>–<kbd>4</kbd> para responder rápido en preguntas tipo test y <kbd>Enter</kbd> para
-              avanzar al siguiente reto.
+              En partida pulsa <kbd>1</kbd>–<kbd>4</kbd> para responder rápido y <kbd>Enter</kbd> para continuar.
             </dd>
           </div>
         </dl>
 
-        <div style={{ marginBlockStart: '1.25rem', display: 'flex', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
+        <div style={{ marginBlockStart: '1.35rem', display: 'flex', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
           <button
             type="button"
-            className="btn btn--emergency"
+            className="btn-3d btn-3d--rose"
             onClick={() => {
               setProgress(resetProgress());
               setInfoOpen(false);
@@ -375,11 +379,11 @@ export function App() {
             }}
           >
             <Trash2 size={16} aria-hidden="true" />
-            Reiniciar progreso local
+            Reiniciar progreso
           </button>
 
-          <button type="button" className="btn btn--primary" onClick={() => setInfoOpen(false)}>
-            Entendido
+          <button type="button" className="btn-3d btn-3d--primary" onClick={() => setInfoOpen(false)}>
+            Listo
           </button>
         </div>
       </HmiDialog>

@@ -1,19 +1,18 @@
 import {
-  AlertTriangle,
+  Award,
   BookOpen,
-  BrainCircuit,
+  Compass,
   Cpu,
+  Flame,
   Info,
-  LayoutGrid,
   Moon,
-  RotateCcw,
   Sun,
+  Trophy,
   Volume2,
   VolumeX,
   Zap,
 } from 'lucide-react';
 import type { AppView, UserProgress } from '../types/game';
-import { GLOSSARY_ENTRIES } from '../data/glossary';
 
 interface HmiHeaderProps {
   view: AppView;
@@ -33,122 +32,108 @@ export function HmiHeader({
   onOpenInfo,
 }: HmiHeaderProps) {
   const wrongCount = progress.wrongQuestionIds.length;
-  const unlockedCount = progress.unlockedGlossaryIds.length;
 
   return (
-    <header className="hmi-header">
+    <header className="top-nav">
       <a href="#main-content" className="skip-link visually-hidden">
         Saltar al contenido principal
       </a>
-      <div className="container hmi-header__inner">
+      <div className="container top-nav__inner">
         <button
           type="button"
-          className="brand-btn"
+          className="brand-mark"
           onClick={() => onNavigate({ name: 'dashboard' })}
-          aria-label="Ir al Mapa de Planta de AutoQuiz Industrial"
+          aria-label="Inicio de AutoQuiz Industrial"
         >
-          <span className="brand-btn__icon" aria-hidden="true">
-            <Cpu size={20} />
+          <span className="brand-mark__badge" aria-hidden="true">
+            <Cpu size={21} />
           </span>
-          <span>
-            <span className="brand-btn__title">AutoQuiz Industrial</span>
-            <span className="brand-btn__status">
-              <span className="led-dot" aria-hidden="true" />
-              HMI v2.0 · EDUCACIÓN INTELIGENTE
-            </span>
-          </span>
+          <span className="brand-mark__name">AutoQuiz</span>
         </button>
 
-        <nav className="hmi-nav" aria-label="Principal">
+        <nav className="nav-tabs" aria-label="Principal">
           <button
             type="button"
-            className={`nav-pill ${view.name === 'dashboard' || view.name === 'play-module' ? 'nav-pill--active' : ''}`}
+            className={`nav-tab ${view.name === 'dashboard' ? 'nav-tab--active' : ''}`}
             onClick={() => onNavigate({ name: 'dashboard' })}
             aria-current={view.name === 'dashboard' ? 'page' : undefined}
           >
-            <LayoutGrid size={16} aria-hidden="true" />
-            <span>Mapa</span>
+            <Compass size={17} aria-hidden="true" />
+            <span>Jugar</span>
           </button>
 
           <button
             type="button"
-            className={`nav-pill nav-pill--smart ${view.name === 'play-adaptive' ? 'nav-pill--active' : ''}`}
-            onClick={() => onNavigate({ name: 'play-adaptive', sessionNonce: Date.now() })}
-            aria-current={view.name === 'play-adaptive' ? 'page' : undefined}
+            className={`nav-tab ${view.name === 'challenges' ? 'nav-tab--active' : ''}`}
+            onClick={() => onNavigate({ name: 'challenges' })}
+            aria-current={view.name === 'challenges' ? 'page' : undefined}
           >
-            <BrainCircuit size={16} aria-hidden="true" />
-            <span>Plan IA</span>
+            <Trophy size={17} aria-hidden="true" />
+            <span>Retos</span>
+            {wrongCount > 0 && (
+              <span className="nav-tab__dot" aria-label={`${wrongCount} fallos pendientes`}>
+                {wrongCount}
+              </span>
+            )}
           </button>
 
           <button
             type="button"
-            className={`nav-pill nav-pill--alert ${view.name === 'play-emergency' ? 'nav-pill--active' : ''}`}
-            onClick={() => onNavigate({ name: 'play-emergency' })}
-            aria-current={view.name === 'play-emergency' ? 'page' : undefined}
-          >
-            <AlertTriangle size={16} aria-hidden="true" />
-            <span>Contrarreloj</span>
-          </button>
-
-          <button
-            type="button"
-            className={`nav-pill ${view.name === 'play-review' ? 'nav-pill--active' : ''}`}
-            onClick={() => onNavigate({ name: 'play-review', sessionNonce: Date.now() })}
-            aria-current={view.name === 'play-review' ? 'page' : undefined}
-          >
-            <RotateCcw size={16} aria-hidden="true" />
-            <span>Fallos</span>
-            <span className={`nav-pill__badge ${wrongCount > 0 ? 'nav-pill__badge--warn' : ''}`}>
-              {wrongCount}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            className={`nav-pill ${view.name === 'encyclopedia' ? 'nav-pill--active' : ''}`}
+            className={`nav-tab ${view.name === 'encyclopedia' ? 'nav-tab--active' : ''}`}
             onClick={() => onNavigate({ name: 'encyclopedia' })}
             aria-current={view.name === 'encyclopedia' ? 'page' : undefined}
           >
-            <BookOpen size={16} aria-hidden="true" />
+            <BookOpen size={17} aria-hidden="true" />
             <span>Enciclopedia</span>
-            <span className="nav-pill__badge">
-              {unlockedCount}/{GLOSSARY_ENTRIES.length}
-            </span>
+          </button>
+
+          <button
+            type="button"
+            className={`nav-tab ${view.name === 'progress' ? 'nav-tab--active' : ''}`}
+            onClick={() => onNavigate({ name: 'progress' })}
+            aria-current={view.name === 'progress' ? 'page' : undefined}
+          >
+            <Award size={17} aria-hidden="true" />
+            <span>Mi Progreso</span>
           </button>
         </nav>
 
-        <div className="hmi-tools">
-          <span className="xp-chip" aria-label={`Experiencia acumulada: ${progress.xp} XP`}>
-            <Zap size={14} aria-hidden="true" />
-            {progress.xp} XP
+        <div className="nav-stats">
+          <span className="stat-pill stat-pill--streak" title="Mejor racha">
+            <Flame size={15} aria-hidden="true" />
+            {progress.bestStreak}
+          </span>
+          <span className="stat-pill stat-pill--xp" title="Puntos de experiencia">
+            <Zap size={15} aria-hidden="true" />
+            {progress.xp}
           </span>
 
           <button
             type="button"
-            className="icon-btn"
+            className="round-icon-btn"
             onClick={onToggleSound}
-            aria-label={progress.soundEnabled ? 'Silenciar efectos HMI' : 'Activar efectos HMI'}
+            aria-label={progress.soundEnabled ? 'Silenciar sonidos' : 'Activar sonidos'}
             aria-pressed={progress.soundEnabled}
           >
-            {progress.soundEnabled ? <Volume2 size={18} aria-hidden="true" /> : <VolumeX size={18} aria-hidden="true" />}
+            {progress.soundEnabled ? <Volume2 size={17} aria-hidden="true" /> : <VolumeX size={17} aria-hidden="true" />}
           </button>
 
           <button
             type="button"
-            className="icon-btn"
+            className="round-icon-btn"
             onClick={onToggleTheme}
-            aria-label={progress.theme === 'dark' ? 'Cambiar a tema claro Blueprint' : 'Cambiar a tema oscuro HMI'}
+            aria-label={progress.theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
           >
-            {progress.theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+            {progress.theme === 'dark' ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
           </button>
 
           <button
             type="button"
-            className="icon-btn"
+            className="round-icon-btn"
             onClick={onOpenInfo}
-            aria-label="Información del proyecto, imágenes y reinicio de progreso"
+            aria-label="Información y opciones"
           >
-            <Info size={18} aria-hidden="true" />
+            <Info size={17} aria-hidden="true" />
           </button>
         </div>
       </div>

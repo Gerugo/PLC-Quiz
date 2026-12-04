@@ -1,21 +1,8 @@
 import { useMemo } from 'react';
-import {
-  AlertTriangle,
-  BookOpen,
-  BrainCircuit,
-  Compass,
-  Lock,
-  Play,
-  RotateCcw,
-  ShieldCheck,
-  Sparkles,
-  Star,
-} from 'lucide-react';
-import { ALL_QUESTIONS, AVAILABLE_MODULES, MODULES, ZONES } from '../data/curriculum';
-import { GLOSSARY_ENTRIES } from '../data/glossary';
+import { BrainCircuit, Check, Lock, Play, Sparkles, Star } from 'lucide-react';
+import { AVAILABLE_MODULES, MODULES } from '../data/curriculum';
 import type { AppView, UserProgress } from '../types/game';
-import { computeSkillMastery, countExploredQuestions } from '../utils/adaptiveEngine';
-import { getOperatorRank } from '../utils/storage';
+import { countExploredQuestions } from '../utils/adaptiveEngine';
 import { ComponentVisual } from './visuals/ComponentVisual';
 
 interface DashboardViewProps {
@@ -25,29 +12,6 @@ interface DashboardViewProps {
 }
 
 export function DashboardView({ progress, onNavigate, onToggleFreeMode }: DashboardViewProps) {
-  const rank = getOperatorRank(progress.xp);
-  const accuracyPct =
-    progress.totalAnswered > 0
-      ? Math.round((progress.totalCorrect / progress.totalAnswered) * 100)
-      : 0;
-
-  const xpProgressPct = rank.nextXp
-    ? Math.min(100, Math.round(((progress.xp - rank.minXp) / (rank.nextXp - rank.minXp)) * 100))
-    : 100;
-
-  const skillMasteries = useMemo(
-    () => computeSkillMastery(ALL_QUESTIONS, progress),
-    [progress]
-  );
-
-  const totalExplored = useMemo(
-    () => countExploredQuestions(ALL_QUESTIONS, progress),
-    [progress]
-  );
-
-  const weakSkills = skillMasteries.filter((s) => s.status === 'weak');
-  const developingSkills = skillMasteries.filter((s) => s.status === 'developing');
-
   const isModuleUnlocked = (moduleId: string): boolean => {
     if (progress.freeMode) return true;
     const idx = AVAILABLE_MODULES.findIndex((m) => m.id === moduleId);
@@ -56,292 +20,180 @@ export function DashboardView({ progress, onNavigate, onToggleFreeMode }: Dashbo
     return (progress.moduleResults[prevId]?.bestScorePct ?? 0) >= 60;
   };
 
+  // Pick the best recommended module to highlight in the top spotlight card
+  const spotlightModule = useMemo(() => {
+    for (const mod of AVAILABLE_MODULES) {
+      const explored = countExploredQuestions(mod.questions, progress);
+      if (explored < mod.questions.length) return mod;
+    }
+    return AVAILABLE_MODULES[0];
+  }, [progress]);
+
+  const upcomingModules = MODULES.filter((m) => m.status === 'coming-soon');
+
   return (
     <div className="container">
-      <section className="hero-panel" aria-labelledby="hero-heading">
+      {/* Clean 1-click Play Spotlight */}
+      <section className="play-spotlight" aria-labelledby="spotlight-title">
         <div>
-          <span className="eyebrow">
-            <ShieldCheck size={15} aria-hidden="true" />
-            Entrenador Visual Adaptativo · {ALL_QUESTIONS.length} Retos en Zona 1
+          <span className="spotlight-pill">
+            <Sparkles size={14} aria-hidden="true" />
+            Siguiente paso recomendado · {spotlightModule.weekLabel}
           </span>
-          <h1 id="hero-heading">Aprende a leer la planta como un ingeniero de automatización</h1>
-          <p className="hero-panel__lead">
-            Ilustraciones técnicas 3D realistas, cuadro eléctrico interactivo por hotspots y un motor de{' '}
-            <strong>Educación Inteligente</strong> que selecciona preguntas distintas en cada partida y refuerza
-            automáticamente tus subtemas más débiles.
-          </p>
-          <div className="hero-actions">
+          <h1 id="spotlight-title">{spotlightModule.title}</h1>
+          <p>{spotlightModule.subtitle}</p>
+          <div className="spotlight-actions">
             <button
               type="button"
-              className="btn btn--primary"
+              className="btn-3d btn-3d--green"
               onClick={() =>
-                onNavigate({ name: 'play-adaptive', sessionNonce: Date.now() })
+                onNavigate({
+                  name: 'play-module',
+                  moduleId: spotlightModule.id,
+                  sessionNonce: Date.now(),
+                })
               }
             >
-              <BrainCircuit size={17} aria-hidden="true" />
-              Entrenamiento Inteligente (10 retos)
+              <Play size={18} aria-hidden="true" fill="currentColor" />
+              Jugar ahora (10 retos)
             </button>
+
             <button
               type="button"
-              className="btn btn--emergency"
-              onClick={() => onNavigate({ name: 'play-emergency' })}
+              className="btn-3d btn-3d--violet"
+              onClick={() => onNavigate({ name: 'play-adaptive', sessionNonce: Date.now() })}
             >
-              <AlertTriangle size={17} aria-hidden="true" />
-              Parada de Emergencia (60s)
-            </button>
-            <button
-              type="button"
-              className="btn btn--secondary"
-              onClick={() =>
-                onNavigate({ name: 'play-review', sessionNonce: Date.now() })
-              }
-            >
-              <RotateCcw size={17} aria-hidden="true" />
-              Repasar Fallos ({progress.wrongQuestionIds.length})
+              <BrainCircuit size={18} aria-hidden="true" />
+              Plan IA · Puntos débiles
             </button>
           </div>
         </div>
 
-        <aside className="telemetry-box" aria-label="Telemetría del operador">
-          <div>
-            <div className="rank-header">
-              <span className="rank-title">{rank.title}</span>
-              <span className="rank-code">{rank.code}</span>
-            </div>
-            <p className="module-meta" style={{ margin: '0.25rem 0 0.55rem' }}>
-              {rank.nextXp
-                ? `${progress.xp} / ${rank.nextXp} XP para el siguiente rango`
-                : `${progress.xp} XP · Rango máximo alcanzado`}
-            </p>
-            <div
-              className="progress-track"
-              role="progressbar"
-              aria-label="Progreso al siguiente rango de operador"
-              aria-valuenow={xpProgressPct}
-              aria-valuemin={0}
-              aria-valuemax={100}
-            >
-              <div className="progress-fill" style={{ inlineSize: `${xpProgressPct}%` }} />
-            </div>
-          </div>
-
-          <div className="kpi-grid">
-            <div className="kpi-card">
-              <span className="kpi-card__val">{accuracyPct}%</span>
-              <span className="kpi-card__label">Precisión</span>
-            </div>
-            <div className="kpi-card">
-              <span className="kpi-card__val">
-                {totalExplored}/{ALL_QUESTIONS.length}
-              </span>
-              <span className="kpi-card__label">Exploradas</span>
-            </div>
-            <div className="kpi-card">
-              <span className="kpi-card__val">
-                {progress.unlockedGlossaryIds.length}/{GLOSSARY_ENTRIES.length}
-              </span>
-              <span className="kpi-card__label">Enciclopedia</span>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            className="btn btn--ghost"
-            onClick={() => onNavigate({ name: 'encyclopedia' })}
-          >
-            <BookOpen size={16} aria-hidden="true" />
-            Explorar Enciclopedia 3D de Componentes
-          </button>
-        </aside>
+        <div className="spotlight-visual">
+          <ComponentVisual visualId={spotlightModule.visualId} label={spotlightModule.title} />
+        </div>
       </section>
 
-      {/* Intelligent Adaptive Mastery Analytics Panel */}
-      <section className="adaptive-panel" aria-labelledby="adaptive-heading">
-        <div className="adaptive-panel__head">
-          <div>
-            <span className="eyebrow" style={{ color: 'var(--accent-violet)' }}>
-              <Sparkles size={14} aria-hidden="true" />
-              Diagnóstico de Educación Inteligente
-            </span>
-            <h2 id="adaptive-heading" style={{ margin: 0, fontSize: '1.15rem' }}>
-              Mapa de Dominio por Competencias Técnicas
-            </h2>
+      {/* Clean Learning Path */}
+      <section aria-labelledby="path-heading">
+        <div className="path-section-head">
+          <h2 id="path-heading">Ruta de Aprendizaje · Zona 1</h2>
+          <div className="mode-switch" role="group" aria-label="Modo de acceso">
+            <button
+              type="button"
+              aria-pressed={progress.freeMode}
+              onClick={() => onToggleFreeMode(true)}
+            >
+              Acceso libre
+            </button>
+            <button
+              type="button"
+              aria-pressed={!progress.freeMode}
+              onClick={() => onToggleFreeMode(false)}
+            >
+              Por niveles
+            </button>
           </div>
-
-          <p className="module-meta" style={{ margin: 0 }}>
-            {weakSkills.length > 0
-              ? `Puntos débiles detectados: ${weakSkills.map((s) => s.skill.shortLabel).join(', ')}`
-              : developingSkills.length > 0
-                ? `En consolidación: ${developingSkills.map((s) => s.skill.shortLabel).join(', ')}`
-                : 'Completa retos para detectar tus puntos débiles y adaptar las sesiones'}
-          </p>
         </div>
 
-        <div className="skill-grid">
-          {skillMasteries.map((sm) => {
-            const statusText =
-              sm.status === 'new'
-                ? 'Sin evaluar'
-                : sm.status === 'weak'
-                  ? `Reforzar · ${sm.masteryPct}%`
-                  : sm.status === 'developing'
-                    ? `En progreso · ${sm.masteryPct}%`
-                    : `Dominado · ${sm.masteryPct}%`;
+        <div className="learning-path">
+          {AVAILABLE_MODULES.map((mod, idx) => {
+            const res = progress.moduleResults[mod.id];
+            const unlocked = isModuleUnlocked(mod.id);
+            const explored = countExploredQuestions(mod.questions, progress);
+            const pctExplored = Math.round((explored / mod.questions.length) * 100);
+            const completed = (res?.bestScorePct ?? 0) >= 70;
 
             return (
-              <div key={sm.skill.id} className={`skill-chip skill-chip--${sm.status}`}>
-                <div className="skill-chip__top">
-                  <span className="skill-chip__name">{sm.skill.shortLabel}</span>
-                  <span className="skill-chip__pct">{statusText}</span>
+              <article
+                key={mod.id}
+                className={`path-node ${!unlocked ? 'path-node--locked' : ''}`}
+              >
+                <div className="node-step">
+                  <div className={`node-circle ${completed ? 'node-circle--done' : ''}`}>
+                    {completed ? <Check size={24} strokeWidth={3} aria-hidden="true" /> : `0${idx + 1}`}
+                  </div>
+                  <div className="node-stars" aria-label={`${res?.stars ?? 0} de 3 estrellas`}>
+                    {[1, 2, 3].map((n) => (
+                      <Star
+                        key={n}
+                        size={15}
+                        aria-hidden="true"
+                        fill={(res?.stars ?? 0) >= n ? 'currentColor' : 'none'}
+                      />
+                    ))}
+                  </div>
                 </div>
-                <div className="skill-bar" aria-hidden="true">
-                  <div
-                    className={`skill-bar__fill skill-bar__fill--${sm.status}`}
-                    style={{ inlineSize: `${sm.masteryPct < 0 ? 6 : sm.masteryPct}%` }}
-                  />
+
+                <ComponentVisual visualId={mod.visualId} label={mod.title} compact />
+
+                <div className="node-body">
+                  <h3>{mod.title}</h3>
+                  <p>{mod.subtitle}</p>
+                  <div className="node-progress">
+                    <div
+                      className="progress-bar"
+                      role="progressbar"
+                      aria-label={`Preguntas exploradas en ${mod.title}`}
+                      aria-valuenow={pctExplored}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                    >
+                      <div
+                        className="progress-bar__fill progress-bar__fill--brand"
+                        style={{ inlineSize: `${Math.max(pctExplored, explored > 0 ? 6 : 0)}%` }}
+                      />
+                    </div>
+                    <span className="node-progress__label">
+                      {explored}/{mod.questions.length} retos
+                    </span>
+                  </div>
                 </div>
-              </div>
+
+                <div>
+                  {unlocked ? (
+                    <button
+                      type="button"
+                      className="btn-3d btn-3d--primary"
+                      onClick={() =>
+                        onNavigate({
+                          name: 'play-module',
+                          moduleId: mod.id,
+                          sessionNonce: Date.now(),
+                        })
+                      }
+                    >
+                      <Play size={16} aria-hidden="true" fill="currentColor" />
+                      {explored > 0 ? 'Nueva tanda' : 'Empezar'}
+                    </button>
+                  ) : (
+                    <button type="button" className="btn-3d btn-3d--neutral" disabled>
+                      <Lock size={16} aria-hidden="true" />
+                      Bloqueado
+                    </button>
+                  )}
+                </div>
+              </article>
             );
           })}
         </div>
       </section>
 
-      {/* Campaign vs Free mode toggle */}
-      <div className="mode-bar">
-        <div className="mode-bar__info">
-          <Compass size={18} aria-hidden="true" />
-          <span>
-            {progress.freeMode
-              ? 'Modo Libre activo: accede a cualquier tema y recibe tandas adaptativas de 10 preguntas distintas cada vez.'
-              : 'Modo Campaña activo: supera cada semana con ≥ 60% para desbloquear la siguiente.'}
-          </span>
-        </div>
-        <div className="segmented-toggle" role="group" aria-label="Modo de navegación del temario">
-          <button
-            type="button"
-            aria-pressed={progress.freeMode}
-            onClick={() => onToggleFreeMode(true)}
-          >
-            Modo Libre
-          </button>
-          <button
-            type="button"
-            aria-pressed={!progress.freeMode}
-            onClick={() => onToggleFreeMode(false)}
-          >
-            Modo Campaña
-          </button>
-        </div>
-      </div>
-
-      {/* Zones & Modules */}
-      {ZONES.map((zone) => {
-        const zoneModules = MODULES.filter((m) => m.zoneId === zone.id);
-        const isLiveZone = zoneModules.some((m) => m.status === 'available');
-
-        return (
-          <section key={zone.id} className="zone-section" aria-labelledby={`zone-${zone.id}`}>
-            <div className="zone-header">
-              <h2 id={`zone-${zone.id}`}>{zone.title}</h2>
-              <span className={`zone-period ${isLiveZone ? 'zone-period--live' : ''}`}>
-                {zone.period}
-              </span>
+      {/* Compact Upcoming Zones Preview */}
+      <section className="roadmap-strip" aria-labelledby="roadmap-title">
+        <h2 id="roadmap-title">Próximas Zonas del Temario</h2>
+        <p className="roadmap-strip__sub">
+          Conforme avances en la Doble Titulación se irán desbloqueando las siguientes zonas:
+        </p>
+        <div className="roadmap-pills">
+          {upcomingModules.map((mod) => (
+            <div key={mod.id} className="roadmap-item">
+              <span>{mod.weekLabel}</span>
+              <strong>{mod.title}</strong>
             </div>
-            <p className="zone-desc">{zone.description}</p>
-
-            <div className="module-grid">
-              {zoneModules.map((mod) => {
-                const res = progress.moduleResults[mod.id];
-                const unlocked = mod.status === 'available' && isModuleUnlocked(mod.id);
-                const isSoon = mod.status === 'coming-soon';
-                const exploredInMod = isSoon ? 0 : countExploredQuestions(mod.questions, progress);
-
-                return (
-                  <div key={mod.id} className="module-card-wrap">
-                    <article
-                      className={`module-card ${
-                        isSoon
-                          ? 'module-card--soon'
-                          : unlocked
-                            ? 'module-card--available'
-                            : 'module-card--locked'
-                      }`}
-                    >
-                      <div className="module-card__top">
-                        <span className="module-code">
-                          {mod.code} · {mod.weekLabel}
-                        </span>
-                        {!isSoon && (
-                          <span
-                            className="star-row"
-                            aria-label={`${res?.stars ?? 0} de 3 estrellas obtenidas`}
-                          >
-                            {[1, 2, 3].map((n) => (
-                              <Star
-                                key={n}
-                                size={16}
-                                aria-hidden="true"
-                                fill={(res?.stars ?? 0) >= n ? 'currentColor' : 'none'}
-                              />
-                            ))}
-                          </span>
-                        )}
-                      </div>
-
-                      <ComponentVisual visualId={mod.visualId} label={mod.title} compact />
-
-                      <div>
-                        <h3>{mod.title}</h3>
-                        <p className="module-card__sub">{mod.subtitle}</p>
-                      </div>
-
-                      <div className="topic-chips">
-                        {mod.syllabusTopics.map((topic) => (
-                          <span key={topic} className="topic-chip">
-                            {topic}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="module-card__footer">
-                        <span className="module-meta">
-                          {isSoon
-                            ? 'En hoja de ruta'
-                            : `Banco: ${exploredInMod}/${mod.questions.length} · Tandas de ${mod.sessionSize}`}
-                        </span>
-
-                        {isSoon ? (
-                          <span className="difficulty-badge">Próximamente</span>
-                        ) : unlocked ? (
-                          <button
-                            type="button"
-                            className="btn btn--primary"
-                            onClick={() =>
-                              onNavigate({
-                                name: 'play-module',
-                                moduleId: mod.id,
-                                sessionNonce: Date.now(),
-                              })
-                            }
-                          >
-                            <Play size={15} aria-hidden="true" />
-                            {res ? 'Nueva tanda' : 'Jugar'}
-                          </button>
-                        ) : (
-                          <button type="button" className="btn btn--ghost" disabled>
-                            <Lock size={15} aria-hidden="true" />
-                            Bloqueado
-                          </button>
-                        )}
-                      </div>
-                    </article>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        );
-      })}
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

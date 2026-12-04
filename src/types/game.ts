@@ -226,6 +226,8 @@ export interface AdaptiveDeckResult {
 
 export type AppView =
   | { name: 'dashboard' }
+  | { name: 'challenges' }
+  | { name: 'progress' }
   | { name: 'play-module'; moduleId: string; sessionNonce: number }
   | { name: 'play-adaptive'; sessionNonce: number }
   | { name: 'play-review'; sessionNonce: number }

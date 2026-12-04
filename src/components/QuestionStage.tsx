@@ -61,7 +61,6 @@ export function QuestionStage({
   const [locked, setLocked] = useState(false);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
 
-  // Visual quiz shuffled options
   const shuffledOptions = useMemo(() => {
     if (question.type !== 'visual-quiz') return [];
     const indexed = question.options.map((text, originalIdx) => ({ text, originalIdx }));
@@ -71,7 +70,6 @@ export function QuestionStage({
   const [selectedVisualIdx, setSelectedVisualIdx] = useState<number | null>(null);
   const [selectedHotspot, setSelectedHotspot] = useState<CabinetHotspotId | null>(null);
 
-  // Match pairs state
   const shuffledRightPairs = useMemo(() => {
     if (question.type !== 'match-pairs') return [];
     return shuffleArray(question.pairs);
@@ -79,7 +77,6 @@ export function QuestionStage({
   const [activeLeftId, setActiveLeftId] = useState<string | null>(null);
   const [pairMap, setPairMap] = useState<Record<string, string>>({});
 
-  // Sequence order state
   const [orderedSteps, setOrderedSteps] = useState(() =>
     question.type === 'sequence-order' ? shuffleGuaranteedDifferent(question.steps) : []
   );
@@ -91,14 +88,12 @@ export function QuestionStage({
     onAnswered(correct);
   };
 
-  // Auto-advance for Emergency blitz mode if configured
   useEffect(() => {
     if (!locked || !autoAdvanceMs) return;
     const t = window.setTimeout(() => onNext(), autoAdvanceMs);
     return () => window.clearTimeout(t);
   }, [locked, autoAdvanceMs, onNext]);
 
-  // Keyboard shortcuts: 1-4 for visual quiz options, Enter for Next when answered
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
@@ -137,7 +132,6 @@ export function QuestionStage({
     if (locked || !activeLeftId) return;
     setPairMap((prev) => {
       const next = { ...prev };
-      // Remove any existing left paired to this right
       for (const [k, v] of Object.entries(next)) {
         if (v === rightPairId) delete next[k];
       }
@@ -170,23 +164,23 @@ export function QuestionStage({
 
   const difficultyLabel =
     question.difficulty === 'basico'
-      ? 'Nivel Básico'
+      ? 'Básico'
       : question.difficulty === 'medio'
-        ? 'Nivel Intermedio'
-        : 'Caso de Taller';
+        ? 'Intermedio'
+        : 'Taller';
 
   const keys = ['A', 'B', 'C', 'D'];
 
   return (
-    <article className="question-card" aria-labelledby="question-heading">
-      <div className="question-meta">
+    <article className="question-sheet" aria-labelledby="question-heading">
+      <div className="question-sheet__meta">
         <span className="question-tag">{question.tag}</span>
-        <span className="difficulty-badge">{difficultyLabel}</span>
+        <span className="difficulty-pill">{difficultyLabel}</span>
       </div>
 
-      <h2 id="question-heading" className="question-prompt">
+      <h1 id="question-heading" className="question-prompt">
         {question.prompt}
-      </h2>
+      </h1>
 
       {/* 1. VISUAL QUIZ */}
       {question.type === 'visual-quiz' && (
@@ -220,13 +214,13 @@ export function QuestionStage({
                   <span className="option-btn__text">{opt.text}</span>
                   {locked && isRightOpt && (
                     <span className="option-btn__state">
-                      <CheckCircle2 size={17} aria-hidden="true" />
+                      <CheckCircle2 size={18} aria-hidden="true" />
                       CORRECTA
                     </span>
                   )}
                   {locked && isPicked && !isRightOpt && (
                     <span className="option-btn__state">
-                      <XCircle size={17} aria-hidden="true" />
+                      <XCircle size={18} aria-hidden="true" />
                       TU ELECCIÓN
                     </span>
                   )}
@@ -256,12 +250,12 @@ export function QuestionStage({
               <ComponentVisual visualId={question.visualId} label={question.prompt} compact />
             </div>
           )}
-          <p className="sequence-hint">
-            Selecciona un elemento de la izquierda y después haz clic en su pareja correspondiente de la derecha.
+          <p className="instruction-hint">
+            Toca un elemento de la izquierda y después su pareja correcta de la derecha.
           </p>
           <div className="match-grid">
             <div>
-              <h3 className="match-col__title">{question.leftHeading}</h3>
+              <h2 className="match-col__title">{question.leftHeading}</h2>
               <div className="match-list">
                 {question.pairs.map((pair, idx) => {
                   const pairedRight = pairMap[pair.id];
@@ -298,7 +292,7 @@ export function QuestionStage({
             </div>
 
             <div>
-              <h3 className="match-col__title">{question.rightHeading}</h3>
+              <h2 className="match-col__title">{question.rightHeading}</h2>
               <div className="match-list">
                 {shuffledRightPairs.map((pair) => {
                   const pairedLeftEntry = Object.entries(pairMap).find(([, r]) => r === pair.id);
@@ -341,11 +335,11 @@ export function QuestionStage({
           {!locked && (
             <button
               type="button"
-              className="btn btn--primary"
+              className="btn-3d btn-3d--green"
               disabled={Object.keys(pairMap).length < question.pairs.length}
               onClick={() => handleCheckPairs(question)}
             >
-              Verificar Emparejamiento ({Object.keys(pairMap).length}/{question.pairs.length})
+              Comprobar parejas ({Object.keys(pairMap).length}/{question.pairs.length})
             </button>
           )}
         </>
@@ -359,7 +353,7 @@ export function QuestionStage({
               <ComponentVisual visualId={question.visualId} label={question.prompt} compact />
             </div>
           )}
-          <p className="sequence-hint">{question.directionHint}</p>
+          <p className="instruction-hint">{question.directionHint}</p>
           <ol className="sequence-list">
             {orderedSteps.map((step, idx) => {
               const isRightPos = locked && question.steps[idx].id === step.id;
@@ -387,7 +381,7 @@ export function QuestionStage({
                         aria-label={`Subir "${step.label}"`}
                         onClick={() => moveStep(idx, -1)}
                       >
-                        <ArrowUp size={16} aria-hidden="true" />
+                        <ArrowUp size={17} aria-hidden="true" />
                       </button>
                       <button
                         type="button"
@@ -396,7 +390,7 @@ export function QuestionStage({
                         aria-label={`Bajar "${step.label}"`}
                         onClick={() => moveStep(idx, 1)}
                       >
-                        <ArrowDown size={16} aria-hidden="true" />
+                        <ArrowDown size={17} aria-hidden="true" />
                       </button>
                     </div>
                   )}
@@ -416,32 +410,32 @@ export function QuestionStage({
           {!locked && (
             <button
               type="button"
-              className="btn btn--primary"
+              className="btn-3d btn-3d--green"
               onClick={() => handleCheckSequence(question)}
             >
-              Comprobar Orden
+              Comprobar orden
             </button>
           )}
         </>
       )}
 
-      {/* FEEDBACK DRAWER */}
+      {/* PLAYFUL FEEDBACK BANNER */}
       {locked && isCorrect !== null && (
         <div
-          className={`feedback-panel ${isCorrect ? 'feedback-panel--correct' : 'feedback-panel--wrong'}`}
+          className={`feedback-banner ${isCorrect ? 'feedback-banner--correct' : 'feedback-banner--wrong'}`}
           role="status"
           aria-live="polite"
         >
-          <div className="feedback-panel__head">
+          <div className="feedback-banner__title">
             {isCorrect ? (
               <>
-                <CheckCircle2 size={20} aria-hidden="true" />
-                <span>¡CORRECTO! · +25 XP</span>
+                <CheckCircle2 size={22} aria-hidden="true" />
+                <span>¡Excelente! +25 XP</span>
               </>
             ) : (
               <>
-                <XCircle size={20} aria-hidden="true" />
-                <span>FALLO DETECTADO · Guardado en Repaso de Fallos</span>
+                <XCircle size={22} aria-hidden="true" />
+                <span>Casi — lo guardamos para reforzarlo</span>
               </>
             )}
           </div>
@@ -449,30 +443,38 @@ export function QuestionStage({
           <p>{question.explanation}</p>
 
           {question.proTip && (
-            <div className="protip-box">
-              <Lightbulb size={15} aria-hidden="true" style={{ display: 'inline', verticalAlign: '-2px', marginInlineEnd: '6px' }} />
-              <strong>Consejo de Taller:</strong> {question.proTip}
+            <div className="protip-note">
+              <Lightbulb
+                size={15}
+                aria-hidden="true"
+                style={{ display: 'inline', verticalAlign: '-2px', marginInlineEnd: '6px' }}
+              />
+              <strong>Truco de taller:</strong> {question.proTip}
             </div>
           )}
 
           {!autoAdvanceMs && (
-            <div className="feedback-actions">
+            <div className="feedback-banner__actions">
               {question.glossaryId && onOpenGlossary ? (
                 <button
                   type="button"
-                  className="btn btn--secondary"
+                  className="btn-3d btn-3d--neutral"
                   onClick={() => onOpenGlossary(question.glossaryId!)}
                 >
                   <BookOpen size={16} aria-hidden="true" />
-                  Ver ficha en Enciclopedia
+                  Ver ficha 3D
                 </button>
               ) : (
                 <span />
               )}
 
-              <button type="button" className="btn btn--primary" onClick={onNext}>
-                <span>{isLast ? 'Ver Resultados' : 'Siguiente Reto'}</span>
-                <ArrowRight size={16} aria-hidden="true" />
+              <button
+                type="button"
+                className={`btn-3d ${isCorrect ? 'btn-3d--green' : 'btn-3d--primary'}`}
+                onClick={onNext}
+              >
+                <span>{isLast ? 'Ver resumen' : 'Continuar'}</span>
+                <ArrowRight size={17} aria-hidden="true" />
               </button>
             </div>
           )}

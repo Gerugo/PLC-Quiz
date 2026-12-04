@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, Eye, EyeOff, Lock, Search } from 'lucide-react';
+import { Eye, EyeOff, Lock, Search } from 'lucide-react';
 import { GLOSSARY_ENTRIES } from '../data/glossary';
 import type { GlossaryEntry } from '../types/game';
 import { ComponentVisual } from './visuals/ComponentVisual';
@@ -40,33 +40,29 @@ export function EncyclopediaView({ unlockedIds, onSelectEntry }: EncyclopediaVie
 
   return (
     <div className="container">
-      <div className="zone-header" style={{ marginBlockEnd: '1rem' }}>
+      <div className="path-section-head">
         <div>
-          <span className="eyebrow">
-            <BookOpen size={14} aria-hidden="true" />
-            Catálogo Técnico de Taller
-          </span>
-          <h1 style={{ margin: 0, fontSize: '1.6rem' }}>Enciclopedia de Componentes Industriales</h1>
+          <h1 style={{ margin: '0 0 0.25rem', fontSize: 'clamp(1.45rem, 3vw, 1.9rem)', fontWeight: 800 }}>
+            Enciclopedia 3D
+          </h1>
+          <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.93rem' }}>
+            {unlockedIds.length} de {GLOSSARY_ENTRIES.length} fichas descubiertas jugando · Haz clic en cualquiera para ver su principio físico.
+          </p>
         </div>
 
         <button
           type="button"
-          className="btn btn--secondary"
+          className="btn-3d btn-3d--neutral"
           aria-pressed={revealAll}
           onClick={() => setRevealAll((r) => !r)}
         >
           {revealAll ? <Eye size={16} aria-hidden="true" /> : <EyeOff size={16} aria-hidden="true" />}
-          <span>{revealAll ? 'Consulta libre (todas visibles)' : 'Modo descubrimiento (solo desbloqueadas)'}</span>
+          <span>{revealAll ? 'Ver todas' : 'Solo descubiertas'}</span>
         </button>
       </div>
 
-      <p className="zone-desc">
-        Fichas desbloqueadas jugando: <strong>{unlockedIds.length}</strong> de <strong>{GLOSSARY_ENTRIES.length}</strong>.
-        Haz clic en cualquier ficha para inspeccionar su principio físico, aplicación típica y consejo de taller.
-      </p>
-
-      <div className="filter-bar">
-        <div className="search-field">
+      <div className="gallery-toolbar">
+        <div className="search-pill">
           <Search size={17} aria-hidden="true" color="var(--text-muted)" />
           <label htmlFor="encyclopedia-search" className="visually-hidden">
             Buscar componente, sensor o principio físico
@@ -76,16 +72,16 @@ export function EncyclopediaView({ unlockedIds, onSelectEntry }: EncyclopediaVie
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Buscar sensor, Seebeck, Bourdon, 4-20 mA, PLC…"
+            placeholder="Buscar diferencial, inductivo, Seebeck, Bourdon, 4-20 mA…"
           />
         </div>
 
-        <div className="cat-pills" role="group" aria-label="Filtrar por categoría">
+        <div className="nav-tabs" role="group" aria-label="Filtrar por categoría">
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
               type="button"
-              className={`nav-pill ${category === cat ? 'nav-pill--active' : ''}`}
+              className={`nav-tab ${category === cat ? 'nav-tab--active' : ''}`}
               aria-pressed={category === cat}
               onClick={() => setCategory(cat)}
             >
@@ -96,11 +92,11 @@ export function EncyclopediaView({ unlockedIds, onSelectEntry }: EncyclopediaVie
       </div>
 
       {filtered.length === 0 ? (
-        <div className="summary-card">
-          <p>No se encontraron fichas para "{query}". Prueba con otro término técnico.</p>
+        <div className="celebration-card">
+          <p style={{ margin: 0 }}>No encontramos fichas para "{query}".</p>
         </div>
       ) : (
-        <div className="glossary-grid">
+        <div className="gallery-grid">
           {filtered.map((entry) => {
             const isUnlocked = unlockedSet.has(entry.id);
             const canOpen = revealAll || isUnlocked;
@@ -110,16 +106,12 @@ export function EncyclopediaView({ unlockedIds, onSelectEntry }: EncyclopediaVie
                 key={entry.id}
                 type="button"
                 disabled={!canOpen}
-                className={`glossary-card ${!isUnlocked && !revealAll ? 'glossary-card--locked' : ''}`}
+                className={`gallery-card ${!isUnlocked && !revealAll ? 'gallery-card--locked' : ''}`}
                 onClick={() => onSelectEntry(entry)}
               >
-                <div className="module-card__top">
-                  <span className="glossary-card__cat">{entry.category}</span>
-                  {!isUnlocked && (
-                    <span className="module-meta" title="Aún no desbloqueada en partida">
-                      {revealAll ? 'Vista previa' : <Lock size={14} aria-label="Bloqueada" />}
-                    </span>
-                  )}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+                  <span className="gallery-card__cat">{entry.category}</span>
+                  {!isUnlocked && !revealAll && <Lock size={14} aria-label="Bloqueada" />}
                 </div>
 
                 {canOpen ? (
@@ -129,10 +121,10 @@ export function EncyclopediaView({ unlockedIds, onSelectEntry }: EncyclopediaVie
                     <p>{entry.shortSummary}</p>
                   </>
                 ) : (
-                  <div style={{ paddingBlock: '1.5rem', textAlign: 'center' }}>
+                  <div style={{ paddingBlock: '1.5rem', textAlign: 'center', width: '100%' }}>
                     <Lock size={28} style={{ marginInline: 'auto', marginBlockEnd: '0.5rem' }} aria-hidden="true" />
-                    <h3>Componente por descubrir</h3>
-                    <p>Completa retos del módulo correspondiente para desbloquear esta ficha.</p>
+                    <h3>Por descubrir</h3>
+                    <p>Juega el módulo para desbloquear esta lámina.</p>
                   </div>
                 )}
               </button>
