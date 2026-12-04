@@ -92,7 +92,7 @@ export const MODULES: ModuleDefinition[] = [
     status: 'available',
     estimatedMinutes: 6,
     sessionSize: 10,
-    visualId: 'sensor-magnetico',
+    visualId: 'sensor-inductivo',
     syllabusTopics: ['Proximidad', 'Temp / Presión / Nivel', 'Encoders & Visión', 'PNP/NPN & 4–20 mA'],
     questions: SEMANA_02_QUESTIONS,
   },
