@@ -7,9 +7,10 @@ import { HmiDialog } from './components/HmiDialog';
 import { HmiHeader } from './components/HmiHeader';
 import { QuizSessionView } from './components/QuizSessionView';
 import { ComponentVisual } from './components/visuals/ComponentVisual';
-import { MODULE_BY_ID, QUESTION_BY_ID } from './data/curriculum';
+import { ALL_QUESTIONS, MODULE_BY_ID, QUESTION_BY_ID } from './data/curriculum';
 import { GLOSSARY_BY_ID } from './data/glossary';
 import type { AppView, GlossaryEntry, Question, UserProgress } from './types/game';
+import { selectAdaptiveDeck, selectSmartWorkoutDeck } from './utils/adaptiveEngine';
 import { playHmiSound } from './utils/sound';
 import { loadProgress, resetProgress, saveProgress } from './utils/storage';
 
@@ -32,12 +33,14 @@ export function App() {
     } else if (view.name === 'play-module') {
       const mod = MODULE_BY_ID[view.moduleId];
       document.title = `${mod?.title ?? 'Módulo'} | AutoQuiz Industrial`;
+    } else if (view.name === 'play-adaptive') {
+      document.title = 'Plan IA · Educación Inteligente | AutoQuiz Industrial';
     } else if (view.name === 'play-review') {
       document.title = 'Repaso de Fallos | AutoQuiz Industrial';
     } else if (view.name === 'play-emergency') {
       document.title = 'Parada de Emergencia (60s) | AutoQuiz Industrial';
     } else if (view.name === 'encyclopedia') {
-      document.title = 'Enciclopedia Técnica | AutoQuiz Industrial';
+      document.title = 'Enciclopedia 3D Técnica | AutoQuiz Industrial';
     }
   }, [view]);
 
@@ -66,12 +69,38 @@ export function App() {
           glossarySet.add(question.glossaryId);
         }
 
+        const prevStat = prev.questionStats[question.id] ?? {
+          attempts: 0,
+          correct: 0,
+          wrong: 0,
+          consecutiveCorrect: 0,
+          lastSeenAt: 0,
+          lastCorrect: true,
+        };
+
+        const nextStat = {
+          attempts: prevStat.attempts + 1,
+          correct: prevStat.correct + (isCorrect ? 1 : 0),
+          wrong: prevStat.wrong + (isCorrect ? 0 : 1),
+          consecutiveCorrect: isCorrect ? prevStat.consecutiveCorrect + 1 : 0,
+          lastSeenAt: Date.now(),
+          lastCorrect: isCorrect,
+        };
+
+        // Keep rolling window of last 30 distinct-ish question IDs to avoid immediate repetition
+        const recentNext = [...prev.recentQuestionIds.filter((id) => id !== question.id), question.id].slice(-30);
+
         return {
           ...prev,
           xp: prev.xp + (isCorrect ? 25 : 5),
           totalAnswered: prev.totalAnswered + 1,
           totalCorrect: prev.totalCorrect + (isCorrect ? 1 : 0),
           bestStreak: Math.max(prev.bestStreak, currentStreak),
+          questionStats: {
+            ...prev.questionStats,
+            [question.id]: nextStat,
+          },
+          recentQuestionIds: recentNext,
           wrongQuestionIds: Array.from(wrongSet),
           unlockedGlossaryIds: Array.from(glossarySet),
         };
@@ -114,14 +143,33 @@ export function App() {
     [progress.soundEnabled]
   );
 
+  // Snapshot adaptive module deck ONLY when entering a module or requesting a new nonce
+  const moduleSessionNonce = view.name === 'play-module' ? `${view.moduleId}:${view.sessionNonce}` : '';
+  const moduleDeck = useMemo(() => {
+    if (view.name !== 'play-module') return null;
+    const mod = MODULE_BY_ID[view.moduleId];
+    if (!mod) return null;
+    return selectAdaptiveDeck(mod.questions, progress, mod.sessionSize, ALL_QUESTIONS);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [moduleSessionNonce]);
+
+  // Snapshot cross-module Smart Adaptive Workout deck
+  const adaptiveSessionNonce = view.name === 'play-adaptive' ? view.sessionNonce : 0;
+  const adaptiveDeck = useMemo(() => {
+    if (view.name !== 'play-adaptive') return null;
+    return selectSmartWorkoutDeck(ALL_QUESTIONS, progress, 10);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [adaptiveSessionNonce]);
+
+  // Snapshot review queue when entering review view
+  const reviewSessionNonce = view.name === 'play-review' ? view.sessionNonce : 0;
   const reviewQuestions = useMemo(
     () =>
       progress.wrongQuestionIds
         .map((id) => QUESTION_BY_ID[id])
         .filter((q): q is Question => Boolean(q)),
-    // Snapshot only when entering review view so clearing wrongQuestionIds mid-session doesn't shift array indices
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [view.name === 'play-review']
+    [reviewSessionNonce]
   );
 
   const openGlossaryById = useCallback((glossaryId: string) => {
@@ -151,26 +199,64 @@ export function App() {
           />
         )}
 
-        {view.name === 'play-module' && (() => {
+        {view.name === 'play-module' && moduleDeck && (() => {
           const mod = MODULE_BY_ID[view.moduleId];
           if (!mod) return null;
           return (
             <QuizSessionView
-              key={mod.id}
+              key={`${mod.id}-${view.sessionNonce}`}
               title={`${mod.code} · ${mod.title}`}
-              subtitle={mod.subtitle}
-              questions={mod.questions}
+              subtitle={`Banco de ${mod.questions.length} retos · Tanda dinámica adaptativa de ${moduleDeck.questions.length}`}
+              questions={moduleDeck.questions}
+              adaptiveMeta={{
+                freshCount: moduleDeck.freshCount,
+                reinforceCount: moduleDeck.reinforceCount,
+                reviewCount: moduleDeck.reviewCount,
+                targetedSkills: moduleDeck.targetedSkills,
+              }}
               onRecordAnswer={handleRecordAnswer}
               onCompleteSession={(pct, stars) => handleCompleteModule(mod.id, pct, stars)}
+              onPlayNewSet={() =>
+                handleNavigate({
+                  name: 'play-module',
+                  moduleId: mod.id,
+                  sessionNonce: Date.now(),
+                })
+              }
               onExit={() => handleNavigate({ name: 'dashboard' })}
               onOpenGlossary={openGlossaryById}
             />
           );
         })()}
 
+        {view.name === 'play-adaptive' && adaptiveDeck && (
+          <QuizSessionView
+            key={`adaptive-${view.sessionNonce}`}
+            title="Plan IA · Educación Inteligente"
+            subtitle="Sesión transversal diseñada automáticamente según tus competencias más débiles y temas por explorar."
+            questions={adaptiveDeck.questions}
+            adaptiveMeta={{
+              freshCount: adaptiveDeck.freshCount,
+              reinforceCount: adaptiveDeck.reinforceCount,
+              reviewCount: adaptiveDeck.reviewCount,
+              targetedSkills: adaptiveDeck.targetedSkills,
+            }}
+            onRecordAnswer={handleRecordAnswer}
+            onCompleteSession={() => {
+              playHmiSound('complete', progress.soundEnabled);
+              setProgress((p) => ({ ...p, xp: p.xp + 60 }));
+            }}
+            onPlayNewSet={() =>
+              handleNavigate({ name: 'play-adaptive', sessionNonce: Date.now() })
+            }
+            onExit={() => handleNavigate({ name: 'dashboard' })}
+            onOpenGlossary={openGlossaryById}
+          />
+        )}
+
         {view.name === 'play-review' && (
           <QuizSessionView
-            key="review-session"
+            key={`review-${view.sessionNonce}`}
             title="Repaso Inteligente de Fallos"
             subtitle="Al acertar aquí un reto que fallaste antes, se elimina automáticamente de tu lista de pendientes."
             questions={reviewQuestions}
@@ -201,9 +287,9 @@ export function App() {
       <footer className="hmi-footer">
         <div className="container hmi-footer__inner">
           <span>
-            <strong>AutoQuiz Industrial</strong> · Proyecto educativo abierto de Automatización y Robótica
+            <strong>AutoQuiz Industrial v2.0</strong> · Entrenador Adaptativo de Automatización y Robótica
           </span>
-          <span>Ilustraciones vectoriales SVG libres · Progreso guardado localmente en tu navegador</span>
+          <span>114 retos Zona 1 · Ilustraciones 3D isométricas libres · Progreso local</span>
         </div>
       </footer>
 
@@ -239,33 +325,41 @@ export function App() {
         )}
       </HmiDialog>
 
-      {/* Native <dialog> — Project Info, Asset Override Note & Reset Progress */}
+      {/* Native <dialog> — Project Info, Adaptive Engine & Reset Progress */}
       <HmiDialog
         open={infoOpen}
         title="Acerca de AutoQuiz Industrial"
-        subtitle="v1.0 · Zona 1 Activa"
+        subtitle="v2.0 · Ilustraciones 3D + Educación Inteligente"
         onClose={() => setInfoOpen(false)}
       >
         <p style={{ marginTop: 0, color: 'var(--text-secondary)' }}>
-          Entrenador web educativo de código abierto inspirado en el temario completo de Automatización Industrial,
-          PLCs, SCADA y Robótica. Funciona 100 % en el navegador (listo para GitHub Pages) y guarda tu avance en{' '}
+          Entrenador web educativo de código abierto para Automatización Industrial, PLCs, SCADA y Robótica.
+          Funciona 100 % en tu navegador (GitHub Pages) y guarda estadísticas y dominio de competencias en{' '}
           <code>localStorage</code>.
         </p>
 
         <dl className="spec-list">
           <div className="spec-item">
-            <dt>Banco gráfico abierto y extensible</dt>
+            <dt>Motor de Educación Inteligente</dt>
             <dd>
-              Esta versión pública emplea esquemas e ilustraciones vectoriales SVG 100 % originales. La arquitectura
-              incorpora un registro (<code>src/data/assetOverrides.ts</code>) preparado para sustituir cualquier esquema
-              por fotografías reales si un centro educativo autoriza su uso.
+              Zona 1 reúne <strong>{ALL_QUESTIONS.length} retos únicos</strong> repartidos en 12 competencias técnicas.
+              Al repetir un tema, el algoritmo aplica enfriamiento anti-repetición, prioriza preguntas aún no vistas e
+              incide automáticamente en tus subtemas con menor dominio.
+            </dd>
+          </div>
+          <div className="spec-item">
+            <dt>Ilustraciones 3D y fotografías autorizadas</dt>
+            <dd>
+              Combina ilustraciones 3D isométricas originales y vectores 3D técnicos en estética unificada. Además,{' '}
+              <code>src/data/assetOverrides.ts</code> permite sustituir cualquier componente por fotografías reales si
+              un centro educativo autoriza su uso.
             </dd>
           </div>
           <div className="spec-item">
             <dt>Atajos de teclado</dt>
             <dd>
-              En preguntas tipo test visual puedes pulsar <kbd>1</kbd>–<kbd>4</kbd> para responder rápido y{' '}
-              <kbd>Enter</kbd> para pasar al siguiente reto.
+              Pulsa <kbd>1</kbd>–<kbd>4</kbd> para responder rápido en preguntas tipo test y <kbd>Enter</kbd> para
+              avanzar al siguiente reto.
             </dd>
           </div>
         </dl>

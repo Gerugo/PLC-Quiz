@@ -258,6 +258,133 @@ button:disabled {
   color: var(--accent-amber);
 }
 
+.nav-pill--smart {
+  color: var(--accent-violet);
+}
+
+/* ==========================================================================
+   Intelligent Adaptive Mastery Panel
+   ========================================================================== */
+.adaptive-panel {
+  padding: 1.2rem 1.35rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  margin-block-end: 1.4rem;
+}
+
+.adaptive-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-block-end: 1rem;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.6rem;
+}
+
+.skill-chip {
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.skill-chip--weak {
+  border-color: var(--accent-rose);
+  background: var(--accent-rose-bg);
+}
+
+.skill-chip--developing {
+  border-color: var(--accent-amber);
+}
+
+.skill-chip--mastered {
+  border-color: var(--accent-emerald);
+}
+
+.skill-chip__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.skill-chip__name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.skill-chip__pct {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.skill-chip--weak .skill-chip__pct {
+  color: var(--accent-rose);
+}
+
+.skill-chip--mastered .skill-chip__pct {
+  color: var(--accent-emerald);
+}
+
+.skill-bar {
+  block-size: 6px;
+  border-radius: 999px;
+  background: var(--bg-canvas);
+  overflow: clip;
+}
+
+.skill-bar__fill {
+  block-size: 100%;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: inline-size 280ms ease;
+}
+
+.skill-bar__fill--weak {
+  background: var(--accent-rose);
+}
+
+.skill-bar__fill--developing {
+  background: var(--accent-amber);
+}
+
+.skill-bar__fill--mastered {
+  background: var(--accent-emerald);
+}
+
+.adaptive-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  margin-block-end: 0.65rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-violet-bg);
+  border: 1px solid var(--accent-violet);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+}
+
+.adaptive-banner svg {
+  color: var(--accent-violet);
+  flex-shrink: 0;
+}
+
 .nav-pill__badge {
   font-family: var(--font-mono);
   font-size: 0.74rem;
@@ -711,14 +838,18 @@ button:disabled {
    Visual Viewport (SVG Schematics + Photo Override)
    ========================================================================== */
 .visual-stage {
+  position: relative;
   aspect-ratio: 12 / 7;
   inline-size: 100%;
   border-radius: var(--radius-sm);
   overflow: clip;
-  border: 1px solid var(--border-strong);
+  border: 1.5px solid var(--border-strong);
   background: #0c1524;
-  display: grid;
-  place-items: center;
+}
+
+.visual-stage--iso {
+  background: #ebb93e;
+  border-color: #b78a22;
 }
 
 .visual-stage--compact {
@@ -727,6 +858,8 @@ button:disabled {
 
 .visual-stage__svg,
 .visual-stage__photo {
+  position: absolute;
+  inset: 0;
   inline-size: 100%;
   block-size: 100%;
   object-fit: contain;

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CUSTOM_IMAGE_OVERRIDES } from '../../data/assetOverrides';
+import { resolveVisualImage } from '../../data/assetOverrides';
 import type { VisualId } from '../../types/game';
 import { renderActuatorSvg } from './ActuatorVisuals';
 import { renderCabinetPartSvg } from './CabinetPartsVisuals';
@@ -13,14 +13,14 @@ interface ComponentVisualProps {
 }
 
 export function ComponentVisual({ visualId, label, compact = false }: ComponentVisualProps) {
-  const overrideSrc = CUSTOM_IMAGE_OVERRIDES[visualId];
+  const imageSrc = resolveVisualImage(visualId);
   const [imgFailed, setImgFailed] = useState(false);
 
-  if (overrideSrc && !imgFailed) {
+  if (imageSrc && !imgFailed) {
     return (
-      <div className={`visual-stage ${compact ? 'visual-stage--compact' : ''}`}>
+      <div className={`visual-stage visual-stage--iso ${compact ? 'visual-stage--compact' : ''}`}>
         <img
-          src={overrideSrc}
+          src={imageSrc}
           alt={label}
           className="visual-stage__photo"
           loading="lazy"
@@ -37,7 +37,7 @@ export function ComponentVisual({ visualId, label, compact = false }: ComponentV
     renderActuatorSvg(visualId);
 
   return (
-    <div className={`visual-stage ${compact ? 'visual-stage--compact' : ''}`}>
+    <div className={`visual-stage visual-stage--iso ${compact ? 'visual-stage--compact' : ''}`}>
       <svg
         role="img"
         aria-label={label}
@@ -45,13 +45,8 @@ export function ComponentVisual({ visualId, label, compact = false }: ComponentV
         className="visual-stage__svg"
       >
         <title>{label}</title>
-        <defs>
-          <pattern id={`grid-${visualId}`} width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" strokeWidth="0.8" />
-          </pattern>
-        </defs>
-        <rect width="360" height="210" fill="#0c1524" />
-        <rect width="360" height="210" fill={`url(#grid-${visualId})`} />
+        {/* Unified warm ochre-yellow #EBB93E studio backdrop matching the 3D isometric hardware renders */}
+        <rect width="360" height="210" fill="#EBB93E" />
         {content}
       </svg>
     </div>

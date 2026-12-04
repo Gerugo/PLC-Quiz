@@ -1,230 +1,137 @@
 import type { ReactNode } from 'react';
 import type { VisualId } from '../../types/game';
 
+const INK = '#1a2332';
+
 export function renderActuatorSvg(visualId: VisualId): ReactNode | null {
   switch (visualId) {
-    case 'cilindro-simple':
-      return (
-        <>
-          {/* Cylinder barrel */}
-          <rect x="44" y="64" width="184" height="72" rx="5" fill="#1e293b" stroke="#94a3b8" strokeWidth="2.5" />
-          {/* Single air port left */}
-          <rect x="64" y="136" width="18" height="22" fill="#38bdf8" />
-          <text x="73" y="174" textAnchor="middle" fill="#7dd3fc" fontSize="9" fontFamily="JetBrains Mono, monospace" fontWeight="700">AIRE (1 puerto)</text>
-          {/* Pressurized chamber left */}
-          <rect x="48" y="68" width="58" height="64" fill="#0284c7" opacity="0.45" />
-          {/* Piston */}
-          <rect x="106" y="68" width="20" height="64" fill="#cbd5e1" stroke="#475569" strokeWidth="1.5" />
-          {/* Return spring */}
-          <polyline
-            points="126,100 138,76 150,124 162,76 174,124 186,76 198,124 210,76 222,100"
-            fill="none"
-            stroke="#f59e0b"
-            strokeWidth="3"
-          />
-          {/* Rod */}
-          <rect x="126" y="92" width="184" height="16" rx="2" fill="#e2e8f0" stroke="#64748b" strokeWidth="1.5" />
-          {/* Vent hole */}
-          <circle cx="212" cy="136" r="4" fill="#64748b" />
-          <text x="236" y="54" fill="#fde68a" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">Resorte de Retorno</text>
-        </>
-      );
-
     case 'cilindro-doble':
       return (
-        <>
-          <rect x="44" y="64" width="184" height="72" rx="5" fill="#1e293b" stroke="#94a3b8" strokeWidth="2.5" />
-          {/* Chamber A (push) and B (retract) */}
-          <rect x="48" y="68" width="76" height="64" fill="#0284c7" opacity="0.45" />
-          <rect x="144" y="68" width="80" height="64" fill="#10b981" opacity="0.28" />
-          {/* Piston */}
-          <rect x="124" y="68" width="20" height="64" fill="#cbd5e1" stroke="#475569" strokeWidth="1.5" />
-          {/* Rod */}
-          <rect x="144" y="92" width="166" height="16" rx="2" fill="#e2e8f0" stroke="#64748b" strokeWidth="1.5" />
-          {/* Port A & Port B */}
-          <rect x="64" y="136" width="18" height="22" fill="#38bdf8" />
-          <text x="73" y="174" textAnchor="middle" fill="#7dd3fc" fontSize="9" fontFamily="JetBrains Mono, monospace" fontWeight="700">PUERTO A</text>
-          <rect x="192" y="136" width="18" height="22" fill="#10b981" />
-          <text x="201" y="174" textAnchor="middle" fill="#6ee7b7" fontSize="9" fontFamily="JetBrains Mono, monospace" fontWeight="700">PUERTO B</text>
-          {/* Bidirectional arrow */}
-          <path d="M254 58h56M254 58l10-6M254 58l10 6M310 58l-10-6M310 58l-10 6" stroke="#fde68a" strokeWidth="2.5" strokeLinecap="round" />
-          <text x="282" y="42" textAnchor="middle" fill="#fde68a" fontSize="9" fontFamily="JetBrains Mono, monospace">Fuerza en 2 sentidos</text>
-        </>
+        <g stroke={INK} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="180" cy="176" rx="120" ry="14" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Chromed extended piston rod */}
+          <polygon points="218,86 308,52 316,64 226,98" fill="#e2e8f0" />
+          <ellipse cx="312" cy="58" rx="6" ry="9" fill="#94a3b8" />
+          {/* Rear dark anodized end cap */}
+          <polygon points="62,102 98,88 130,104 94,118" fill="#475569" />
+          <polygon points="62,102 94,118 94,162 62,146" fill="#334155" />
+          {/* Brushed aluminum ISO barrel */}
+          <polygon points="98,88 192,52 224,68 130,104" fill="#f1f5f9" />
+          <polygon points="130,104 224,68 224,112 130,148" fill="#cbd5e1" />
+          {/* Tie rods */}
+          <line x1="106" y1="92" x2="198" y2="56" stroke="#64748b" strokeWidth="3" />
+          <line x1="132" y1="142" x2="222" y2="107" stroke="#64748b" strokeWidth="3" />
+          {/* Front dark anodized end cap */}
+          <polygon points="192,52 214,44 246,60 224,68" fill="#475569" />
+          <polygon points="224,68 246,60 246,104 224,112" fill="#334155" />
+          {/* TWO pneumatic push-in fittings (Port A rear + Port B front) */}
+          <g>
+            <rect x="86" y="76" width="14" height="14" rx="2" fill="#d97706" />
+            <ellipse cx="93" cy="76" rx="8" ry="4.5" fill="#0284c7" />
+          </g>
+          <g>
+            <rect x="206" y="34" width="14" height="14" rx="2" fill="#d97706" />
+            <ellipse cx="213" cy="34" rx="8" ry="4.5" fill="#0284c7" />
+          </g>
+          {/* Clean bidirectional motion arrows */}
+          <path d="M266 112l38-15M266 112l12-10M266 112l14 4M304 97l-12 10M304 97l-14-4" fill="none" stroke="#1a2332" strokeWidth="3" />
+        </g>
       );
 
     case 'cilindro-hidraulico':
       return (
-        <>
-          {/* Telescopic multi-stage hydraulic cylinder */}
-          <rect x="30" y="62" width="106" height="84" rx="5" fill="#78350f" stroke="#f59e0b" strokeWidth="2.5" />
-          <rect x="36" y="70" width="96" height="68" fill="#d97706" opacity="0.55" />
-          {/* Stage 2 */}
-          <rect x="136" y="74" width="76" height="60" rx="3" fill="#94a3b8" stroke="#cbd5e1" strokeWidth="2" />
-          {/* Stage 3 */}
-          <rect x="212" y="86" width="66" height="36" rx="3" fill="#cbd5e1" stroke="#f8fafc" strokeWidth="2" />
-          {/* Heavy load block */}
-          <rect x="278" y="46" width="54" height="116" rx="5" fill="#334155" stroke="#ef4444" strokeWidth="2.5" />
-          <text x="305" y="102" textAnchor="middle" fill="#fca5a5" fontSize="11" fontFamily="JetBrains Mono, monospace" fontWeight="800">20 T</text>
-          <text x="305" y="118" textAnchor="middle" fill="#cbd5e1" fontSize="8">CARGA</text>
-          {/* High pressure oil inlet */}
-          <rect x="52" y="146" width="20" height="20" fill="#f59e0b" />
-          <text x="148" y="186" textAnchor="middle" fill="#fde68a" fontSize="9.5" fontFamily="JetBrains Mono, monospace">Aceite Incompresible · Telescópico Alta Fuerza</text>
-        </>
+        <g stroke={INK} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="182" cy="186" rx="76" ry="12" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Heavy crimson outer hydraulic barrel (vertical telescopic) */}
+          <path d="M132,120 v52 c0,14 96,14 96,0 v-52 z" fill="#b91c1c" />
+          <ellipse cx="180" cy="120" rx="48" ry="14" fill="#dc2626" />
+          {/* Stage 2 thick chromed tube */}
+          <path d="M148,74 v46 c0,10 64,10 64,0 v-46 z" fill="#cbd5e1" />
+          <ellipse cx="180" cy="74" rx="32" ry="10" fill="#e2e8f0" />
+          {/* Stage 3 upper chromed rod + heavy lifting clevis */}
+          <path d="M162,32 v42 c0,6 36,6 36,0 v-42 z" fill="#f1f5f9" />
+          <ellipse cx="180" cy="32" rx="18" ry="6" fill="#ffffff" />
+          <rect x="170" y="14" width="20" height="18" rx="4" fill="#475569" />
+          <circle cx="180" cy="23" r="4" fill="#EBB93E" />
+          {/* High-pressure hydraulic brass side ports */}
+          <rect x="108" y="142" width="24" height="14" rx="2" fill="#d97706" />
+          <rect x="108" y="122" width="24" height="14" rx="2" fill="#d97706" />
+          {/* Specular chrome highlight lines */}
+          <line x1="160" y1="80" x2="160" y2="118" stroke="#ffffff" strokeWidth="3" opacity="0.7" />
+          <line x1="172" y1="38" x2="172" y2="72" stroke="#ffffff" strokeWidth="2.5" opacity="0.7" />
+        </g>
       );
 
     case 'actuador-lineal':
       return (
-        <>
-          {/* Ball screw / Husillo-tuerca */}
-          <rect x="30" y="48" width="46" height="44" rx="4" fill="#334155" stroke="#38bdf8" strokeWidth="2" />
-          <text x="53" y="74" textAnchor="middle" fill="#bae6fd" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="700">M</text>
-          {/* Threaded lead screw */}
-          <rect x="76" y="64" width="234" height="12" rx="2" fill="#94a3b8" />
-          {Array.from({ length: 18 }).map((_, i) => (
-            <line key={i} x1={84 + i * 12} y1="62" x2={90 + i * 12} y2="78" stroke="#0f172a" strokeWidth="2" />
-          ))}
-          {/* Moving nut / carriage */}
-          <rect x="166" y="42" width="56" height="56" rx="5" fill="#0284c7" stroke="#7dd3fc" strokeWidth="2" />
-          <text x="194" y="74" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">TUERCA</text>
-          {/* End bearing */}
-          <rect x="310" y="54" width="16" height="32" rx="2" fill="#475569" stroke="#94a3b8" />
-          {/* Comparison tags below */}
-          <rect x="28" y="124" width="96" height="44" rx="5" fill="#0c4a6e" stroke="#38bdf8" />
-          <text x="76" y="144" textAnchor="middle" fill="#e0f2fe" fontSize="9" fontFamily="JetBrains Mono, monospace" fontWeight="700">HUSILLO</text>
-          <text x="76" y="158" textAnchor="middle" fill="#7dd3fc" fontSize="8">Precisión / Fuerza</text>
-
-          <rect x="132" y="124" width="96" height="44" rx="5" fill="#064e3b" stroke="#10b981" />
-          <text x="180" y="144" textAnchor="middle" fill="#d1fae5" fontSize="9" fontFamily="JetBrains Mono, monospace" fontWeight="700">CORREA</text>
-          <text x="180" y="158" textAnchor="middle" fill="#6ee7b7" fontSize="8">Alta Velocidad</text>
-
-          <rect x="236" y="124" width="96" height="44" rx="5" fill="#78350f" stroke="#f59e0b" />
-          <text x="284" y="144" textAnchor="middle" fill="#fef3c7" fontSize="9" fontFamily="JetBrains Mono, monospace" fontWeight="700">PIÑÓN</text>
-          <text x="284" y="158" textAnchor="middle" fill="#fde68a" fontSize="8">Larga Carrera</text>
-        </>
-      );
-
-    case 'motor-servo':
-      return (
-        <>
-          {/* Servo Drive */}
-          <rect x="24" y="42" width="76" height="114" rx="6" fill="#1e293b" stroke="#38bdf8" strokeWidth="2" />
-          <text x="62" y="66" textAnchor="middle" fill="#38bdf8" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">SERVO</text>
-          <text x="62" y="80" textAnchor="middle" fill="#38bdf8" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">DRIVE</text>
-          <rect x="38" y="94" width="48" height="22" rx="3" fill="#0f172a" stroke="#10b981" />
-          <text x="62" y="109" textAnchor="middle" fill="#10b981" fontSize="9" fontFamily="JetBrains Mono, monospace">PID OK</text>
-
-          {/* Power wire top */}
-          <path d="M100 74h82" stroke="#f59e0b" strokeWidth="3" />
-          <text x="142" y="66" textAnchor="middle" fill="#fde68a" fontSize="8.5" fontFamily="JetBrains Mono, monospace">Potencia U/V/W</text>
-
-          {/* Feedback wire bottom */}
-          <path d="M196 130H100" stroke="#10b981" strokeWidth="2.5" strokeDasharray="5 3" />
-          <polygon points="100,130 110,125 110,135" fill="#10b981" />
-          <text x="148" y="148" textAnchor="middle" fill="#6ee7b7" fontSize="8.5" fontFamily="JetBrains Mono, monospace">Feedback Encoder</text>
-
-          {/* Motor housing + rear encoder */}
-          <rect x="182" y="62" width="32" height="76" rx="4" fill="#065f46" stroke="#10b981" strokeWidth="2" />
-          <text x="198" y="103" textAnchor="middle" fill="#d1fae5" fontSize="8" fontFamily="JetBrains Mono, monospace" transform="rotate(-90 198 103)">ENCODER</text>
-          <rect x="214" y="54" width="84" height="92" rx="6" fill="#334155" stroke="#cbd5e1" strokeWidth="2" />
-          <text x="256" y="104" textAnchor="middle" fill="#f8fafc" fontSize="11" fontFamily="JetBrains Mono, monospace" fontWeight="700">SERVO</text>
-          <rect x="298" y="90" width="38" height="20" rx="2" fill="#cbd5e1" />
-        </>
-      );
-
-    case 'motor-paso':
-      return (
-        <>
-          {/* Stator ring */}
-          <circle cx="150" cy="100" r="68" fill="#1e293b" stroke="#94a3b8" strokeWidth="2.5" />
-          {/* 4 energized stator poles */}
-          <rect x="138" y="34" width="24" height="24" rx="2" fill="#0284c7" stroke="#7dd3fc" />
-          <rect x="138" y="142" width="24" height="24" rx="2" fill="#0284c7" stroke="#7dd3fc" />
-          <rect x="84" y="88" width="24" height="24" rx="2" fill="#475569" stroke="#94a3b8" />
-          <rect x="192" y="88" width="24" height="24" rx="2" fill="#475569" stroke="#94a3b8" />
-          {/* Toothed rotor */}
-          <circle cx="150" cy="100" r="30" fill="#f59e0b" stroke="#fde68a" strokeWidth="3" strokeDasharray="6 4" />
-          <circle cx="150" cy="100" r="10" fill="#0f172a" />
-          {/* Step pulses panel */}
-          <rect x="238" y="56" width="102" height="88" rx="6" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.5" />
-          <text x="289" y="76" textAnchor="middle" fill="#7dd3fc" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">1.8° / PASO</text>
-          <polyline points="248,116 258,116 258,92 272,92 272,116 286,116 286,92 300,92 300,116 314,116 314,92 328,92 328,116" fill="none" stroke="#10b981" strokeWidth="2.2" />
-          <text x="289" y="134" textAnchor="middle" fill="#94a3b8" fontSize="8">Pulsos discretos</text>
-        </>
-      );
-
-    case 'actuador-piezo':
-      return (
-        <>
-          {/* Voltage source */}
-          <circle cx="62" cy="100" r="22" fill="#0f172a" stroke="#f59e0b" strokeWidth="2" />
-          <text x="62" y="105" textAnchor="middle" fill="#fde68a" fontSize="12" fontFamily="JetBrains Mono, monospace" fontWeight="700">+V</text>
-          <path d="M84 86h52M84 114h52" stroke="#f59e0b" strokeWidth="2.5" />
-          {/* Stacked Piezo layers */}
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <rect
-              key={i}
-              x={136 + i * 20}
-              y="60"
-              width="16"
-              height="80"
-              rx="2"
-              fill={i % 2 === 0 ? '#0284c7' : '#38bdf8'}
-              stroke="#e0f2fe"
-              strokeWidth="1.2"
-            />
-          ))}
-          {/* Micro expansion arrows */}
-          <path d="M268 100h42M310 100l-10-7M310 100l-10 7" stroke="#10b981" strokeWidth="3" strokeLinecap="round" />
-          <text x="294" y="84" textAnchor="middle" fill="#6ee7b7" fontSize="10.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">Δx (µm)</text>
-          <text x="180" y="176" textAnchor="middle" fill="#bae6fd" fontSize="9.5" fontFamily="JetBrains Mono, monospace">Stack Actuator · Capas piezoeléctricas apiladas</text>
-        </>
-      );
-
-    case 'solenoide':
-      return (
-        <>
-          {/* Coil windings */}
-          <rect x="82" y="54" width="136" height="92" rx="6" fill="#1e293b" stroke="#f59e0b" strokeWidth="2" />
-          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-            <ellipse key={i} cx={98 + i * 17} cy="100" rx="7" ry="40" fill="none" stroke="#f59e0b" strokeWidth="2.8" />
-          ))}
-          {/* Movable iron plunger */}
-          <rect x="132" y="84" width="144" height="32" rx="4" fill="#cbd5e1" stroke="#334155" strokeWidth="2" />
-          <text x="204" y="104" textAnchor="middle" fill="#0f172a" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="800">NÚCLEO MÓVIL</text>
-          {/* Force arrow */}
-          <path d="M286 100h40M326 100l-10-6M326 100l-10 6" stroke="#38bdf8" strokeWidth="3" strokeLinecap="round" />
-          <text x="180" y="178" textAnchor="middle" fill="#fde68a" fontSize="9.5" fontFamily="JetBrains Mono, monospace">Bobina + Núcleo · Base de Electroválvulas</text>
-        </>
+        <g stroke={INK} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="184" cy="176" rx="136" ry="14" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Extruded aluminum linear guide rail */}
+          <polygon points="86,126 296,52 326,66 116,140" fill="#e2e8f0" />
+          <polygon points="116,140 326,66 326,90 116,164" fill="#94a3b8" />
+          <polygon points="86,126 116,140 116,164 86,150" fill="#64748b" />
+          {/* Precision threaded ball screw running along center */}
+          <line x1="112" y1="128" x2="306" y2="60" stroke="#475569" strokeWidth="10" />
+          <line x1="112" y1="128" x2="306" y2="60" stroke="#cbd5e1" strokeWidth="6" strokeDasharray="5 4" />
+          {/* Blue anodized sliding nut carriage */}
+          <polygon points="172,80 218,64 252,80 206,96" fill="#38bdf8" />
+          <polygon points="172,80 206,96 206,122 172,106" fill="#0284c7" />
+          <polygon points="206,96 252,80 252,106 206,122" fill="#0369a1" />
+          {/* 4 carriage mounting holes */}
+          <circle cx="192" cy="82" r="3" fill="#0f172a" />
+          <circle cx="212" cy="75" r="3" fill="#0f172a" />
+          <circle cx="232" cy="82" r="3" fill="#0f172a" />
+          <circle cx="212" cy="89" r="3" fill="#0f172a" />
+          {/* Rear electric drive motor block */}
+          <polygon points="36,128 84,110 112,126 64,144" fill="#475569" />
+          <polygon points="36,128 64,144 64,174 36,158" fill="#1e293b" />
+          <polygon points="64,144 112,126 112,156 64,174" fill="#334155" />
+        </g>
       );
 
     case 'memoria-forma':
       return (
-        <>
-          {/* Cold stretched state */}
-          <rect x="24" y="28" width="134" height="128" rx="6" fill="#0f1f2c" stroke="#38bdf8" strokeWidth="1.5" />
-          <text x="91" y="48" textAnchor="middle" fill="#7dd3fc" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">FRÍO (Deformado)</text>
-          <polyline
-            points="38,96 54,74 70,118 86,74 102,118 118,74 134,118 144,96"
-            fill="none"
-            stroke="#38bdf8"
-            strokeWidth="3.5"
-          />
-
-          {/* Heat trigger arrow */}
-          <path d="M164 96h30M194 96l-9-6M194 96l-9 6" stroke="#f59e0b" strokeWidth="3" strokeLinecap="round" />
-          <text x="179" y="82" textAnchor="middle" fill="#f59e0b" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="800">+ΔT</text>
-
-          {/* Hot recovered state */}
-          <rect x="202" y="28" width="134" height="128" rx="6" fill="#291515" stroke="#ef4444" strokeWidth="1.5" />
-          <text x="269" y="48" textAnchor="middle" fill="#fca5a5" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">CALOR (Recupera)</text>
-          <polyline
-            points="234,96 244,72 254,120 264,72 274,120 284,72 294,120 304,96"
-            fill="none"
-            stroke="#ef4444"
-            strokeWidth="3.5"
-          />
-          <text x="180" y="182" textAnchor="middle" fill="#fde68a" fontSize="9.5" fontFamily="JetBrains Mono, monospace">SMA (Nitinol Ni-Ti) · SMP · Hidrogeles</text>
-        </>
+        <g stroke={INK} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="182" cy="176" rx="110" ry="14" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Left steel clevis bracket */}
+          <polygon points="48,108 86,92 108,104 70,120" fill="#cbd5e1" />
+          <polygon points="48,108 70,120 70,156 48,144" fill="#64748b" />
+          <polygon points="70,120 108,104 108,140 70,156" fill="#94a3b8" />
+          {/* Thermal glow halo around Nitinol SMA spring */}
+          <ellipse cx="184" cy="96" rx="76" ry="30" fill="#f97316" stroke="none" opacity="0.28" />
+          {/* Helical metallic Nitinol (Ni-Ti) coils */}
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+            <ellipse
+              key={i}
+              cx={118 + i * 21}
+              cy={118 - i * 7}
+              rx="10"
+              ry="24"
+              fill="none"
+              stroke={i % 2 === 0 ? '#f97316' : '#cbd5e1'}
+              strokeWidth="5.5"
+            />
+          ))}
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+            <ellipse
+              key={`ink-${i}`}
+              cx={118 + i * 21}
+              cy={118 - i * 7}
+              rx="10"
+              ry="24"
+              fill="none"
+              stroke={INK}
+              strokeWidth="1.6"
+            />
+          ))}
+          {/* Right steel clevis bracket */}
+          <polygon points="256,56 294,40 316,52 278,68" fill="#cbd5e1" />
+          <polygon points="256,56 278,68 278,104 256,92" fill="#64748b" />
+          <polygon points="278,68 316,52 316,88 278,104" fill="#94a3b8" />
+          {/* Heat wave indicator */}
+          <path d="M168,46 c4,-8 10,-8 14,0 s10,8 14,0" fill="none" stroke="#dc2626" strokeWidth="3" />
+          <path d="M174,32 c4,-8 10,-8 14,0 s10,8 14,0" fill="none" stroke="#dc2626" strokeWidth="3" />
+        </g>
       );
 
     default:

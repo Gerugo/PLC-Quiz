@@ -1,16 +1,20 @@
+import { useMemo } from 'react';
 import {
   AlertTriangle,
   BookOpen,
+  BrainCircuit,
   Compass,
   Lock,
   Play,
   RotateCcw,
   ShieldCheck,
+  Sparkles,
   Star,
 } from 'lucide-react';
-import { AVAILABLE_MODULES, MODULES, ZONES } from '../data/curriculum';
+import { ALL_QUESTIONS, AVAILABLE_MODULES, MODULES, ZONES } from '../data/curriculum';
 import { GLOSSARY_ENTRIES } from '../data/glossary';
 import type { AppView, UserProgress } from '../types/game';
+import { computeSkillMastery, countExploredQuestions } from '../utils/adaptiveEngine';
 import { getOperatorRank } from '../utils/storage';
 import { ComponentVisual } from './visuals/ComponentVisual';
 
@@ -31,6 +35,19 @@ export function DashboardView({ progress, onNavigate, onToggleFreeMode }: Dashbo
     ? Math.min(100, Math.round(((progress.xp - rank.minXp) / (rank.nextXp - rank.minXp)) * 100))
     : 100;
 
+  const skillMasteries = useMemo(
+    () => computeSkillMastery(ALL_QUESTIONS, progress),
+    [progress]
+  );
+
+  const totalExplored = useMemo(
+    () => countExploredQuestions(ALL_QUESTIONS, progress),
+    [progress]
+  );
+
+  const weakSkills = skillMasteries.filter((s) => s.status === 'weak');
+  const developingSkills = skillMasteries.filter((s) => s.status === 'developing');
+
   const isModuleUnlocked = (moduleId: string): boolean => {
     if (progress.freeMode) return true;
     const idx = AVAILABLE_MODULES.findIndex((m) => m.id === moduleId);
@@ -45,22 +62,24 @@ export function DashboardView({ progress, onNavigate, onToggleFreeMode }: Dashbo
         <div>
           <span className="eyebrow">
             <ShieldCheck size={15} aria-hidden="true" />
-            Entrenador Visual · Automatización y Robótica Industrial
+            Entrenador Visual Adaptativo · {ALL_QUESTIONS.length} Retos en Zona 1
           </span>
           <h1 id="hero-heading">Aprende a leer la planta como un ingeniero de automatización</h1>
           <p className="hero-panel__lead">
-            Identifica aparamenta dentro de un cuadro eléctrico interactivo, empareja sensores con sus principios físicos,
-            ordena la pirámide CIM y resuelve casos reales de taller. Diseñado siguiendo el temario completo de
-            Automatización y Robótica.
+            Ilustraciones técnicas 3D realistas, cuadro eléctrico interactivo por hotspots y un motor de{' '}
+            <strong>Educación Inteligente</strong> que selecciona preguntas distintas en cada partida y refuerza
+            automáticamente tus subtemas más débiles.
           </p>
           <div className="hero-actions">
             <button
               type="button"
               className="btn btn--primary"
-              onClick={() => onNavigate({ name: 'play-module', moduleId: 'cuadro-electrico' })}
+              onClick={() =>
+                onNavigate({ name: 'play-adaptive', sessionNonce: Date.now() })
+              }
             >
-              <Play size={17} aria-hidden="true" />
-              Empezar por Cuadro Eléctrico
+              <BrainCircuit size={17} aria-hidden="true" />
+              Entrenamiento Inteligente (10 retos)
             </button>
             <button
               type="button"
@@ -73,7 +92,9 @@ export function DashboardView({ progress, onNavigate, onToggleFreeMode }: Dashbo
             <button
               type="button"
               className="btn btn--secondary"
-              onClick={() => onNavigate({ name: 'play-review' })}
+              onClick={() =>
+                onNavigate({ name: 'play-review', sessionNonce: Date.now() })
+              }
             >
               <RotateCcw size={17} aria-hidden="true" />
               Repasar Fallos ({progress.wrongQuestionIds.length})
@@ -110,8 +131,10 @@ export function DashboardView({ progress, onNavigate, onToggleFreeMode }: Dashbo
               <span className="kpi-card__label">Precisión</span>
             </div>
             <div className="kpi-card">
-              <span className="kpi-card__val">{progress.bestStreak}</span>
-              <span className="kpi-card__label">Mejor racha</span>
+              <span className="kpi-card__val">
+                {totalExplored}/{ALL_QUESTIONS.length}
+              </span>
+              <span className="kpi-card__label">Exploradas</span>
             </div>
             <div className="kpi-card">
               <span className="kpi-card__val">
@@ -127,9 +150,60 @@ export function DashboardView({ progress, onNavigate, onToggleFreeMode }: Dashbo
             onClick={() => onNavigate({ name: 'encyclopedia' })}
           >
             <BookOpen size={16} aria-hidden="true" />
-            Explorar Enciclopedia de Componentes
+            Explorar Enciclopedia 3D de Componentes
           </button>
         </aside>
+      </section>
+
+      {/* Intelligent Adaptive Mastery Analytics Panel */}
+      <section className="adaptive-panel" aria-labelledby="adaptive-heading">
+        <div className="adaptive-panel__head">
+          <div>
+            <span className="eyebrow" style={{ color: 'var(--accent-violet)' }}>
+              <Sparkles size={14} aria-hidden="true" />
+              Diagnóstico de Educación Inteligente
+            </span>
+            <h2 id="adaptive-heading" style={{ margin: 0, fontSize: '1.15rem' }}>
+              Mapa de Dominio por Competencias Técnicas
+            </h2>
+          </div>
+
+          <p className="module-meta" style={{ margin: 0 }}>
+            {weakSkills.length > 0
+              ? `Puntos débiles detectados: ${weakSkills.map((s) => s.skill.shortLabel).join(', ')}`
+              : developingSkills.length > 0
+                ? `En consolidación: ${developingSkills.map((s) => s.skill.shortLabel).join(', ')}`
+                : 'Completa retos para detectar tus puntos débiles y adaptar las sesiones'}
+          </p>
+        </div>
+
+        <div className="skill-grid">
+          {skillMasteries.map((sm) => {
+            const statusText =
+              sm.status === 'new'
+                ? 'Sin evaluar'
+                : sm.status === 'weak'
+                  ? `Reforzar · ${sm.masteryPct}%`
+                  : sm.status === 'developing'
+                    ? `En progreso · ${sm.masteryPct}%`
+                    : `Dominado · ${sm.masteryPct}%`;
+
+            return (
+              <div key={sm.skill.id} className={`skill-chip skill-chip--${sm.status}`}>
+                <div className="skill-chip__top">
+                  <span className="skill-chip__name">{sm.skill.shortLabel}</span>
+                  <span className="skill-chip__pct">{statusText}</span>
+                </div>
+                <div className="skill-bar" aria-hidden="true">
+                  <div
+                    className={`skill-bar__fill skill-bar__fill--${sm.status}`}
+                    style={{ inlineSize: `${sm.masteryPct < 0 ? 6 : sm.masteryPct}%` }}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </section>
 
       {/* Campaign vs Free mode toggle */}
@@ -138,7 +212,7 @@ export function DashboardView({ progress, onNavigate, onToggleFreeMode }: Dashbo
           <Compass size={18} aria-hidden="true" />
           <span>
             {progress.freeMode
-              ? 'Modo Libre activo: accede a cualquier módulo disponible en el orden que prefieras.'
+              ? 'Modo Libre activo: accede a cualquier tema y recibe tandas adaptativas de 10 preguntas distintas cada vez.'
               : 'Modo Campaña activo: supera cada semana con ≥ 60% para desbloquear la siguiente.'}
           </span>
         </div>
@@ -180,6 +254,7 @@ export function DashboardView({ progress, onNavigate, onToggleFreeMode }: Dashbo
                 const res = progress.moduleResults[mod.id];
                 const unlocked = mod.status === 'available' && isModuleUnlocked(mod.id);
                 const isSoon = mod.status === 'coming-soon';
+                const exploredInMod = isSoon ? 0 : countExploredQuestions(mod.questions, progress);
 
                 return (
                   <div key={mod.id} className="module-card-wrap">
@@ -232,9 +307,7 @@ export function DashboardView({ progress, onNavigate, onToggleFreeMode }: Dashbo
                         <span className="module-meta">
                           {isSoon
                             ? 'En hoja de ruta'
-                            : res
-                              ? `Mejor: ${res.bestScorePct}% · ${mod.questions.length} retos`
-                              : `${mod.questions.length} retos · ~${mod.estimatedMinutes} min`}
+                            : `Banco: ${exploredInMod}/${mod.questions.length} · Tandas de ${mod.sessionSize}`}
                         </span>
 
                         {isSoon ? (
@@ -243,10 +316,16 @@ export function DashboardView({ progress, onNavigate, onToggleFreeMode }: Dashbo
                           <button
                             type="button"
                             className="btn btn--primary"
-                            onClick={() => onNavigate({ name: 'play-module', moduleId: mod.id })}
+                            onClick={() =>
+                              onNavigate({
+                                name: 'play-module',
+                                moduleId: mod.id,
+                                sessionNonce: Date.now(),
+                              })
+                            }
                           >
                             <Play size={15} aria-hidden="true" />
-                            {res ? 'Rejugar' : 'Jugar'}
+                            {res ? 'Nueva tanda' : 'Jugar'}
                           </button>
                         ) : (
                           <button type="button" className="btn btn--ghost" disabled>

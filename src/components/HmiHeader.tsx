@@ -1,6 +1,7 @@
 import {
   AlertTriangle,
   BookOpen,
+  BrainCircuit,
   Cpu,
   Info,
   LayoutGrid,
@@ -53,7 +54,7 @@ export function HmiHeader({
             <span className="brand-btn__title">AutoQuiz Industrial</span>
             <span className="brand-btn__status">
               <span className="led-dot" aria-hidden="true" />
-              HMI RUN · ZONA 1 ACTIVA
+              HMI v2.0 · EDUCACIÓN INTELIGENTE
             </span>
           </span>
         </button>
@@ -71,6 +72,16 @@ export function HmiHeader({
 
           <button
             type="button"
+            className={`nav-pill nav-pill--smart ${view.name === 'play-adaptive' ? 'nav-pill--active' : ''}`}
+            onClick={() => onNavigate({ name: 'play-adaptive', sessionNonce: Date.now() })}
+            aria-current={view.name === 'play-adaptive' ? 'page' : undefined}
+          >
+            <BrainCircuit size={16} aria-hidden="true" />
+            <span>Plan IA</span>
+          </button>
+
+          <button
+            type="button"
             className={`nav-pill nav-pill--alert ${view.name === 'play-emergency' ? 'nav-pill--active' : ''}`}
             onClick={() => onNavigate({ name: 'play-emergency' })}
             aria-current={view.name === 'play-emergency' ? 'page' : undefined}
@@ -82,7 +93,7 @@ export function HmiHeader({
           <button
             type="button"
             className={`nav-pill ${view.name === 'play-review' ? 'nav-pill--active' : ''}`}
-            onClick={() => onNavigate({ name: 'play-review' })}
+            onClick={() => onNavigate({ name: 'play-review', sessionNonce: Date.now() })}
             aria-current={view.name === 'play-review' ? 'page' : undefined}
           >
             <RotateCcw size={16} aria-hidden="true" />

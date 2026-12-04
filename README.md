@@ -1,25 +1,24 @@
 # AutoQuiz Industrial · Entrenador HMI de Automatización y Robótica
 
-Juego educativo web de código abierto con estética **panel HMI / SCADA** pensado para estudiar **Automatización Industrial, Cuadros Eléctricos, Sensores, Actuadores, PLCs y Robótica** de forma visual e interactiva.
+Juego educativo web de código abierto con estética **panel HMI / SCADA** pensado para estudiar **Automatización Industrial, Cuadros Eléctricos, Sensores, Actuadores, PLCs y Robótica** de forma visual, realista e inteligente.
 
 🌐 **Demo en vivo (GitHub Pages):** https://gerugo.github.io/PLC-Quiz/  
 📦 **Repositorio:** https://github.com/Gerugo/PLC-Quiz
 
-## Características (v1.0 — Zona 1 Completa)
+## Novedades v2.0
 
-- **4 mecánicas interactivas:**
-  - **Quiz Visual y Casos de Planta** con ilustraciones técnicas vectoriales SVG.
-  - **Inspección de Cuadro Eléctrico por Hotspots:** haz clic directamente sobre el diferencial, guardamotor, contactor, fuente 24V, PLC, switch o bornas PE dentro del armario.
-  - **Emparejar Conceptos:** Sensor ↔ Principio físico, aparamenta ↔ función, actuadores ↔ características.
-  - **Ordenar Secuencias:** Pirámide CIM y Ciclo de Scan del PLC.
-- **Modo Parada de Emergencia (Contrarreloj 60s):** rachas con multiplicador `×2`/`×3`, bonificación de tiempo y récord local.
-- **Repaso Inteligente de Fallos:** guarda automáticamente en `localStorage` los retos fallados hasta que los domines.
-- **Enciclopedia de Taller:** 36 fichas técnicas consultables y desbloqueables con principio físico, uso habitual y consejo práctico.
-- **100 % estático y listo para GitHub Pages:** sin servidor ni base de datos, con tema oscuro HMI y claro Blueprint.
+- **Ilustraciones 3D isométricas realistas:** estética técnica unificada sobre fondo amarillo cálido (`#EBB93E`) con aparamenta DIN, sensores, actuadores y diagramas con profundidad 3D y contornos nítidos.
+- **Banco masivo de 114 retos únicos en Zona 1** (26–32 preguntas por tema) jugables en **tandas adaptativas de 10 preguntas** para que al repetir un tema siempre aparezcan preguntas distintas.
+- **Motor de Educación Inteligente (`src/utils/adaptiveEngine.ts`):**
+  - Mide tu dominio en tiempo real sobre **12 competencias técnicas** (Protecciones, Cableado DIN, Maniobra OT, Pirámide CIM, Procesos, Ciclo de Scan, Proximidad, Variables de Proceso, Visión/4–20 mA, Neumática/Hidráulica, Eléctricos/Servos, Piezo/SMA).
+  - Aplica enfriamiento anti-repetición (`recentQuestionIds`), prioriza preguntas nuevas y refuerza automáticamente tus puntos débiles con preguntas diferentes.
+  - Incluye el modo dedicado **Plan IA (Entrenamiento Inteligente)** y un panel visual de diagnóstico de competencias en el Mapa de Planta.
+- **4 mecánicas interactivas:** Quiz visual y casos de taller, Inspección de Cuadro Eléctrico por Hotspots, Emparejar conceptos y Ordenar secuencias.
+- **Contrarreloj (60s), Repaso de Fallos y Enciclopedia 3D** con 36 fichas técnicas desbloqueables.
 
 ## Hoja de Ruta del Temario
 
-- [x] **Zona 1 (Activa):** Cuadro Eléctrico + Semana 1 (Fundamentos/CIM) + Semana 2 (Sensores) + Semana 3 (Actuadores).
+- [x] **Zona 1 (Activa · 114 retos):** Cuadro Eléctrico + Semana 1 (Fundamentos/CIM) + Semana 2 (13 Familias de Sensores) + Semana 3 (7 Familias de Actuadores).
 - [ ] **Zona 2:** PLCs (IEC 61131-3), CNC/DCS, Comunicaciones Industriales I y II, PROFINET, Modbus, OPC UA y Seguridad.
 - [ ] **Zona 3:** Fabricantes de PLC (Schneider Electric, Omron y Siemens TIA Portal).
 - [ ] **Zona 4:** Supervisión SCADA y HMI (AVEVA Edge y Siemens WinCC).
@@ -32,16 +31,7 @@ npm install
 npm run dev
 ```
 
-## Publicar en GitHub Pages
-
-1. Enlaza el remoto y sube la rama `main`:
-   ```bash
-   git remote add origin https://github.com/Gerugo/PLC-Quiz.git
-   git push -u origin main
-   ```
-2. En GitHub ve a **Settings → Pages → Build and deployment → Source** y elige **GitHub Actions**. En menos de 1 minuto la web quedará pública en `https://gerugo.github.io/PLC-Quiz/`.
-
 ## Cómo añadir futuras semanas o imágenes autorizadas
 
-- **Nuevos módulos:** crea un archivo en `src/data/modules/semanaXX.ts` siguiendo el tipo `Question` de `src/types/game.ts` y regístralo en `src/data/curriculum.ts`.
-- **Fotografías reales (si dispones de permiso):** coloca las imágenes en `public/images/custom/` y añade su ruta en `src/data/assetOverrides.ts`. La app las cargará automáticamente con respaldo SVG.
+- **Nuevos módulos:** crea un archivo en `src/data/modules/semanaXX.ts` asignando `skillId` a cada pregunta y regístralo en `src/data/curriculum.ts` y `src/data/skills.ts`.
+- **Fotografías reales (si dispones de permiso):** coloca las imágenes en `public/images/custom/` y añade su ruta en `CUSTOM_IMAGE_OVERRIDES` dentro de `src/data/assetOverrides.ts`.

@@ -43,6 +43,27 @@ export type VisualId =
   | 'solenoide'
   | 'memoria-forma';
 
+export type SkillId =
+  | 'protecciones-electricas'
+  | 'cableado-montaje'
+  | 'maniobra-redes-cuadro'
+  | 'arquitectura-cim'
+  | 'tipos-y-procesos'
+  | 'control-y-scan'
+  | 'sensores-proximidad'
+  | 'sensores-proceso'
+  | 'sensores-posicion-vision'
+  | 'actuadores-fluidos'
+  | 'actuadores-electricos'
+  | 'actuadores-especiales';
+
+export interface SkillDefinition {
+  id: SkillId;
+  moduleId: string;
+  label: string;
+  shortLabel: string;
+}
+
 export type CabinetHotspotId =
   | 'magnetotermico'
   | 'diferencial'
@@ -60,6 +81,7 @@ export type CabinetHotspotId =
 export interface BaseQuestion {
   id: string;
   moduleId: string;
+  skillId: SkillId;
   tag: string;
   prompt: string;
   explanation: string;
@@ -125,6 +147,7 @@ export interface ModuleDefinition {
   subtitle: string;
   status: 'available' | 'coming-soon';
   estimatedMinutes: number;
+  sessionSize: number;
   visualId: VisualId;
   syllabusTopics: string[];
   questions: Question[];
@@ -159,13 +182,24 @@ export interface ModuleResult {
   lastPlayedIso: string;
 }
 
+export interface QuestionStat {
+  attempts: number;
+  correct: number;
+  wrong: number;
+  consecutiveCorrect: number;
+  lastSeenAt: number;
+  lastCorrect: boolean;
+}
+
 export interface UserProgress {
-  schemaVersion: 1;
+  schemaVersion: 2;
   xp: number;
   bestStreak: number;
   totalAnswered: number;
   totalCorrect: number;
   moduleResults: Record<string, ModuleResult>;
+  questionStats: Record<string, QuestionStat>;
+  recentQuestionIds: string[];
   wrongQuestionIds: string[];
   unlockedGlossaryIds: string[];
   emergencyBestScore: number;
@@ -174,9 +208,26 @@ export interface UserProgress {
   theme: 'dark' | 'light';
 }
 
+export interface SkillMastery {
+  skill: SkillDefinition;
+  attempts: number;
+  correct: number;
+  masteryPct: number; // 0-100, or -1 if unassessed
+  status: 'new' | 'weak' | 'developing' | 'mastered';
+}
+
+export interface AdaptiveDeckResult {
+  questions: Question[];
+  freshCount: number;
+  reinforceCount: number;
+  reviewCount: number;
+  targetedSkills: string[];
+}
+
 export type AppView =
   | { name: 'dashboard' }
-  | { name: 'play-module'; moduleId: string }
-  | { name: 'play-review' }
+  | { name: 'play-module'; moduleId: string; sessionNonce: number }
+  | { name: 'play-adaptive'; sessionNonce: number }
+  | { name: 'play-review'; sessionNonce: number }
   | { name: 'play-emergency' }
   | { name: 'encyclopedia' };

@@ -1,14 +1,16 @@
 import { useState } from 'react';
-import { ArrowLeft, Flame, RotateCcw, Star, Trophy } from 'lucide-react';
-import type { Question } from '../types/game';
+import { ArrowLeft, BrainCircuit, Flame, Shuffle, Star, Trophy } from 'lucide-react';
+import type { AdaptiveDeckResult, Question } from '../types/game';
 import { QuestionStage } from './QuestionStage';
 
 interface QuizSessionViewProps {
   title: string;
   subtitle: string;
   questions: Question[];
+  adaptiveMeta?: Omit<AdaptiveDeckResult, 'questions'>;
   onRecordAnswer: (question: Question, isCorrect: boolean, currentStreak: number) => void;
   onCompleteSession: (scorePct: number, stars: 0 | 1 | 2 | 3) => void;
+  onPlayNewSet?: () => void;
   onExit: () => void;
   onOpenGlossary: (glossaryId: string) => void;
 }
@@ -17,8 +19,10 @@ export function QuizSessionView({
   title,
   subtitle,
   questions,
+  adaptiveMeta,
   onRecordAnswer,
   onCompleteSession,
+  onPlayNewSet,
   onExit,
   onOpenGlossary,
 }: QuizSessionViewProps) {
@@ -70,14 +74,6 @@ export function QuizSessionView({
     }
   };
 
-  const handleRestart = () => {
-    setIndex(0);
-    setCorrectCount(0);
-    setStreak(0);
-    setBestSessionStreak(0);
-    setFinished(false);
-  };
-
   if (finished) {
     const pct = Math.round((correctCount / questions.length) * 100);
     const stars: 0 | 1 | 2 | 3 = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
@@ -96,21 +92,24 @@ export function QuizSessionView({
               : pct >= 70
                 ? '¡Buen diagnóstico técnico!'
                 : pct >= 50
-                  ? 'Módulo superado · Repasa detalles'
-                  : 'Requiere revisión en taller'}
+                  ? 'Tanda superada · Motor adaptativo actualizado'
+                  : 'Puntos débiles detectados para tu próxima tanda'}
           </h1>
           <p className="summary-score">{pct}%</p>
           <p className="hero-panel__lead" style={{ marginInline: 'auto' }}>
             Has acertado <strong>{correctCount}</strong> de <strong>{questions.length}</strong> retos · Mejor racha:{' '}
-            <strong>{bestSessionStreak}</strong>
+            <strong>{bestSessionStreak}</strong>. Tu perfil de competencias ya se ha actualizado para personalizar la
+            siguiente tanda.
           </p>
           <div className="hero-actions" style={{ justifyContent: 'center' }}>
-            <button type="button" className="btn btn--primary" onClick={onExit}>
+            {onPlayNewSet && (
+              <button type="button" className="btn btn--primary" onClick={onPlayNewSet}>
+                <Shuffle size={16} aria-hidden="true" />
+                Siguiente tanda (10 retos distintos)
+              </button>
+            )}
+            <button type="button" className="btn btn--secondary" onClick={onExit}>
               Volver al Mapa
-            </button>
-            <button type="button" className="btn btn--secondary" onClick={handleRestart}>
-              <RotateCcw size={16} aria-hidden="true" />
-              Repetir Módulo
             </button>
           </div>
         </section>
@@ -141,13 +140,28 @@ export function QuizSessionView({
 
       <div style={{ marginBlockEnd: '1rem' }}>
         <h1 style={{ margin: '0 0 0.25rem', fontSize: '1.25rem' }}>{title}</h1>
-        <p className="module-meta" style={{ margin: '0 0 0.6rem' }}>
+        <p className="module-meta" style={{ margin: '0 0 0.55rem' }}>
           {subtitle}
         </p>
+
+        {adaptiveMeta && (
+          <div className="adaptive-banner">
+            <BrainCircuit size={15} aria-hidden="true" />
+            <span>
+              <strong>Selección Inteligente:</strong> {adaptiveMeta.freshCount} nuevas ·{' '}
+              {adaptiveMeta.reinforceCount} refuerzo adaptativo
+              {adaptiveMeta.targetedSkills.length > 0
+                ? ` (${adaptiveMeta.targetedSkills.slice(0, 3).join(', ')})`
+                : ''}
+              {adaptiveMeta.reviewCount > 0 ? ` · ${adaptiveMeta.reviewCount} consolidación` : ''}
+            </span>
+          </div>
+        )}
+
         <div
           className="progress-track"
           role="progressbar"
-          aria-label="Progreso del módulo"
+          aria-label="Progreso de la tanda"
           aria-valuenow={progressPct}
           aria-valuemin={0}
           aria-valuemax={100}

@@ -1,359 +1,199 @@
 import type { ReactNode } from 'react';
 import type { VisualId } from '../../types/game';
 
+const INK = '#1a2332';
+
 export function renderCabinetPartSvg(visualId: VisualId): ReactNode | null {
   switch (visualId) {
-    case 'cuadro-fuerza-control':
-      return (
-        <>
-          {/* Cabinet frame */}
-          <rect x="24" y="16" width="312" height="178" rx="8" fill="#111c2e" stroke="#334155" strokeWidth="2.5" />
-          {/* Left: Fuerza */}
-          <rect x="34" y="26" width="142" height="158" rx="5" fill="#1e1718" stroke="#f59e0b" strokeWidth="1.5" strokeDasharray="5 3" />
-          <rect x="44" y="34" width="122" height="22" rx="3" fill="#78350f" />
-          <text x="105" y="49" textAnchor="middle" fill="#fde68a" fontSize="10.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">FUERZA · 400V AC</text>
-          {/* DIN rail left */}
-          <rect x="42" y="96" width="126" height="10" fill="#64748b" />
-          {/* Breakers & Contactor */}
-          <rect x="48" y="68" width="26" height="58" rx="2" fill="#cbd5e1" stroke="#334155" strokeWidth="1.5" />
-          <rect x="55" y="88" width="12" height="14" rx="1" fill="#0f172a" />
-          <rect x="82" y="68" width="32" height="58" rx="2" fill="#e2e8f0" stroke="#334155" strokeWidth="1.5" />
-          <circle cx="98" cy="95" r="8" fill="#f59e0b" stroke="#0f172a" strokeWidth="1.5" />
-          <rect x="122" y="66" width="38" height="62" rx="2" fill="#475569" stroke="#94a3b8" strokeWidth="1.5" />
-          <rect x="130" y="82" width="22" height="12" fill="#0ea5e9" />
-          <text x="105" y="152" textAnchor="middle" fill="#fdba74" fontSize="9.5" fontFamily="Inter, sans-serif">Magnetotérmicos, Guardamotor</text>
-          <text x="105" y="166" textAnchor="middle" fill="#fdba74" fontSize="9.5" fontFamily="Inter, sans-serif">Contactores y Variadores</text>
-
-          {/* Right: Control */}
-          <rect x="184" y="26" width="142" height="158" rx="5" fill="#0f1f2c" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="5 3" />
-          <rect x="194" y="34" width="122" height="22" rx="3" fill="#0c4a6e" />
-          <text x="255" y="49" textAnchor="middle" fill="#bae6fd" fontSize="10.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">CONTROL · 24V DC</text>
-          {/* DIN rail right */}
-          <rect x="192" y="96" width="126" height="10" fill="#64748b" />
-          {/* PSU + PLC + Switch */}
-          <rect x="198" y="68" width="30" height="58" rx="2" fill="#334155" stroke="#38bdf8" strokeWidth="1.5" />
-          <circle cx="213" cy="82" r="3.5" fill="#10b981" />
-          <rect x="234" y="68" width="46" height="58" rx="2" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.5" />
-          <circle cx="244" cy="80" r="2.8" fill="#10b981" />
-          <circle cx="253" cy="80" r="2.8" fill="#f59e0b" />
-          <rect x="242" y="90" width="30" height="14" rx="2" fill="#0f172a" />
-          <rect x="286" y="72" width="28" height="50" rx="2" fill="#334155" stroke="#94a3b8" strokeWidth="1.5" />
-          <rect x="292" y="80" width="7" height="7" fill="#0f172a" />
-          <rect x="302" y="80" width="7" height="7" fill="#0f172a" />
-          <rect x="292" y="92" width="7" height="7" fill="#0f172a" />
-          <rect x="302" y="92" width="7" height="7" fill="#0f172a" />
-          <text x="255" y="152" textAnchor="middle" fill="#7dd3fc" fontSize="9.5" fontFamily="Inter, sans-serif">Fuente 24V, PLC, Switch OT</text>
-          <text x="255" y="166" textAnchor="middle" fill="#7dd3fc" fontSize="9.5" fontFamily="Inter, sans-serif">Relés y Bornas de E/S</text>
-        </>
-      );
-
-    case 'diferencial':
-      return (
-        <>
-          {/* DIN rail */}
-          <rect x="20" y="96" width="320" height="16" fill="#475569" opacity="0.6" />
-          {/* Main body */}
-          <rect x="118" y="24" width="124" height="160" rx="6" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="2" />
-          <rect x="128" y="34" width="104" height="24" rx="3" fill="#cbd5e1" />
-          {/* Terminals top/bottom */}
-          <circle cx="148" cy="46" r="6" fill="#334155" />
-          <circle cx="212" cy="46" r="6" fill="#334155" />
-          <circle cx="148" cy="170" r="6" fill="#334155" />
-          <circle cx="212" cy="170" r="6" fill="#334155" />
-          {/* Front label & 30mA spec */}
-          <rect x="128" y="64" width="104" height="32" rx="3" fill="#0f172a" />
-          <text x="133" y="79" fill="#38bdf8" fontSize="9.2" fontFamily="JetBrains Mono, monospace" fontWeight="700">IΔn = 30mA</text>
-          <text x="133" y="91" fill="#94a3b8" fontSize="8.2" fontFamily="JetBrains Mono, monospace">230V~ 40A</text>
-          {/* Blue/Amber TEST button */}
-          <rect x="202" y="69" width="24" height="22" rx="3" fill="#f59e0b" stroke="#78350f" strokeWidth="1.5" />
-          <text x="214" y="84" textAnchor="middle" fill="#0f172a" fontSize="11" fontFamily="JetBrains Mono, monospace" fontWeight="800">T</text>
-          {/* Toggle lever */}
-          <rect x="140" y="106" width="80" height="44" rx="4" fill="#cbd5e1" stroke="#64748b" />
-          <rect x="150" y="114" width="60" height="22" rx="4" fill="#0284c7" stroke="#0c4a6e" strokeWidth="1.5" />
-          <text x="180" y="129" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">I · ON</text>
-          {/* Toroidal schematic callout on right */}
-          <circle cx="296" cy="104" r="24" fill="none" stroke="#38bdf8" strokeWidth="2.5" />
-          <path d="M286 72v64M306 72v64" stroke="#f59e0b" strokeWidth="2.5" />
-          <text x="296" y="148" textAnchor="middle" fill="#7dd3fc" fontSize="9.5" fontFamily="JetBrains Mono, monospace">I₁ ≠ I₂ → TRIP</text>
-          {/* Human safety icon left */}
-          <circle cx="64" cy="84" r="10" fill="none" stroke="#10b981" strokeWidth="2" />
-          <path d="M48 122c0-12 32-12 32 0" fill="none" stroke="#10b981" strokeWidth="2" />
-          <text x="64" y="146" textAnchor="middle" fill="#6ee7b7" fontSize="9.5" fontFamily="Inter, sans-serif" fontWeight="600">Protección</text>
-          <text x="64" y="159" textAnchor="middle" fill="#6ee7b7" fontSize="9.5" fontFamily="Inter, sans-serif" fontWeight="600">Personas</text>
-        </>
-      );
-
-    case 'magnetotermico':
-      return (
-        <>
-          <rect x="20" y="96" width="320" height="16" fill="#475569" opacity="0.6" />
-          <rect x="132" y="24" width="96" height="160" rx="6" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="2" />
-          <circle cx="158" cy="42" r="5.5" fill="#334155" />
-          <circle cx="202" cy="42" r="5.5" fill="#334155" />
-          <circle cx="158" cy="168" r="5.5" fill="#334155" />
-          <circle cx="202" cy="168" r="5.5" fill="#334155" />
-          <rect x="142" y="56" width="76" height="28" rx="3" fill="#0f172a" />
-          <text x="180" y="74" textAnchor="middle" fill="#38bdf8" fontSize="13" fontFamily="JetBrains Mono, monospace" fontWeight="700">C16 · 6kA</text>
-          <rect x="148" y="94" width="64" height="52" rx="4" fill="#cbd5e1" stroke="#64748b" />
-          <rect x="156" y="104" width="48" height="22" rx="3" fill="#1e293b" />
-          <text x="180" y="119" textAnchor="middle" fill="#f8fafc" fontSize="9.5" fontFamily="JetBrains Mono, monospace">I · ON</text>
-          {/* Thermal & Magnetic symbols */}
-          <path d="M52 62v22h14v18H52v26" fill="none" stroke="#f59e0b" strokeWidth="2.5" />
-          <text x="62" y="148" textAnchor="middle" fill="#fde68a" fontSize="9.5" fontFamily="Inter, sans-serif" fontWeight="600">Térmico</text>
-          <text x="62" y="161" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="Inter, sans-serif">Sobrecarga</text>
-          <path d="M294 62v18c12 0 12 18 0 18v30" fill="none" stroke="#38bdf8" strokeWidth="2.5" />
-          <text x="296" y="148" textAnchor="middle" fill="#7dd3fc" fontSize="9.5" fontFamily="Inter, sans-serif" fontWeight="600">Magnético</text>
-          <text x="296" y="161" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="Inter, sans-serif">Cortocircuito</text>
-        </>
-      );
-
     case 'guardamotor':
       return (
-        <>
-          <rect x="20" y="96" width="320" height="16" fill="#475569" opacity="0.6" />
-          {/* 3-phase lines in/out */}
-          <path d="M148 10v20M180 10v20M212 10v20M148 180v20M180 180v20M212 180v20" stroke="#f59e0b" strokeWidth="3" />
-          {/* Body */}
-          <rect x="122" y="28" width="116" height="154" rx="7" fill="#334155" stroke="#94a3b8" strokeWidth="2" />
-          <rect x="132" y="38" width="96" height="134" rx="4" fill="#1e293b" />
-          {/* Start/Stop rockers */}
-          <rect x="142" y="48" width="34" height="28" rx="4" fill="#ef4444" stroke="#991b1b" strokeWidth="1.5" />
-          <text x="159" y="66" textAnchor="middle" fill="#ffffff" fontSize="11" fontFamily="JetBrains Mono, monospace" fontWeight="700">0</text>
-          <rect x="184" y="48" width="34" height="28" rx="4" fill="#10b981" stroke="#065f46" strokeWidth="1.5" />
-          <text x="201" y="66" textAnchor="middle" fill="#0f172a" fontSize="11" fontFamily="JetBrains Mono, monospace" fontWeight="700">I</text>
-          {/* Current setting dial */}
-          <circle cx="180" cy="122" r="24" fill="#0f172a" stroke="#f59e0b" strokeWidth="2.5" />
-          <line x1="180" y1="122" x2="195" y2="108" stroke="#f59e0b" strokeWidth="3" strokeLinecap="round" />
-          <circle cx="180" cy="122" r="4" fill="#e2e8f0" />
-          <text x="180" y="162" textAnchor="middle" fill="#fde68a" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">4.0 – 6.3 A</text>
-          {/* Motor badge */}
-          <circle cx="300" cy="104" r="24" fill="#0f172a" stroke="#38bdf8" strokeWidth="2" />
-          <text x="300" y="109" textAnchor="middle" fill="#38bdf8" fontSize="14" fontFamily="JetBrains Mono, monospace" fontWeight="700">M 3~</text>
-          <path d="M238 104h36" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 3" />
-        </>
-      );
-
-    case 'fusible-electronico':
-      return (
-        <>
-          <rect x="20" y="98" width="320" height="14" fill="#475569" opacity="0.6" />
-          <rect x="108" y="24" width="144" height="162" rx="7" fill="#1e293b" stroke="#38bdf8" strokeWidth="2" />
-          <rect x="118" y="34" width="124" height="24" rx="3" fill="#0f172a" />
-          <text x="180" y="50" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">24V DC · 4 CH</text>
-          {/* 4 channels with LEDs & reset buttons */}
-          {[0, 1, 2, 3].map((ch) => {
-            const x = 126 + ch * 29;
-            const fault = ch === 2;
-            return (
-              <g key={ch}>
-                <rect x={x} y="68" width="22" height="90" rx="3" fill="#0f172a" stroke="#334155" />
-                <text x={x + 11} y="82" textAnchor="middle" fill="#94a3b8" fontSize="8" fontFamily="JetBrains Mono, monospace">
-                  C{ch + 1}
-                </text>
-                <circle cx={x + 11} cy="98" r="5" fill={fault ? '#ef4444' : '#10b981'} />
-                <rect x={x + 4} y="114" width="14" height="14" rx="2" fill={fault ? '#f59e0b' : '#334155'} />
-                <text x={x + 11} y="124" textAnchor="middle" fill={fault ? '#0f172a' : '#cbd5e1'} fontSize="7" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-                  R
-                </text>
-                <text x={x + 11} y="149" textAnchor="middle" fill="#7dd3fc" fontSize="7.5" fontFamily="JetBrains Mono, monospace">
-                  {fault ? 'TRIP' : '4A'}
-                </text>
-              </g>
-            );
-          })}
-          <text x="180" y="176" textAnchor="middle" fill="#6ee7b7" fontSize="8.5" fontFamily="Inter, sans-serif">Corte selectivo + Rearme por pulsador</text>
-        </>
-      );
-
-    case 'fuente-24v':
-      return (
-        <>
-          <rect x="20" y="98" width="320" height="14" fill="#475569" opacity="0.6" />
-          <rect x="114" y="22" width="132" height="166" rx="7" fill="#334155" stroke="#94a3b8" strokeWidth="2" />
-          {/* Cooling vents */}
-          {[0, 1, 2, 3, 4].map((i) => (
-            <rect key={i} x={126 + i * 22} y="32" width="14" height="16" rx="2" fill="#0f172a" />
+        <g stroke={INK} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+          {/* Ground shadow */}
+          <ellipse cx="184" cy="186" rx="74" ry="11" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* 3D Isometric dark charcoal DIN body */}
+          {/* Left side face */}
+          <polygon points="116,42 152,22 152,164 116,184" fill="#475569" />
+          {/* DIN rail rear notch */}
+          <polygon points="116,86 126,80 126,126 116,132" fill="#334155" />
+          {/* Top face with 3 power terminals */}
+          <polygon points="116,42 184,14 252,42 184,70" fill="#64748b" />
+          {[0, 1, 2].map((i) => (
+            <ellipse key={i} cx={154 + i * 24} cy={38 + i * 7} rx="7" ry="4" fill="#1e293b" />
           ))}
-          <rect x="126" y="58" width="108" height="84" rx="4" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.5" />
-          <text x="180" y="80" textAnchor="middle" fill="#f8fafc" fontSize="13" fontFamily="JetBrains Mono, monospace" fontWeight="700">24V DC · 10A</text>
-          <text x="180" y="96" textAnchor="middle" fill="#94a3b8" fontSize="9" fontFamily="JetBrains Mono, monospace">IN: 230V AC 50Hz</text>
-          {/* DC OK LED */}
-          <circle cx="152" cy="120" r="6" fill="#10b981" />
-          <text x="164" y="124" fill="#6ee7b7" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="700">DC OK</text>
-          {/* Output terminals */}
-          <rect x="128" y="152" width="46" height="24" rx="3" fill="#dc2626" />
-          <text x="151" y="168" textAnchor="middle" fill="#ffffff" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="700">+24V</text>
-          <rect x="186" y="152" width="46" height="24" rx="3" fill="#0f172a" stroke="#64748b" />
-          <text x="209" y="168" textAnchor="middle" fill="#e2e8f0" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="700">0V</text>
-          {/* Input/Output flow */}
-          <text x="58" y="100" textAnchor="middle" fill="#f59e0b" fontSize="11" fontFamily="JetBrains Mono, monospace" fontWeight="700">230V~</text>
-          <path d="M84 96h24" stroke="#f59e0b" strokeWidth="2.5" markerEnd="none" />
-          <path d="M252 96h24" stroke="#38bdf8" strokeWidth="2.5" />
-          <text x="308" y="100" textAnchor="middle" fill="#38bdf8" fontSize="11" fontFamily="JetBrains Mono, monospace" fontWeight="700">24V=</text>
-        </>
+          {/* Main front-right face */}
+          <polygon points="184,70 252,42 252,160 184,188" fill="#334155" />
+          {/* Stepped front hood */}
+          <polygon points="146,56 184,70 184,188 146,172" fill="#475569" />
+          <polygon points="186,78 244,54 244,148 186,172" fill="#1e293b" />
+          {/* Red STOP button (3D extruded) */}
+          <polygon points="194,84 212,77 212,96 194,103" fill="#ef4444" />
+          <polygon points="190,81 208,74 212,77 194,84" fill="#f87171" />
+          <polygon points="190,81 194,84 194,103 190,100" fill="#b91c1c" />
+          {/* Green START button (3D extruded) */}
+          <polygon points="220,73 238,66 238,85 220,92" fill="#10b981" />
+          <polygon points="216,70 234,63 238,66 220,73" fill="#34d399" />
+          <polygon points="216,70 220,73 220,92 216,89" fill="#047857" />
+          {/* Precision Rotary Amperage Dial */}
+          <ellipse cx="215" cy="128" rx="19" ry="22" fill="#cbd5e1" />
+          <ellipse cx="218" cy="127" rx="14" ry="16" fill="#0f172a" />
+          <line x1="218" y1="127" x2="228" y2="115" stroke="#f59e0b" strokeWidth="3.2" />
+          <circle cx="218" cy="127" r="3.5" fill="#e2e8f0" />
+          {/* Bottom 3 screw terminals */}
+          {[0, 1, 2].map((i) => (
+            <circle key={i} cx={197 + i * 18} cy={173 - i * 7} r="4.5" fill="#94a3b8" />
+          ))}
+        </g>
       );
 
     case 'contactor':
       return (
-        <>
-          <rect x="116" y="22" width="128" height="166" rx="7" fill="#334155" stroke="#94a3b8" strokeWidth="2" />
-          {/* Top power terminals L1 L2 L3 */}
-          {['L1', 'L2', 'L3'].map((lbl, idx) => (
-            <g key={lbl}>
-              <rect x={128 + idx * 36} y="30" width="28" height="24" rx="3" fill="#0f172a" />
-              <text x={142 + idx * 36} y="46" textAnchor="middle" fill="#f59e0b" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-                {lbl}
-              </text>
+        <g stroke={INK} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="182" cy="186" rx="76" ry="12" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Rear magnetic coil housing */}
+          <polygon points="104,54 166,26 166,144 104,172" fill="#334155" />
+          {/* Top face with brass L1 L2 L3 terminals */}
+          <polygon points="104,54 176,20 256,52 184,86" fill="#94a3b8" />
+          {/* Separator barriers + brass screws top */}
+          {[0, 1, 2].map((i) => (
+            <g key={i}>
+              <polygon
+                points={`${154 + i * 24},${46 + i * 9} ${172 + i * 24},${38 + i * 9} ${186 + i * 24},${44 + i * 9} ${168 + i * 24},${52 + i * 9}`}
+                fill="#d97706"
+              />
+              <ellipse cx={170 + i * 24} cy={45 + i * 9} rx="5" ry="3" fill="#fde68a" />
             </g>
           ))}
-          {/* Center indicator */}
-          <rect x="128" y="64" width="104" height="72" rx="4" fill="#1e293b" stroke="#64748b" />
-          <rect x="158" y="78" width="44" height="16" rx="2" fill="#0ea5e9" />
-          <text x="180" y="90" textAnchor="middle" fill="#0f172a" fontSize="9" fontFamily="JetBrains Mono, monospace" fontWeight="700">KM1</text>
-          <text x="180" y="114" textAnchor="middle" fill="#bae6fd" fontSize="9.5" fontFamily="JetBrains Mono, monospace">Bobina A1–A2</text>
-          <text x="180" y="128" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="JetBrains Mono, monospace">24V DC / 230V~</text>
-          {/* Bottom power terminals T1 T2 T3 */}
-          {['T1', 'T2', 'T3'].map((lbl, idx) => (
-            <g key={lbl}>
-              <rect x={128 + idx * 36} y="148" width="28" height="24" rx="3" fill="#0f172a" />
-              <text x={142 + idx * 36} y="164" textAnchor="middle" fill="#38bdf8" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-                {lbl}
-              </text>
-            </g>
+          {/* Main front block */}
+          <polygon points="184,86 256,52 256,154 184,188" fill="#475569" />
+          <polygon points="140,68 184,86 184,188 140,170" fill="#64748b" />
+          {/* Front raised bridge with blue actuator indicator */}
+          <polygon points="194,94 246,69 246,132 194,157" fill="#334155" />
+          <polygon points="208,104 234,92 234,114 208,126" fill="#0ea5e9" />
+          {/* Side A1/A2 coil terminal tab */}
+          <polygon points="122,40 144,30 156,35 134,45" fill="#cbd5e1" />
+          <circle cx="139" cy="37" r="3" fill="#1e293b" />
+          {/* Bottom brass T1 T2 T3 terminals */}
+          {[0, 1, 2].map((i) => (
+            <circle key={i} cx={198 + i * 20} cy={170 - i * 9} r="5.5" fill="#d97706" />
           ))}
-          {/* Coil side callout */}
-          <rect x="268" y="82" width="66" height="44" rx="4" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.5" />
-          <text x="301" y="101" textAnchor="middle" fill="#38bdf8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">A1 ── A2</text>
-          <text x="301" y="116" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="Inter, sans-serif">Maniobra</text>
-          <path d="M244 104h24" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 3" />
-        </>
+        </g>
       );
 
-    case 'plc-s7':
+    case 'fuente-24v':
       return (
-        <>
-          <rect x="20" y="98" width="320" height="14" fill="#475569" opacity="0.55" />
-          {/* PLC Chassis */}
-          <rect x="86" y="24" width="188" height="162" rx="8" fill="#1e293b" stroke="#38bdf8" strokeWidth="2" />
-          {/* Top I/O strip (Inputs) */}
-          <rect x="98" y="34" width="164" height="24" rx="3" fill="#0f172a" stroke="#334155" />
-          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-            <circle key={i} cx={112 + i * 19} cy="46" r="3.5" fill={i % 3 === 0 ? '#10b981' : '#334155'} />
+        <g stroke={INK} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="182" cy="186" rx="76" ry="12" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Brushed aluminum metallic DIN power supply */}
+          <polygon points="108,46 172,18 250,46 186,74" fill="#e2e8f0" />
+          {/* Cooling vent slots on top */}
+          {[0, 1, 2, 3].map((i) => (
+            <line key={i} x1={146 + i * 16} y1={34 + i * 5} x2={174 + i * 16} y2={24 + i * 5} stroke="#334155" strokeWidth="3.5" />
           ))}
-          <text x="102" y="70" fill="#7dd3fc" fontSize="8.5" fontFamily="JetBrains Mono, monospace">DI 0.0 – 0.7 (Entradas 24V)</text>
-          {/* CPU Status LEDs */}
-          <rect x="98" y="78" width="76" height="54" rx="4" fill="#0f172a" stroke="#334155" />
-          <circle cx="112" cy="93" r="4" fill="#10b981" />
-          <text x="122" y="96" fill="#6ee7b7" fontSize="8.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">RUN/STOP</text>
-          <circle cx="112" cy="108" r="4" fill="#334155" />
-          <text x="122" y="111" fill="#94a3b8" fontSize="8.5" fontFamily="JetBrains Mono, monospace">ERROR</text>
-          <circle cx="112" cy="123" r="4" fill="#f59e0b" />
-          <text x="122" y="126" fill="#fde68a" fontSize="8.5" fontFamily="JetBrains Mono, monospace">MAINT</text>
-          {/* CPU label + RJ45 */}
-          <rect x="182" y="78" width="80" height="54" rx="4" fill="#0c4a6e" />
-          <text x="222" y="98" textAnchor="middle" fill="#e0f2fe" fontSize="11" fontFamily="JetBrains Mono, monospace" fontWeight="700">CPU PLC</text>
-          <text x="222" y="112" textAnchor="middle" fill="#7dd3fc" fontSize="8.5" fontFamily="JetBrains Mono, monospace">PROFINET</text>
-          <rect x="208" y="117" width="28" height="10" rx="1.5" fill="#0f172a" stroke="#38bdf8" />
-          {/* Bottom I/O strip (Outputs) */}
-          <text x="102" y="148" fill="#fdba74" fontSize="8.5" fontFamily="JetBrains Mono, monospace">DO 0.0 – 0.7 (Salidas)</text>
-          <rect x="98" y="154" width="164" height="22" rx="3" fill="#0f172a" stroke="#334155" />
-          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-            <circle key={i} cx={112 + i * 19} cy="165" r="3.5" fill={i === 1 || i === 4 ? '#f59e0b' : '#334155'} />
+          {/* Left aluminum wall */}
+          <polygon points="108,46 186,74 186,184 108,154" fill="#94a3b8" />
+          {/* Front metallic brushed face */}
+          <polygon points="186,74 250,46 250,156 186,184" fill="#cbd5e1" />
+          {/* Dark front control bezel */}
+          <polygon points="196,86 240,67 240,124 196,143" fill="#1e293b" />
+          {/* Glowing green DC OK LED */}
+          <circle cx="208" cy="100" r="5" fill="#10b981" />
+          <line x1="218" y1="95" x2="233" y2="89" stroke="#38bdf8" strokeWidth="3" />
+          {/* Adjustment potentiometer */}
+          <circle cx="222" cy="116" r="6" fill="#94a3b8" />
+          <line x1="219" y1="114" x2="225" y2="118" stroke={INK} strokeWidth="1.8" />
+          {/* Bottom screw terminal strip (+24V / 0V) */}
+          <polygon points="194,150 242,129 242,150 194,171" fill="#334155" />
+          <circle cx="204" cy="158" r="4" fill="#ef4444" />
+          <circle cx="218" cy="152" r="4" fill="#ef4444" />
+          <circle cx="232" cy="146" r="4" fill="#0ea5e9" />
+          {/* Side vents */}
+          {[0, 1, 2, 3].map((i) => (
+            <line key={i} x1="124" y1={84 + i * 14} x2="170" y2={100 + i * 14} stroke="#475569" strokeWidth="3" />
           ))}
-        </>
+        </g>
+      );
+
+    case 'fusible-electronico':
+      return (
+        <g stroke={INK} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="182" cy="186" rx="70" ry="11" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Slim dark-slate 4-channel electronic breaker */}
+          <polygon points="118,46 176,20 246,48 188,74" fill="#64748b" />
+          <polygon points="118,46 188,74 188,184 118,156" fill="#334155" />
+          <polygon points="188,74 246,48 246,158 188,184" fill="#1e293b" />
+          {/* 4 vertical channel slices */}
+          {[0, 1, 2, 3].map((ch) => {
+            const x = 196 + ch * 12;
+            const yTop = 76 - ch * 5;
+            const fault = ch === 2;
+            return (
+              <g key={ch}>
+                <line x1={x} y1={yTop} x2={x} y2={yTop + 98} stroke="#475569" strokeWidth="1.5" />
+                <circle cx={x + 6} cy={yTop + 22} r="3.6" fill={fault ? '#ef4444' : '#10b981'} />
+                <rect x={x + 3} y={yTop + 38} width="6" height="12" rx="1.5" fill={fault ? '#f59e0b' : '#94a3b8'} />
+                <circle cx={x + 6} cy={yTop + 76} r="3.2" fill="#38bdf8" />
+              </g>
+            );
+          })}
+          {/* Side DIN clip silhouette */}
+          <polygon points="118,88 108,92 108,126 118,130" fill="#475569" />
+        </g>
       );
 
     case 'bornas-tierra':
       return (
-        <>
-          {/* DIN Rail */}
-          <rect x="24" y="110" width="312" height="18" rx="2" fill="#64748b" stroke="#94a3b8" strokeWidth="1.5" />
-          {/* Grey feed-through terminals */}
-          {[0, 1, 2, 3].map((i) => (
-            <g key={i}>
-              <rect x={44 + i * 24} y="46" width="20" height="114" rx="3" fill="#94a3b8" stroke="#334155" strokeWidth="1.5" />
-              <circle cx={54 + i * 24} cy="64" r="4" fill="#0f172a" />
-              <circle cx={54 + i * 24} cy="142" r="4" fill="#0f172a" />
-            </g>
-          ))}
-          <text x="88" y="178" textAnchor="middle" fill="#cbd5e1" fontSize="9.5" fontFamily="Inter, sans-serif">Bornas de Paso</text>
-
-          {/* Green-Yellow PE Ground terminals */}
-          {[0, 1].map((i) => (
-            <g key={i}>
-              <rect x={156 + i * 26} y="46" width="22" height="114" rx="3" fill="#eab308" stroke="#15803d" strokeWidth="2" />
-              <rect x={156 + i * 26} y="82" width="22" height="40" fill="#16a34a" />
-              <circle cx={167 + i * 26} cy="64" r="4" fill="#0f172a" />
-              <circle cx={167 + i * 26} cy="142" r="4" fill="#0f172a" />
-            </g>
-          ))}
-          <text x="180" y="178" textAnchor="middle" fill="#86efac" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">PE · TIERRA</text>
-
-          {/* Red (+24V) & Black (0V) distributors */}
-          <rect x="228" y="46" width="42" height="114" rx="4" fill="#dc2626" stroke="#7f1d1d" strokeWidth="1.5" />
-          <text x="249" y="106" textAnchor="middle" fill="#ffffff" fontSize="11" fontFamily="JetBrains Mono, monospace" fontWeight="700">+24V</text>
-          <rect x="278" y="46" width="42" height="114" rx="4" fill="#1e293b" stroke="#64748b" strokeWidth="1.5" />
-          <text x="299" y="106" textAnchor="middle" fill="#e2e8f0" fontSize="11" fontFamily="JetBrains Mono, monospace" fontWeight="700">0V</text>
-          <text x="274" y="178" textAnchor="middle" fill="#fca5a5" fontSize="9.5" fontFamily="Inter, sans-serif">Repartidores</text>
-        </>
-      );
-
-    case 'seta-emergencia':
-      return (
-        <>
-          {/* Yellow safety enclosure */}
-          <rect x="108" y="24" width="144" height="156" rx="14" fill="#facc15" stroke="#a16207" strokeWidth="3" />
-          {/* Mounting screws */}
-          <circle cx="122" cy="38" r="4" fill="#713f12" />
-          <circle cx="238" cy="38" r="4" fill="#713f12" />
-          <circle cx="122" cy="166" r="4" fill="#713f12" />
-          <circle cx="238" cy="166" r="4" fill="#713f12" />
-          {/* Label ring */}
-          <circle cx="180" cy="102" r="54" fill="#fef08a" stroke="#ca8a04" strokeWidth="2" />
-          <text x="180" y="61" textAnchor="middle" fill="#0f172a" fontSize="8.5" fontFamily="JetBrains Mono, monospace" fontWeight="800">EMERGENCY STOP</text>
-          {/* Red mushroom button */}
-          <circle cx="180" cy="104" r="38" fill="#dc2626" stroke="#7f1d1d" strokeWidth="3" />
-          <circle cx="180" cy="104" r="28" fill="#ef4444" />
-          {/* Twist release arrows */}
-          <path d="M162 96a20 20 0 0 1 28-8" fill="none" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" />
-          <polygon points="194,88 186,84 189,93" fill="#ffffff" />
-          <path d="M198 112a20 20 0 0 1-28 8" fill="none" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" />
-          <polygon points="166,120 174,124 171,115" fill="#ffffff" />
-          <text x="180" y="196" textAnchor="middle" fill="#fde68a" fontSize="9.5" fontFamily="JetBrains Mono, monospace">Contacto NC · Enclavamiento Mecánico</text>
-        </>
-      );
-
-    case 'switch-industrial':
-      return (
-        <>
-          <rect x="20" y="98" width="320" height="14" fill="#475569" opacity="0.55" />
-          <rect x="112" y="24" width="136" height="162" rx="7" fill="#1e293b" stroke="#38bdf8" strokeWidth="2" />
-          <text x="180" y="45" textAnchor="middle" fill="#38bdf8" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="700">SWITCH OT · 8P</text>
-          {/* 8 RJ45 ports */}
-          {[0, 1, 2, 3].map((row) => (
-            <g key={row}>
-              <rect x="130" y={56 + row * 28} width="34" height="20" rx="2" fill="#0f172a" stroke="#64748b" />
-              <circle cx="136" cy={61 + row * 28} r="2.2" fill="#10b981" />
-              <circle cx="158" cy={61 + row * 28} r="2.2" fill={row < 2 ? '#f59e0b' : '#334155'} />
-              <rect x="196" y={56 + row * 28} width="34" height="20" rx="2" fill="#0f172a" stroke="#64748b" />
-              <circle cx="202" cy={61 + row * 28} r="2.2" fill={row < 3 ? '#10b981' : '#334155'} />
-              <circle cx="224" cy={61 + row * 28} r="2.2" fill="#334155" />
-            </g>
-          ))}
-          <text x="180" y="176" textAnchor="middle" fill="#7dd3fc" fontSize="8.5" fontFamily="JetBrains Mono, monospace">PROFINET · VLAN · PoE</text>
-        </>
+        <g stroke={INK} strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="182" cy="176" rx="116" ry="13" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Steel Omega DIN rail running diagonally in isometric */}
+          <polygon points="44,148 310,66 322,74 56,156" fill="#94a3b8" />
+          <polygon points="56,156 322,74 322,86 56,168" fill="#64748b" />
+          {/* Modular terminal blocks stacked along rail */}
+          {[
+            { fill: '#cbd5e1', top: '#e2e8f0', side: '#94a3b8' },
+            { fill: '#cbd5e1', top: '#e2e8f0', side: '#94a3b8' },
+            { fill: '#cbd5e1', top: '#e2e8f0', side: '#94a3b8' },
+            { fill: '#16a34a', top: '#facc15', side: '#15803d', pe: true },
+            { fill: '#16a34a', top: '#facc15', side: '#15803d', pe: true },
+            { fill: '#dc2626', top: '#f87171', side: '#991b1b' },
+            { fill: '#1e293b', top: '#475569', side: '#0f172a' },
+          ].map((blk, i) => {
+            const dx = i * 32;
+            const dy = -i * 10;
+            return (
+              <g key={i} transform={`translate(${dx}, ${dy})`}>
+                <polygon points="74,104 98,96 122,110 98,118" fill={blk.top} />
+                <polygon points="74,104 98,118 98,164 74,150" fill={blk.fill} />
+                <polygon points="98,118 122,110 122,156 98,164" fill={blk.side} />
+                {blk.pe && (
+                  <polygon points="74,122 98,136 98,150 74,136" fill="#facc15" />
+                )}
+                <circle cx="86" cy="120" r="3" fill="#0f172a" />
+                <circle cx="110" cy="128" r="3" fill="#0f172a" />
+              </g>
+            );
+          })}
+        </g>
       );
 
     case 'termostato-cuadro':
       return (
-        <>
-          <rect x="128" y="26" width="104" height="156" rx="7" fill="#cbd5e1" stroke="#64748b" strokeWidth="2" />
-          <circle cx="180" cy="96" r="34" fill="#f8fafc" stroke="#334155" strokeWidth="2" />
-          <circle cx="180" cy="96" r="24" fill="#0284c7" />
-          <line x1="180" y1="96" x2="196" y2="82" stroke="#ffffff" strokeWidth="3.5" strokeLinecap="round" />
-          <text x="180" y="50" textAnchor="middle" fill="#0f172a" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="700">0°C – 60°C</text>
-          <text x="180" y="158" textAnchor="middle" fill="#0f172a" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">FAN / HEATER</text>
-        </>
+        <g stroke={INK} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="182" cy="184" rx="64" ry="10" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Compact light-grey DIN thermostat */}
+          <polygon points="122,52 178,26 240,52 184,78" fill="#f1f5f9" />
+          <polygon points="122,52 184,78 184,178 122,152" fill="#cbd5e1" />
+          <polygon points="184,78 240,52 240,152 184,178" fill="#e2e8f0" />
+          {/* Vent slots */}
+          {[0, 1, 2].map((i) => (
+            <line key={i} x1="136" y1={74 + i * 10} x2="170" y2={88 + i * 10} stroke="#64748b" strokeWidth="2.5" />
+          ))}
+          {/* Circular graduated blue/red thermostat dial */}
+          <ellipse cx="212" cy="116" rx="20" ry="25" fill="#f8fafc" />
+          <path d="M202 100a14 18 0 0 1 20 0" fill="none" stroke="#ef4444" strokeWidth="4" />
+          <path d="M202 132a14 18 0 0 0 20 0" fill="none" stroke="#0284c7" strokeWidth="4" />
+          <ellipse cx="214" cy="116" rx="11" ry="14" fill="#0284c7" />
+          <line x1="214" y1="116" x2="222" y2="105" stroke="#ffffff" strokeWidth="3" />
+        </g>
       );
 
     default:

@@ -9,9 +9,9 @@ export const ZONES: ZoneDefinition[] = [
     id: 'zona-1',
     number: 1,
     title: 'Zona 1 · Fundamentos, Cuadro Eléctrico, Sensores y Actuadores',
-    period: 'Disponible en v1.0 · Base del Temario',
+    period: 'Disponible en v2.0 · 114 retos adaptativos',
     description:
-      'Domina la anatomía de un armario industrial, la pirámide CIM, las 13 familias de sensores y los sistemas de actuación neumática, hidráulica y eléctrica.',
+      'Domina la anatomía de un armario industrial, la pirámide CIM, las 13 familias de sensores y las 7 familias de actuadores con sesiones dinámicas sin repeticiones.',
     accent: 'cyan',
   },
   {
@@ -53,7 +53,7 @@ export const ZONES: ZoneDefinition[] = [
 ];
 
 export const MODULES: ModuleDefinition[] = [
-  // ZONA 1 — JUGABLES EN V1.0
+  // ZONA 1 — JUGABLES EN V2.0 (114 PREGUNTAS ÚNICAS, SESIONES ADAPTATIVAS DE 10)
   {
     id: 'cuadro-electrico',
     zoneId: 'zona-1',
@@ -63,8 +63,9 @@ export const MODULES: ModuleDefinition[] = [
     subtitle: 'Fuerza vs. Control, protecciones, aparamenta DIN e inspección interactiva por hotspots.',
     status: 'available',
     estimatedMinutes: 5,
+    sessionSize: 10,
     visualId: 'cuadro-fuerza-control',
-    syllabusTopics: ['Fuerza vs Control', 'Diferencial & Magnetotérmico', 'Guardamotor', 'Fuente 24V & Fusible Electrónico', 'Switch & Bornas PE'],
+    syllabusTopics: ['Protecciones', 'Fuerza vs Control', 'Carril DIN y Bornas', 'Fuente 24V y Switch OT'],
     questions: CUADRO_ELECTRICO_QUESTIONS,
   },
   {
@@ -75,9 +76,10 @@ export const MODULES: ModuleDefinition[] = [
     title: 'Introducción a la Automatización',
     subtitle: 'Pirámide CIM, lazo cerrado, automatización fija/programable/flexible, continuo vs. discreto y ciclo de scan.',
     status: 'available',
-    estimatedMinutes: 4,
+    estimatedMinutes: 5,
+    sessionSize: 10,
     visualId: 'piramide-cim',
-    syllabusTopics: ['Pirámide CIM', 'Lazo Cerrado', 'Tipos de Automatización', 'Continuo vs Discreto', 'Ciclo de Scan PLC'],
+    syllabusTopics: ['Pirámide CIM', 'Lazo Cerrado', 'Tipos y Procesos', 'Ciclo de Scan PLC'],
     questions: SEMANA_01_QUESTIONS,
   },
   {
@@ -86,11 +88,12 @@ export const MODULES: ModuleDefinition[] = [
     code: 'SEM-02',
     weekLabel: 'Semana 2',
     title: 'Sensores y Captadores Industriales',
-    subtitle: 'Proximidad, nivel, temperatura, presión, encoders, visión artificial, PNP/NPN y señal 4–20 mA.',
+    subtitle: 'Las 13 familias de sensores: proximidad, nivel, temperatura, presión, encoders, visión, gas, PNP/NPN y 4–20 mA.',
     status: 'available',
     estimatedMinutes: 6,
-    visualId: 'sensor-inductivo',
-    syllabusTopics: ['Inductivo & Capacitivo', 'Fotoeléctricos & Ultrasónicos', 'Termopar & RTD & IR', 'Tubo Bourdon & Encoders', 'PNP/NPN & 4-20 mA'],
+    sessionSize: 10,
+    visualId: 'sensor-magnetico',
+    syllabusTopics: ['Proximidad', 'Temp / Presión / Nivel', 'Encoders & Visión', 'PNP/NPN & 4–20 mA'],
     questions: SEMANA_02_QUESTIONS,
   },
   {
@@ -99,15 +102,16 @@ export const MODULES: ModuleDefinition[] = [
     code: 'SEM-03',
     weekLabel: 'Semana 3',
     title: 'Actuadores Industriales',
-    subtitle: 'Neumática, hidráulica telescópica, ejes electromecánicos, servomotores, paso a paso, piezoeléctricos y SMA.',
+    subtitle: 'Las 7 familias: neumática, hidráulica telescópica, ejes electromecánicos, servos, paso a paso, piezo, solenoide y SMA.',
     status: 'available',
     estimatedMinutes: 5,
-    visualId: 'cilindro-doble',
-    syllabusTopics: ['Simple y Doble Efecto', 'Hidráulica Incompresible', 'Husillo / Correa / Piñón', 'Servos & Paso a Paso', 'Piezo, Solenoide & Nitinol'],
+    sessionSize: 10,
+    visualId: 'motor-servo',
+    syllabusTopics: ['Neumática e Hidráulica', 'Ejes & Servomotores', 'Paso a Paso', 'Piezo, Solenoide & SMA'],
     questions: SEMANA_03_QUESTIONS,
   },
 
-  // ZONAS 2–5 — ROADMAP VISIBLE PARA PRESENTAR A PROFESORES Y COMUNIDAD
+  // ZONAS 2–5 — ROADMAP VISIBLE
   {
     id: 'semana-04-05',
     zoneId: 'zona-2',
@@ -117,7 +121,8 @@ export const MODULES: ModuleDefinition[] = [
     subtitle: 'Puertas lógicas, KOP/FUP/SCL/SFC, interpolación CNC en código G y control distribuido.',
     status: 'coming-soon',
     estimatedMinutes: 6,
-    visualId: 'ciclo-scan',
+    sessionSize: 10,
+    visualId: 'plc-s7',
     syllabusTopics: ['IEC 61131-3', 'Puertas Lógicas', 'CNC & Código G', 'DCS'],
     questions: [],
   },
@@ -130,6 +135,7 @@ export const MODULES: ModuleDefinition[] = [
     subtitle: 'RS-485, Modbus RTU/TCP, Ethernet Industrial, PROFINET, OPC UA y relés de seguridad.',
     status: 'coming-soon',
     estimatedMinutes: 7,
+    sessionSize: 10,
     visualId: 'switch-industrial',
     syllabusTopics: ['RS-485 & Modbus', 'Ethernet Industrial', 'PROFINET & OPC UA', 'Seguridad de Máquinas'],
     questions: [],
@@ -143,6 +149,7 @@ export const MODULES: ModuleDefinition[] = [
     subtitle: 'Hardware real, bloques FC/FB/DB, diagnóstico de fallos y comunicaciones por fabricante.',
     status: 'coming-soon',
     estimatedMinutes: 8,
+    sessionSize: 10,
     visualId: 'plc-s7',
     syllabusTopics: ['Schneider EcoStruxure', 'Omron Sysmac', 'Siemens S7-1200/1500'],
     questions: [],
@@ -156,6 +163,7 @@ export const MODULES: ModuleDefinition[] = [
     subtitle: 'Pantallas de operación, drivers, gestión de alarmas, curvas de tendencia y scripts.',
     status: 'coming-soon',
     estimatedMinutes: 6,
+    sessionSize: 10,
     visualId: 'hmi-scada',
     syllabusTopics: ['Arquitectura SCADA', 'AVEVA Edge', 'Siemens WinCC'],
     questions: [],
@@ -169,6 +177,7 @@ export const MODULES: ModuleDefinition[] = [
     subtitle: 'KUKA, Universal Robots, FANUC, Omron, ABB, simulación offline (RoboDK/RobotStudio) y visión.',
     status: 'coming-soon',
     estimatedMinutes: 10,
+    sessionSize: 10,
     visualId: 'sensor-vision',
     syllabusTopics: ['Cinemática & TCP', 'KRL / URScript / RAPID', 'Cobots ISO 15066', 'Pick & Place'],
     questions: [],
