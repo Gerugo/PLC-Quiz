@@ -1,11 +1,11 @@
 import type { VisualId } from '../types/game';
 
 /**
- * Banco por defecto de ilustraciones 3D isométricas realistas (estilo vector técnico sobre #EBB93E).
- * Todas las imágenes han sido generadas de forma 100 % original para publicación libre en GitHub.
+ * Banco completo de ilustraciones 3D isométricas realistas (33/33 componentes físicos en HD sobre #EBB93E).
+ * Todas las imágenes son 100 % originales para publicación libre en GitHub Pages.
  */
 export const DEFAULT_3D_ILLUSTRATIONS: Partial<Record<VisualId, string>> = {
-  // Cuadro Eléctrico (10/12 renders HD + 2 vectores 3D isométricos)
+  // Cuadro Eléctrico y Supervisión (13/13 en HD)
   'cuadro-fuerza-control': './images/components/cuadro-fuerza-control.jpg',
   diferencial: './images/components/diferencial.jpg',
   magnetotermico: './images/components/magnetotermico.jpg',
@@ -14,10 +14,13 @@ export const DEFAULT_3D_ILLUSTRATIONS: Partial<Record<VisualId, string>> = {
   'fuente-24v': './images/components/fuente-24v.jpg',
   'fusible-electronico': './images/components/fusible-electronico.jpg',
   'plc-s7': './images/components/plc-s7.jpg',
+  'bornas-tierra': './images/components/bornas-tierra.jpg',
   'seta-emergencia': './images/components/seta-emergencia.jpg',
   'switch-industrial': './images/components/switch-industrial.jpg',
+  'termostato-cuadro': './images/components/termostato-cuadro.jpg',
+  'hmi-scada': './images/components/hmi-scada.jpg',
 
-  // Sensores Industriales (9/12 renders HD + 3 vectores 3D/esquema)
+  // Sensores Industriales (11/11 físicos en HD + esquema etiquetado PNP/4-20 mA)
   'sensor-inductivo': './images/components/sensor-inductivo.jpg',
   'sensor-capacitivo': './images/components/sensor-capacitivo.jpg',
   'sensor-fotoelectrico': './images/components/sensor-fotoelectrico.jpg',
@@ -25,17 +28,21 @@ export const DEFAULT_3D_ILLUSTRATIONS: Partial<Record<VisualId, string>> = {
   'sensor-magnetico': './images/components/sensor-magnetico.jpg',
   'sensor-temperatura': './images/components/sensor-temperatura.jpg',
   'sensor-ir': './images/components/sensor-ir.jpg',
+  'sensor-bourdon': './images/components/sensor-bourdon.jpg',
+  'sensor-encoder': './images/components/sensor-encoder.jpg',
   'sensor-nivel': './images/components/sensor-nivel.jpg',
   'sensor-vision': './images/components/sensor-vision.jpg',
 
-  // Actuadores Industriales (7/9 renders HD + 2 vectores 3D isométricos)
+  // Actuadores Industriales (9/9 en HD)
   'cilindro-simple': './images/components/cilindro-simple.jpg',
   'cilindro-doble': './images/components/cilindro-doble.jpg',
   'cilindro-hidraulico': './images/components/cilindro-hidraulico.jpg',
+  'actuador-lineal': './images/components/actuador-lineal.jpg',
   'motor-servo': './images/components/motor-servo.jpg',
   'motor-paso': './images/components/motor-paso.jpg',
   'actuador-piezo': './images/components/actuador-piezo.jpg',
   solenoide: './images/components/solenoide.jpg',
+  'memoria-forma': './images/components/memoria-forma.jpg',
 };
 
 /**
