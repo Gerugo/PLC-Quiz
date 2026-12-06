@@ -90,7 +90,7 @@ export function DashboardView({ progress, onNavigate, onToggleFreeMode }: Dashbo
               onClick={() => onNavigate({ name: 'play-adaptive', sessionNonce: Date.now() })}
             >
               <BrainCircuit size={18} aria-hidden="true" />
-              Plan IA · Puntos débiles
+              Repaso puntos débiles
             </button>
           </div>
         </div>

@@ -44,7 +44,7 @@ export function App() {
       const mod = MODULE_BY_ID[view.moduleId];
       document.title = `${mod?.title ?? 'Módulo'} | AutoQuiz Industrial`;
     } else if (view.name === 'play-adaptive') {
-      document.title = 'Plan IA · Educación Inteligente | AutoQuiz Industrial';
+      document.title = 'Repaso de puntos débiles | AutoQuiz Industrial';
     } else if (view.name === 'play-review') {
       document.title = 'Repaso de Fallos | AutoQuiz Industrial';
     } else if (view.name === 'play-emergency') {
@@ -247,7 +247,7 @@ export function App() {
         {view.name === 'play-adaptive' && adaptiveDeck && (
           <QuizSessionView
             key={`adaptive-${view.sessionNonce}`}
-            title="Plan IA · Educación Inteligente"
+            title="Repaso de puntos débiles"
             questions={adaptiveDeck.questions}
             adaptiveMeta={{
               freshCount: adaptiveDeck.freshCount,

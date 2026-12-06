@@ -18,7 +18,7 @@ Juego educativo web de código abierto con interfaz moderna e interactiva pensad
 - **43 ilustraciones 3D isométricas HD** sobre fondo amarillo cálido (`#EBB93E`) + diagramas técnicos vectoriales originales.
 - **Motor de Educación Inteligente (`src/utils/adaptiveEngine.ts`):**
   - Evalúa en tiempo real **25 competencias técnicas** (12 en Zona 1 + 13 en Zona 2).
-  - Aplica enfriamiento anti-repetición (`recentQuestionIds`), prioriza preguntas nuevas y refuerza automáticamente tus puntos débiles con el modo **Plan IA**.
+  - Aplica enfriamiento anti-repetición (`recentQuestionIds`), prioriza preguntas nuevas y refuerza automáticamente tus puntos débiles con el modo **Repaso de puntos débiles**.
 - **4 mecánicas interactivas:** Quiz visual y casos de taller, Inspección de Cuadro Eléctrico por Hotspots, Emparejar conceptos y Ordenar secuencias.
 - **Contrarreloj (60s), Repaso de Fallos y Enciclopedia 3D** con **57 fichas técnicas** organizadas en 6 categorías.
 

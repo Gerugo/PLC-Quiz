@@ -26,7 +26,7 @@ export function ChallengesView({ progress, onNavigate }: ChallengesViewProps) {
           <div className="challenge-card__icon challenge-card__icon--violet" aria-hidden="true">
             <BrainCircuit size={28} />
           </div>
-          <h2>Plan IA · Educación Inteligente</h2>
+          <h2>Repaso de puntos débiles</h2>
           <p>
             Genera una tanda personalizada de 10 retos atacando tus subtemas más débiles con preguntas nuevas para
             consolidar lo que más te cuesta.
@@ -42,7 +42,7 @@ export function ChallengesView({ progress, onNavigate }: ChallengesViewProps) {
             onClick={() => onNavigate({ name: 'play-adaptive', sessionNonce: Date.now() })}
           >
             <Play size={17} aria-hidden="true" fill="currentColor" />
-            Iniciar Plan IA
+            Iniciar repaso
           </button>
         </article>
 
