@@ -303,7 +303,7 @@ export function App() {
             <span>
               <strong>AutoQuiz Industrial</strong> · Aprende Automatización y Robótica jugando
             </span>
-            <span>114 retos adaptativos · Ilustraciones 3D · Progreso guardado en tu navegador</span>
+            <span>{ALL_QUESTIONS.length} retos adaptativos · Ilustraciones 3D · Progreso guardado en tu navegador</span>
           </div>
         </footer>
       )}
@@ -344,7 +344,7 @@ export function App() {
       <HmiDialog
         open={infoOpen}
         title="AutoQuiz Industrial"
-        subtitle="v3.0 · Aprendizaje Visual Adaptativo"
+        subtitle="v4.0 · Zona 1 y Zona 2 · Aprendizaje Visual Adaptativo"
         onClose={() => setInfoOpen(false)}
       >
         <p style={{ marginTop: 0, color: 'var(--text-secondary)' }}>

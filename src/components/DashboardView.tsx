@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { BrainCircuit, Check, Lock, Play, Sparkles, Star } from 'lucide-react';
-import { AVAILABLE_MODULES, MODULES } from '../data/curriculum';
+import { AVAILABLE_MODULES, AVAILABLE_ZONES, MODULES } from '../data/curriculum';
 import type { AppView, UserProgress } from '../types/game';
 import { countExploredQuestions } from '../utils/adaptiveEngine';
 import { ComponentVisual } from './visuals/ComponentVisual';
@@ -12,6 +12,32 @@ interface DashboardViewProps {
 }
 
 export function DashboardView({ progress, onNavigate, onToggleFreeMode }: DashboardViewProps) {
+  const [activeZoneId, setActiveZoneId] = useState<string>(() => {
+    const hasZona2Activity = AVAILABLE_MODULES.filter((m) => m.zoneId === 'zona-2').some(
+      (m) => countExploredQuestions(m.questions, progress) > 0
+    );
+    const hasZona1Activity = AVAILABLE_MODULES.filter((m) => m.zoneId === 'zona-1').some(
+      (m) => countExploredQuestions(m.questions, progress) > 0
+    );
+    return hasZona2Activity || hasZona1Activity ? 'zona-2' : 'zona-1';
+  });
+
+  const activeZone = useMemo(
+    () => AVAILABLE_ZONES.find((z) => z.id === activeZoneId) ?? AVAILABLE_ZONES[0],
+    [activeZoneId]
+  );
+
+  const zoneModules = useMemo(
+    () => AVAILABLE_MODULES.filter((m) => m.zoneId === activeZone.id),
+    [activeZone.id]
+  );
+
+  const zoneStats = useMemo(() => {
+    const allZoneQuestions = zoneModules.flatMap((m) => m.questions);
+    const explored = countExploredQuestions(allZoneQuestions, progress);
+    return { explored, total: allZoneQuestions.length };
+  }, [zoneModules, progress]);
+
   const isModuleUnlocked = (moduleId: string): boolean => {
     if (progress.freeMode) return true;
     const idx = AVAILABLE_MODULES.findIndex((m) => m.id === moduleId);
@@ -20,14 +46,14 @@ export function DashboardView({ progress, onNavigate, onToggleFreeMode }: Dashbo
     return (progress.moduleResults[prevId]?.bestScorePct ?? 0) >= 60;
   };
 
-  // Pick the best recommended module to highlight in the top spotlight card
+  // Pick the best recommended module in the selected zone for the top spotlight card
   const spotlightModule = useMemo(() => {
-    for (const mod of AVAILABLE_MODULES) {
+    for (const mod of zoneModules) {
       const explored = countExploredQuestions(mod.questions, progress);
       if (explored < mod.questions.length) return mod;
     }
-    return AVAILABLE_MODULES[0];
-  }, [progress]);
+    return zoneModules[0] ?? AVAILABLE_MODULES[0];
+  }, [zoneModules, progress]);
 
   const upcomingModules = MODULES.filter((m) => m.status === 'coming-soon');
 
@@ -74,10 +100,10 @@ export function DashboardView({ progress, onNavigate, onToggleFreeMode }: Dashbo
         </div>
       </section>
 
-      {/* Clean Learning Path */}
+      {/* Clean Multi-Zone Learning Path */}
       <section aria-labelledby="path-heading">
         <div className="path-section-head">
-          <h2 id="path-heading">Ruta de Aprendizaje · Zona 1</h2>
+          <h2 id="path-heading">Ruta de Aprendizaje</h2>
           <div className="mode-switch" role="group" aria-label="Modo de acceso">
             <button
               type="button"
@@ -96,13 +122,46 @@ export function DashboardView({ progress, onNavigate, onToggleFreeMode }: Dashbo
           </div>
         </div>
 
+        {/* Zone Switcher Tabs */}
+        <div className="zone-switcher" role="group" aria-label="Zonas del temario">
+          {AVAILABLE_ZONES.map((zone) => {
+            const count = AVAILABLE_MODULES.filter((m) => m.zoneId === zone.id).length;
+            const isSelected = zone.id === activeZone.id;
+            return (
+              <button
+                key={zone.id}
+                type="button"
+                className={`zone-tab ${isSelected ? 'zone-tab--active' : ''}`}
+                aria-pressed={isSelected}
+                onClick={() => setActiveZoneId(zone.id)}
+              >
+                <span>{zone.shortTitle}</span>
+                <span className="zone-tab__count">{count} temas</span>
+                {zone.id === 'zona-2' && <span className="zone-tab__new">Nuevo</span>}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="zone-summary-bar">
+          <div>
+            <strong>{activeZone.title}</strong>
+            <p>{activeZone.description}</p>
+          </div>
+          <span className="zone-summary-bar__stat">
+            {zoneStats.explored}/{zoneStats.total} retos explorados
+          </span>
+        </div>
+
         <div className="learning-path">
-          {AVAILABLE_MODULES.map((mod, idx) => {
+          {zoneModules.map((mod, idx) => {
             const res = progress.moduleResults[mod.id];
             const unlocked = isModuleUnlocked(mod.id);
             const explored = countExploredQuestions(mod.questions, progress);
             const pctExplored = Math.round((explored / mod.questions.length) * 100);
             const completed = (res?.bestScorePct ?? 0) >= 70;
+            const stepBadge =
+              activeZone.id === 'zona-2' ? `S${idx + 4}` : `0${idx + 1}`;
 
             return (
               <article
@@ -111,7 +170,7 @@ export function DashboardView({ progress, onNavigate, onToggleFreeMode }: Dashbo
               >
                 <div className="node-step">
                   <div className={`node-circle ${completed ? 'node-circle--done' : ''}`}>
-                    {completed ? <Check size={24} strokeWidth={3} aria-hidden="true" /> : `0${idx + 1}`}
+                    {completed ? <Check size={24} strokeWidth={3} aria-hidden="true" /> : stepBadge}
                   </div>
                   <div className="node-stars" aria-label={`${res?.stars ?? 0} de 3 estrellas`}>
                     {[1, 2, 3].map((n) => (

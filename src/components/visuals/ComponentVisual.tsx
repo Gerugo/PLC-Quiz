@@ -5,6 +5,7 @@ import { renderActuatorSvg } from './ActuatorVisuals';
 import { renderCabinetPartSvg } from './CabinetPartsVisuals';
 import { renderSensorSvg } from './SensorVisuals';
 import { renderSystemSvg } from './SystemVisuals';
+import { renderZona2Svg } from './Zona2Visuals';
 
 interface ComponentVisualProps {
   visualId: VisualId;
@@ -34,7 +35,8 @@ export function ComponentVisual({ visualId, label, compact = false }: ComponentV
     renderCabinetPartSvg(visualId) ??
     renderSystemSvg(visualId) ??
     renderSensorSvg(visualId) ??
-    renderActuatorSvg(visualId);
+    renderActuatorSvg(visualId) ??
+    renderZona2Svg(visualId);
 
   return (
     <div className={`visual-stage visual-stage--iso ${compact ? 'visual-stage--compact' : ''}`}>

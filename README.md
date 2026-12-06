@@ -1,25 +1,31 @@
-# AutoQuiz Industrial · Entrenador HMI de Automatización y Robótica
+# AutoQuiz Industrial · Aprendizaje Visual de Automatización y Robótica
 
-Juego educativo web de código abierto con estética **panel HMI / SCADA** pensado para estudiar **Automatización Industrial, Cuadros Eléctricos, Sensores, Actuadores, PLCs y Robótica** de forma visual, realista e inteligente.
+Juego educativo web de código abierto con interfaz moderna e interactiva pensado para estudiar **Automatización Industrial, Cuadros Eléctricos, Sensores, Actuadores, PLCs, CNC, DCS, Redes Industriales, IIoT y Robótica** de forma visual, amena e inteligente.
 
 🌐 **Demo en vivo (GitHub Pages):** https://gerugo.github.io/PLC-Quiz/  
 📦 **Repositorio:** https://github.com/Gerugo/PLC-Quiz
 
-## Novedades v2.0
+## Novedades v4.0 (Zona 1 + Zona 2 completas)
 
-- **Ilustraciones 3D isométricas realistas:** estética técnica unificada sobre fondo amarillo cálido (`#EBB93E`) con aparamenta DIN, sensores, actuadores y diagramas con profundidad 3D y contornos nítidos.
-- **Banco masivo de 114 retos únicos en Zona 1** (26–32 preguntas por tema) jugables en **tandas adaptativas de 10 preguntas** para que al repetir un tema siempre aparezcan preguntas distintas.
+- **240 retos adaptativos únicos en 10 módulos** (114 en Zona 1 + 126 en Zona 2), jugables en **tandas dinámicas de 10 preguntas** sin repeticiones al volver a practicar un tema.
+- **Zona 2 desbloqueada (Semanas 4 a 9):**
+  - **Semana 4:** Arquitectura interna del PLC, ciclo de scan, puertas lógicas e IEC 61131-3 (LD, FBD, ST, IL, SFC).
+  - **Semana 5:** Control Numérico (CNC, código G/M) y Sistemas de Control Distribuido (DCS vs. PLC).
+  - **Semana 6:** Comunicaciones Industriales I (Determinismo, ciberseguridad IEC 62443, PROFIBUS DP/PA, Modbus RTU, CAN/CANopen, AS-i, Fieldbus y HART).
+  - **Semana 7:** Comunicaciones Industriales II (Modbus TCP, PROFINET, PROFIsafe IEC 61508, EtherNet/IP, OPC UA, EtherCAT, POWERLINK, CC-Link IE y SERCOS III).
+  - **Semana 8:** Integración de Sistemas en Planta (interoperabilidad, silos, SCADA, MES vs. ERP vs. SCM e IoT/Cloud).
+  - **Semana 9:** Tecnologías, Estándares y Proyectos (MQTT, WirelessHART/ISA100, OPC UA + TSN, IEEE 802, IEC 62439 PRP/HSR, EMC, Gateways/Legacy, 7 pruebas de integración y mantenimiento).
+- **43 ilustraciones 3D isométricas HD** sobre fondo amarillo cálido (`#EBB93E`) + diagramas técnicos vectoriales originales.
 - **Motor de Educación Inteligente (`src/utils/adaptiveEngine.ts`):**
-  - Mide tu dominio en tiempo real sobre **12 competencias técnicas** (Protecciones, Cableado DIN, Maniobra OT, Pirámide CIM, Procesos, Ciclo de Scan, Proximidad, Variables de Proceso, Visión/4–20 mA, Neumática/Hidráulica, Eléctricos/Servos, Piezo/SMA).
-  - Aplica enfriamiento anti-repetición (`recentQuestionIds`), prioriza preguntas nuevas y refuerza automáticamente tus puntos débiles con preguntas diferentes.
-  - Incluye el modo dedicado **Plan IA (Entrenamiento Inteligente)** y un panel visual de diagnóstico de competencias en el Mapa de Planta.
+  - Evalúa en tiempo real **25 competencias técnicas** (12 en Zona 1 + 13 en Zona 2).
+  - Aplica enfriamiento anti-repetición (`recentQuestionIds`), prioriza preguntas nuevas y refuerza automáticamente tus puntos débiles con el modo **Plan IA**.
 - **4 mecánicas interactivas:** Quiz visual y casos de taller, Inspección de Cuadro Eléctrico por Hotspots, Emparejar conceptos y Ordenar secuencias.
-- **Contrarreloj (60s), Repaso de Fallos y Enciclopedia 3D** con 36 fichas técnicas desbloqueables.
+- **Contrarreloj (60s), Repaso de Fallos y Enciclopedia 3D** con **57 fichas técnicas** organizadas en 6 categorías.
 
 ## Hoja de Ruta del Temario
 
 - [x] **Zona 1 (Activa · 114 retos):** Cuadro Eléctrico + Semana 1 (Fundamentos/CIM) + Semana 2 (13 Familias de Sensores) + Semana 3 (7 Familias de Actuadores).
-- [ ] **Zona 2:** PLCs (IEC 61131-3), CNC/DCS, Comunicaciones Industriales I y II, PROFINET, Modbus, OPC UA y Seguridad.
+- [x] **Zona 2 (Activa · 126 retos):** PLCs (IEC 61131-3), CNC/DCS, Comunicaciones Industriales I y II, PROFINET, PROFIsafe, OPC UA, Integración MES/ERP/IIoT y Estándares.
 - [ ] **Zona 3:** Fabricantes de PLC (Schneider Electric, Omron y Siemens TIA Portal).
 - [ ] **Zona 4:** Supervisión SCADA y HMI (AVEVA Edge y Siemens WinCC).
 - [ ] **Zona 5:** Robótica Industrial y Colaborativa (KUKA, UR, FANUC, Omron, ABB, simulación offline y Visión Artificial).

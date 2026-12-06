@@ -1,5 +1,6 @@
 import { AlertTriangle, BrainCircuit, Play, RotateCcw } from 'lucide-react';
 import { ALL_QUESTIONS } from '../data/curriculum';
+import { SKILLS } from '../data/skills';
 import type { AppView, UserProgress } from '../types/game';
 import { computeSkillMastery } from '../utils/adaptiveEngine';
 
@@ -33,7 +34,7 @@ export function ChallengesView({ progress, onNavigate }: ChallengesViewProps) {
           <span className="challenge-card__stat">
             {weakSkills.length > 0
               ? `Enfoque actual: ${weakSkills.map((w) => w.skill.shortLabel).slice(0, 2).join(', ')}`
-              : 'Analiza las 12 competencias técnicas en vivo'}
+              : `Analiza las ${SKILLS.length} competencias técnicas en vivo`}
           </span>
           <button
             type="button"

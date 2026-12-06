@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { Award, BrainCircuit, Play } from 'lucide-react';
-import { ALL_QUESTIONS } from '../data/curriculum';
+import { ALL_QUESTIONS, AVAILABLE_ZONES } from '../data/curriculum';
 import { GLOSSARY_ENTRIES } from '../data/glossary';
+import { SKILLS } from '../data/skills';
 import type { AppView, UserProgress } from '../types/game';
 import { computeSkillMastery, countExploredQuestions } from '../utils/adaptiveEngine';
 import { getOperatorRank } from '../utils/storage';
@@ -24,6 +25,15 @@ export function ProgressView({ progress, onNavigate }: ProgressViewProps) {
   const skillMasteries = useMemo(
     () => computeSkillMastery(ALL_QUESTIONS, progress),
     [progress]
+  );
+
+  const groupedByZone = useMemo(
+    () =>
+      AVAILABLE_ZONES.map((zone) => ({
+        zone,
+        items: skillMasteries.filter((sm) => sm.skill.zoneId === zone.id),
+      })),
+    [skillMasteries]
   );
 
   const exploredCount = useMemo(
@@ -92,10 +102,10 @@ export function ProgressView({ progress, onNavigate }: ProgressViewProps) {
         <div className="path-section-head" style={{ marginBlockEnd: 0 }}>
           <div>
             <h2 id="skills-heading" style={{ margin: '0 0 0.25rem', fontSize: '1.2rem' }}>
-              Diagnóstico de Educación Inteligente (12 Competencias)
+              Diagnóstico de Educación Inteligente ({SKILLS.length} Competencias)
             </h2>
             <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-              El juego refuerza automáticamente las competencias marcadas en rojo o ámbar.
+              El juego refuerza automáticamente las competencias marcadas en rojo o ámbar en todas las zonas.
             </p>
           </div>
           <button
@@ -109,39 +119,48 @@ export function ProgressView({ progress, onNavigate }: ProgressViewProps) {
           </button>
         </div>
 
-        <div className="skills-grid">
-          {skillMasteries.map((sm) => {
-            const label =
-              sm.status === 'new'
-                ? 'Sin evaluar'
-                : sm.status === 'weak'
-                  ? `Reforzar · ${sm.masteryPct}%`
-                  : sm.status === 'developing'
-                    ? `En progreso · ${sm.masteryPct}%`
-                    : `Dominado · ${sm.masteryPct}%`;
+        {groupedByZone.map(({ zone, items }) => (
+          <div key={zone.id} className="skills-zone-group">
+            <h3 className="skills-zone-title">
+              <span>{zone.shortTitle}</span>
+              <span className="skills-zone-count">{items.length} competencias</span>
+            </h3>
 
-            return (
-              <div key={sm.skill.id} className={`skill-tile skill-tile--${sm.status}`}>
-                <div className="skill-tile__top">
-                  <span className="skill-tile__name">{sm.skill.shortLabel}</span>
-                  <span className="skill-tile__badge">{label}</span>
-                </div>
-                <div className="progress-bar" aria-hidden="true">
-                  <div
-                    className={`progress-bar__fill ${
-                      sm.status === 'weak'
-                        ? 'progress-bar__fill--rose'
-                        : sm.status === 'developing'
-                          ? 'progress-bar__fill--brand'
-                          : ''
-                    }`}
-                    style={{ inlineSize: `${sm.masteryPct < 0 ? 0 : sm.masteryPct}%` }}
-                  />
-                </div>
-              </div>
-            );
-          })}
-        </div>
+            <div className="skills-grid">
+              {items.map((sm) => {
+                const label =
+                  sm.status === 'new'
+                    ? 'Sin evaluar'
+                    : sm.status === 'weak'
+                      ? `Reforzar · ${sm.masteryPct}%`
+                      : sm.status === 'developing'
+                        ? `En progreso · ${sm.masteryPct}%`
+                        : `Dominado · ${sm.masteryPct}%`;
+
+                return (
+                  <div key={sm.skill.id} className={`skill-tile skill-tile--${sm.status}`}>
+                    <div className="skill-tile__top">
+                      <span className="skill-tile__name">{sm.skill.shortLabel}</span>
+                      <span className="skill-tile__badge">{label}</span>
+                    </div>
+                    <div className="progress-bar" aria-hidden="true">
+                      <div
+                        className={`progress-bar__fill ${
+                          sm.status === 'weak'
+                            ? 'progress-bar__fill--rose'
+                            : sm.status === 'developing'
+                              ? 'progress-bar__fill--brand'
+                              : ''
+                        }`}
+                        style={{ inlineSize: `${sm.masteryPct < 0 ? 0 : sm.masteryPct}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </section>
     </div>
   );

@@ -15,6 +15,8 @@ const CATEGORIES: Array<'Todos' | GlossaryEntry['category']> = [
   'Fundamentos',
   'Sensores',
   'Actuadores',
+  'PLC y CNC',
+  'Redes y Protocolos',
 ];
 
 export function EncyclopediaView({ unlockedIds, onSelectEntry }: EncyclopediaViewProps) {
@@ -72,7 +74,7 @@ export function EncyclopediaView({ unlockedIds, onSelectEntry }: EncyclopediaVie
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Buscar diferencial, inductivo, Seebeck, Bourdon, 4-20 mA…"
+            placeholder="Buscar diferencial, PLC, CNC, PROFINET, OPC UA, MQTT, 4-20 mA…"
           />
         </div>
 

@@ -3,29 +3,38 @@ import { CUADRO_ELECTRICO_QUESTIONS } from './modules/cuadroElectrico';
 import { SEMANA_01_QUESTIONS } from './modules/semana01';
 import { SEMANA_02_QUESTIONS } from './modules/semana02';
 import { SEMANA_03_QUESTIONS } from './modules/semana03';
+import { SEMANA_04_QUESTIONS } from './modules/semana04';
+import { SEMANA_05_QUESTIONS } from './modules/semana05';
+import { SEMANA_06_QUESTIONS } from './modules/semana06';
+import { SEMANA_07_QUESTIONS } from './modules/semana07';
+import { SEMANA_08_QUESTIONS } from './modules/semana08';
+import { SEMANA_09_QUESTIONS } from './modules/semana09';
 
 export const ZONES: ZoneDefinition[] = [
   {
     id: 'zona-1',
     number: 1,
+    shortTitle: 'Zona 1 · Fundamentos',
     title: 'Zona 1 · Fundamentos, Cuadro Eléctrico, Sensores y Actuadores',
-    period: 'Disponible en v2.0 · 114 retos adaptativos',
+    period: 'Disponible · 114 retos adaptativos',
     description:
-      'Domina la anatomía de un armario industrial, la pirámide CIM, las 13 familias de sensores y las 7 familias de actuadores con sesiones dinámicas sin repeticiones.',
+      'Domina la anatomía de un armario industrial, la pirámide CIM, las 13 familias de sensores y las 7 familias de actuadores.',
     accent: 'cyan',
   },
   {
     id: 'zona-2',
     number: 2,
-    title: 'Zona 2 · Control PLC, CNC, Comunicaciones y Seguridad',
-    period: 'Próxima expansión · Semanas 4–10',
+    shortTitle: 'Zona 2 · Control y Redes',
+    title: 'Zona 2 · Control PLC, CNC/DCS, Comunicaciones e Integración IIoT',
+    period: 'Disponible en v4.0 · 126 retos adaptativos',
     description:
-      'Arquitectura PLC, norma IEC 61131-3, puertas lógicas, control numérico CNC, buses RS-485/Modbus, Ethernet Industrial, PROFINET, OPC UA y seguridad de máquinas.',
+      'Arquitectura PLC, puertas lógicas e IEC 61131-3, CNC (código G/M), DCS, buses de campo, Ethernet Industrial, PROFINET, OPC UA, ciberseguridad IEC 62443 e integración MES/ERP/IIoT.',
     accent: 'emerald',
   },
   {
     id: 'zona-3',
     number: 3,
+    shortTitle: 'Zona 3 · Fabricantes PLC',
     title: 'Zona 3 · Los 3 Grandes de PLC (Schneider, Omron y Siemens)',
     period: 'Hoja de ruta · Semanas 11–19',
     description:
@@ -35,6 +44,7 @@ export const ZONES: ZoneDefinition[] = [
   {
     id: 'zona-4',
     number: 4,
+    shortTitle: 'Zona 4 · SCADA y HMI',
     title: 'Zona 4 · Supervisión SCADA y Pantallas HMI',
     period: 'Hoja de ruta · Semanas 20–24',
     description:
@@ -44,6 +54,7 @@ export const ZONES: ZoneDefinition[] = [
   {
     id: 'zona-5',
     number: 5,
+    shortTitle: 'Zona 5 · Robótica y Visión',
     title: 'Zona 5 · Robótica Industrial, Cobots, Simuladores y Visión',
     period: 'Hoja de ruta · Parte 2',
     description:
@@ -53,7 +64,7 @@ export const ZONES: ZoneDefinition[] = [
 ];
 
 export const MODULES: ModuleDefinition[] = [
-  // ZONA 1 — JUGABLES EN V2.0 (114 PREGUNTAS ÚNICAS, SESIONES ADAPTATIVAS DE 10)
+  // ZONA 1 — JUGABLES (114 PREGUNTAS ÚNICAS)
   {
     id: 'cuadro-electrico',
     zoneId: 'zona-1',
@@ -111,35 +122,93 @@ export const MODULES: ModuleDefinition[] = [
     questions: SEMANA_03_QUESTIONS,
   },
 
-  // ZONAS 2–5 — ROADMAP VISIBLE
+  // ZONA 2 — JUGABLES EN V4.0 (126 PREGUNTAS ÚNICAS, SEMANAS 4 A 9)
   {
-    id: 'semana-04-05',
+    id: 'semana-04',
     zoneId: 'zona-2',
-    code: 'SEM-04/05',
-    weekLabel: 'Semanas 4–5',
-    title: 'PLCs (IEC 61131-3), CNC y DCS',
-    subtitle: 'Puertas lógicas, KOP/FUP/SCL/SFC, interpolación CNC en código G y control distribuido.',
-    status: 'coming-soon',
+    code: 'SEM-04',
+    weekLabel: 'Semana 4',
+    title: 'Sistemas de Control: PLC y Lógica',
+    subtitle: 'Arquitectura interna (CPU, RAM, Firmware, E/S), ciclo de scan, puertas lógicas e IEC 61131-3 (LD, FBD, ST, IL, SFC).',
+    status: 'available',
+    estimatedMinutes: 5,
+    sessionSize: 10,
+    visualId: 'plc-arquitectura',
+    syllabusTopics: ['Arquitectura PLC', 'Ciclo de Scan', 'Puertas Lógicas', 'IEC 61131-3'],
+    questions: SEMANA_04_QUESTIONS,
+  },
+  {
+    id: 'semana-05',
+    zoneId: 'zona-2',
+    code: 'SEM-05',
+    weekLabel: 'Semana 5',
+    title: 'Control Numérico (CNC) y DCS',
+    subtitle: 'Mecanizado CNC, flujo CAD→G/M-code (G00/G01/G02/G03/F/M), arquitectura DCS, historiador y comparativa DCS vs. PLC.',
+    status: 'available',
+    estimatedMinutes: 5,
+    sessionSize: 10,
+    visualId: 'cnc-fresadora',
+    syllabusTopics: ['Máquinas CNC', 'Código G y M', 'Arquitectura DCS', 'DCS vs. PLC'],
+    questions: SEMANA_05_QUESTIONS,
+  },
+  {
+    id: 'semana-06',
+    zoneId: 'zona-2',
+    code: 'SEM-06',
+    weekLabel: 'Semana 6',
+    title: 'Comunicaciones Industriales I',
+    subtitle: 'Determinismo, ciberseguridad IEC 62443 (SL 0–4), Profibus DP/PA, Modbus RTU, CAN/CANopen, AS-i, Fieldbus y HART.',
+    status: 'available',
     estimatedMinutes: 6,
     sessionSize: 10,
-    visualId: 'plc-s7',
-    syllabusTopics: ['IEC 61131-3', 'Puertas Lógicas', 'CNC & Código G', 'DCS'],
-    questions: [],
+    visualId: 'bus-profibus',
+    syllabusTopics: ['Determinismo & IEC 62443', 'Profibus DP/PA', 'Modbus RTU & CAN', 'AS-i, Fieldbus & HART'],
+    questions: SEMANA_06_QUESTIONS,
   },
   {
-    id: 'semana-06-10',
+    id: 'semana-07',
     zoneId: 'zona-2',
-    code: 'SEM-06/10',
-    weekLabel: 'Semanas 6–10',
-    title: 'Redes, Protocolos y Seguridad',
-    subtitle: 'RS-485, Modbus RTU/TCP, Ethernet Industrial, PROFINET, OPC UA y relés de seguridad.',
-    status: 'coming-soon',
-    estimatedMinutes: 7,
+    code: 'SEM-07',
+    weekLabel: 'Semana 7',
+    title: 'Comunicaciones Industriales II',
+    subtitle: 'Modbus TCP, PROFINET, PROFIsafe (IEC 61508), EtherNet/IP, OPC UA, EtherCAT, POWERLINK, CC-Link IE y SERCOS III.',
+    status: 'available',
+    estimatedMinutes: 6,
     sessionSize: 10,
-    visualId: 'switch-industrial',
-    syllabusTopics: ['RS-485 & Modbus', 'Ethernet Industrial', 'PROFINET & OPC UA', 'Seguridad de Máquinas'],
-    questions: [],
+    visualId: 'red-ethercat-anillo',
+    syllabusTopics: ['Modbus TCP & PROFINET', 'PROFIsafe & EtherNet/IP', 'OPC UA', 'EtherCAT, POWERLINK & SERCOS'],
+    questions: SEMANA_07_QUESTIONS,
   },
+  {
+    id: 'semana-08',
+    zoneId: 'zona-2',
+    code: 'SEM-08',
+    weekLabel: 'Semana 8',
+    title: 'Integración de Sistemas en Planta',
+    subtitle: 'Interoperabilidad, modularidad, silos aislados, analogías de planta, SCADA, MES vs. ERP vs. SCM e IoT/Cloud.',
+    status: 'available',
+    estimatedMinutes: 5,
+    sessionSize: 10,
+    visualId: 'arquitectura-iot-opcua',
+    syllabusTopics: ['Interoperabilidad & Silos', 'SCADA & Control', 'MES, ERP y SCM', 'IoT y Predictivo'],
+    questions: SEMANA_08_QUESTIONS,
+  },
+  {
+    id: 'semana-09',
+    zoneId: 'zona-2',
+    code: 'SEM-09',
+    weekLabel: 'Semana 9',
+    title: 'Tecnologías, Estándares y Proyectos',
+    subtitle: 'MQTT, WirelessHART/ISA100, OPC UA + TSN, IEEE 802, IEC 62439 (PRP/HSR), EMC, SOA/Gateways, 7 pruebas y mantenimiento.',
+    status: 'available',
+    estimatedMinutes: 6,
+    sessionSize: 10,
+    visualId: 'iot-wireless-cloud',
+    syllabusTopics: ['MQTT & Wireless IIoT', 'IEEE 802, PRP/HSR & EMC', 'Gateways & Legacy', '7 Pruebas & Mantenimiento'],
+    questions: SEMANA_09_QUESTIONS,
+  },
+
+  // ZONAS 3–5 — ROADMAP VISIBLE
   {
     id: 'plc-fabricantes',
     zoneId: 'zona-3',
@@ -185,6 +254,10 @@ export const MODULES: ModuleDefinition[] = [
 ];
 
 export const AVAILABLE_MODULES = MODULES.filter((m) => m.status === 'available');
+
+export const AVAILABLE_ZONES = ZONES.filter((z) =>
+  AVAILABLE_MODULES.some((m) => m.zoneId === z.id)
+);
 
 export const ALL_QUESTIONS: Question[] = AVAILABLE_MODULES.flatMap((m) => m.questions);
 

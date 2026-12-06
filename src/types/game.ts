@@ -1,5 +1,5 @@
 export type VisualId =
-  // Cuadro Eléctrico
+  // Zona 1 — Cuadro Eléctrico
   | 'cuadro-fuerza-control'
   | 'diferencial'
   | 'magnetotermico'
@@ -12,14 +12,14 @@ export type VisualId =
   | 'seta-emergencia'
   | 'switch-industrial'
   | 'termostato-cuadro'
-  // Fundamentos (Semana 1)
+  // Zona 1 — Fundamentos (Semana 1)
   | 'piramide-cim'
   | 'lazo-cerrado'
   | 'automatizacion-tipos'
   | 'continuo-discreto'
   | 'ciclo-scan'
   | 'hmi-scada'
-  // Sensores (Semana 2)
+  // Zona 1 — Sensores (Semana 2)
   | 'sensor-inductivo'
   | 'sensor-capacitivo'
   | 'sensor-fotoelectrico'
@@ -32,7 +32,7 @@ export type VisualId =
   | 'sensor-nivel'
   | 'sensor-pnp-npn'
   | 'sensor-vision'
-  // Actuadores (Semana 3)
+  // Zona 1 — Actuadores (Semana 3)
   | 'cilindro-simple'
   | 'cilindro-doble'
   | 'cilindro-hidraulico'
@@ -41,9 +41,23 @@ export type VisualId =
   | 'motor-paso'
   | 'actuador-piezo'
   | 'solenoide'
-  | 'memoria-forma';
+  | 'memoria-forma'
+  // Zona 2 — Control PLC, CNC/DCS, Redes y Protocolos (Semanas 4–9)
+  | 'plc-arquitectura'
+  | 'puertas-logicas'
+  | 'cnc-fresadora'
+  | 'dcs-sala-control'
+  | 'bus-profibus'
+  | 'bus-asi-amarillo'
+  | 'bus-can-modbus'
+  | 'red-ethercat-anillo'
+  | 'firewall-ot'
+  | 'gateway-protocolos'
+  | 'iot-wireless-cloud'
+  | 'arquitectura-iot-opcua';
 
 export type SkillId =
+  // Zona 1 (12 competencias)
   | 'protecciones-electricas'
   | 'cableado-montaje'
   | 'maniobra-redes-cuadro'
@@ -55,10 +69,25 @@ export type SkillId =
   | 'sensores-posicion-vision'
   | 'actuadores-fluidos'
   | 'actuadores-electricos'
-  | 'actuadores-especiales';
+  | 'actuadores-especiales'
+  // Zona 2 (13 competencias)
+  | 'plc-arquitectura-scan'
+  | 'puertas-logicas-operaciones'
+  | 'lenguajes-iec-61131'
+  | 'cnc-programacion-gcode'
+  | 'dcs-y-comparativa'
+  | 'determinismo-ciberseguridad'
+  | 'buses-campo-seriales'
+  | 'ethernet-planta-seguridad'
+  | 'opcua-motion-ethernet'
+  | 'integracion-interoperabilidad'
+  | 'sistemas-mes-erp-scm'
+  | 'estandares-iot-ethernet'
+  | 'proyectos-pruebas-mantenimiento';
 
 export interface SkillDefinition {
   id: SkillId;
+  zoneId: string;
   moduleId: string;
   label: string;
   shortLabel: string;
@@ -157,15 +186,24 @@ export interface ZoneDefinition {
   id: string;
   number: number;
   title: string;
+  shortTitle: string;
   period: string;
   description: string;
   accent: 'cyan' | 'emerald' | 'amber' | 'violet' | 'rose';
 }
 
+export type GlossaryCategory =
+  | 'Cuadro Eléctrico'
+  | 'Fundamentos'
+  | 'Sensores'
+  | 'Actuadores'
+  | 'PLC y CNC'
+  | 'Redes y Protocolos';
+
 export interface GlossaryEntry {
   id: string;
   name: string;
-  category: 'Cuadro Eléctrico' | 'Fundamentos' | 'Sensores' | 'Actuadores';
+  category: GlossaryCategory;
   moduleId: string;
   visualId: VisualId;
   shortSummary: string;

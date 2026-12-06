@@ -1,84 +1,183 @@
 import type { SkillDefinition, SkillId } from '../types/game';
 
 export const SKILLS: SkillDefinition[] = [
-  // Cuadro Eléctrico
+  // ---- ZONA 1 (12 competencias) ----
   {
     id: 'protecciones-electricas',
+    zoneId: 'zona-1',
     moduleId: 'cuadro-electrico',
     label: 'Protecciones Eléctricas (Diferencial, PIA, Guardamotor, EF)',
     shortLabel: 'Protecciones',
   },
   {
     id: 'cableado-montaje',
+    zoneId: 'zona-1',
     moduleId: 'cuadro-electrico',
     label: 'Montaje DIN, Fuerza/Control, Bornas y Repartidores',
     shortLabel: 'Cableado y DIN',
   },
   {
     id: 'maniobra-redes-cuadro',
+    zoneId: 'zona-1',
     moduleId: 'cuadro-electrico',
     label: 'Maniobra, Alimentación 24V, Red OT y Seguridad',
     shortLabel: 'Maniobra y OT',
   },
-
-  // Semana 1
   {
     id: 'arquitectura-cim',
+    zoneId: 'zona-1',
     moduleId: 'semana-01',
     label: 'Pilares, Pirámide CIM y Supervisión HMI/SCADA',
     shortLabel: 'Pirámide CIM',
   },
   {
     id: 'tipos-y-procesos',
+    zoneId: 'zona-1',
     moduleId: 'semana-01',
     label: 'Tipos de Automatización y Procesos Continuos/Discretos',
     shortLabel: 'Tipos y Procesos',
   },
   {
     id: 'control-y-scan',
+    zoneId: 'zona-1',
     moduleId: 'semana-01',
     label: 'Lazo Abierto/Cerrado y Ciclo de Scan del PLC',
     shortLabel: 'Lazo y Scan PLC',
   },
-
-  // Semana 2
   {
     id: 'sensores-proximidad',
+    zoneId: 'zona-1',
     moduleId: 'semana-02',
     label: 'Sensores de Proximidad (Inductivo, Capacitivo, Óptico, US, Mag)',
     shortLabel: 'Proximidad',
   },
   {
     id: 'sensores-proceso',
+    zoneId: 'zona-1',
     moduleId: 'semana-02',
     label: 'Variables de Proceso (Nivel, Temperatura, Presión y Humedad)',
     shortLabel: 'Temp / Presión / Nivel',
   },
   {
     id: 'sensores-posicion-vision',
+    zoneId: 'zona-1',
     moduleId: 'semana-02',
     label: 'Encoders, Visión, Gas/Luz y Señales PNP / 4–20 mA',
-    shortLabel: 'Encoders, Visión y 4-20mA',
+    shortLabel: 'Encoders y 4–20mA',
   },
-
-  // Semana 3
   {
     id: 'actuadores-fluidos',
+    zoneId: 'zona-1',
     moduleId: 'semana-03',
     label: 'Actuadores Neumáticos e Hidráulicos',
-    shortLabel: 'Neumática e Hidráulica',
+    shortLabel: 'Neumática / Hidr.',
   },
   {
     id: 'actuadores-electricos',
+    zoneId: 'zona-1',
     moduleId: 'semana-03',
     label: 'Ejes Electromecánicos, Motores, Paso a Paso y Servos',
     shortLabel: 'Eléctricos y Servos',
   },
   {
     id: 'actuadores-especiales',
+    zoneId: 'zona-1',
     moduleId: 'semana-03',
     label: 'Piezoeléctricos, Magnéticos y Memoria de Forma (SMA)',
-    shortLabel: 'Piezo, Solenoide y SMA',
+    shortLabel: 'Piezo y SMA',
+  },
+
+  // ---- ZONA 2 (13 competencias) ----
+  {
+    id: 'plc-arquitectura-scan',
+    zoneId: 'zona-2',
+    moduleId: 'semana-04',
+    label: 'Arquitectura del PLC, Memoria, Firmware y Ciclo de Programa',
+    shortLabel: 'Arquitectura PLC',
+  },
+  {
+    id: 'puertas-logicas-operaciones',
+    zoneId: 'zona-2',
+    moduleId: 'semana-04',
+    label: 'Puertas Lógicas (AND/OR/NOT/NAND/NOR/XOR) y Operaciones PLC',
+    shortLabel: 'Puertas Lógicas',
+  },
+  {
+    id: 'lenguajes-iec-61131',
+    zoneId: 'zona-2',
+    moduleId: 'semana-04',
+    label: 'Norma IEC 61131 y los 5 Lenguajes (LD, FBD, ST, IL, SFC)',
+    shortLabel: 'IEC 61131-3',
+  },
+  {
+    id: 'cnc-programacion-gcode',
+    zoneId: 'zona-2',
+    moduleId: 'semana-05',
+    label: 'Máquinas CNC, Flujo CAD y Comandos G-Code / M-Code',
+    shortLabel: 'CNC y G-Code',
+  },
+  {
+    id: 'dcs-y-comparativa',
+    zoneId: 'zona-2',
+    moduleId: 'semana-05',
+    label: 'Control Distribuido (DCS), Historiador y DCS vs. PLC',
+    shortLabel: 'DCS vs. PLC',
+  },
+  {
+    id: 'determinismo-ciberseguridad',
+    zoneId: 'zona-2',
+    moduleId: 'semana-06',
+    label: 'Determinismo Industrial y Ciberseguridad IEC 62443 (SL 0–4)',
+    shortLabel: 'IEC 62443',
+  },
+  {
+    id: 'buses-campo-seriales',
+    zoneId: 'zona-2',
+    moduleId: 'semana-06',
+    label: 'Profibus, Modbus RTU, CAN/CANopen, AS-i, Fieldbus y HART',
+    shortLabel: 'Buses de Campo',
+  },
+  {
+    id: 'ethernet-planta-seguridad',
+    zoneId: 'zona-2',
+    moduleId: 'semana-07',
+    label: 'Modbus TCP, PROFINET, PROFIsafe y EtherNet/IP',
+    shortLabel: 'PROFINET / Modbus',
+  },
+  {
+    id: 'opcua-motion-ethernet',
+    zoneId: 'zona-2',
+    moduleId: 'semana-07',
+    label: 'OPC UA, EtherCAT, POWERLINK, CC-Link IE y SERCOS III',
+    shortLabel: 'OPC UA y Motion',
+  },
+  {
+    id: 'integracion-interoperabilidad',
+    zoneId: 'zona-2',
+    moduleId: 'semana-08',
+    label: 'Interoperabilidad, Capas, Roles en Planta y SCADA',
+    shortLabel: 'Integración y SCADA',
+  },
+  {
+    id: 'sistemas-mes-erp-scm',
+    zoneId: 'zona-2',
+    moduleId: 'semana-08',
+    label: 'Gestión Industrial: MES, ERP, SCM e IoT/Cloud',
+    shortLabel: 'MES / ERP / SCM',
+  },
+  {
+    id: 'estandares-iot-ethernet',
+    zoneId: 'zona-2',
+    moduleId: 'semana-09',
+    label: 'MQTT, WirelessHART, TSN y Normas IEEE/IEC (802.1Q/AS, 62439)',
+    shortLabel: 'Normas IEEE/IEC',
+  },
+  {
+    id: 'proyectos-pruebas-mantenimiento',
+    zoneId: 'zona-2',
+    moduleId: 'semana-09',
+    label: 'SOA/Gateways, 7 Pruebas de Integración y Mantenimiento',
+    shortLabel: 'Pruebas y Mant.',
   },
 ];
 
