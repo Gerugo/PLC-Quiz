@@ -224,6 +224,54 @@ export function renderZona2Svg(visualId: VisualId): ReactNode | null {
         </g>
       );
 
+    case 'normativa-seguridad-sil':
+      return (
+        <g stroke={INK} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+          <rect x="12" y="10" width="336" height="190" rx="10" fill="#131e30" />
+
+          {/* Header title bar */}
+          <rect x="24" y="18" width="312" height="22" rx="6" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.4" />
+          <text x="180" y="32.5" textAnchor="middle" fill="#7dd3fc" fontSize="9.2" fontFamily="JetBrains Mono, monospace" fontWeight="800" stroke="none">
+            SEGURIDAD INDUSTRIAL · CICLO DE VIDA COMPLETO
+          </text>
+
+          {/* 3 Pillars Row */}
+          <rect x="24" y="48" width="98" height="44" rx="7" fill="#0284c7" stroke="#bae6fd" />
+          <text x="73" y="65" textAnchor="middle" fill="#ffffff" fontSize="9" fontFamily="JetBrains Mono, monospace" fontWeight="800" stroke="none">CIBERNÉTICA</text>
+          <text x="73" y="80" textAnchor="middle" fill="#e0f2fe" fontSize="7.6" stroke="none">Firewall · Parches · IDS</text>
+
+          <rect x="131" y="48" width="98" height="44" rx="7" fill="#d97706" stroke="#fde68a" />
+          <text x="180" y="65" textAnchor="middle" fill="#ffffff" fontSize="9" fontFamily="JetBrains Mono, monospace" fontWeight="800" stroke="none">FÍSICA</text>
+          <text x="180" y="80" textAnchor="middle" fill="#fef3c7" fontSize="7.6" stroke="none">Barreras · LOTO · Paro</text>
+
+          <rect x="238" y="48" width="98" height="44" rx="7" fill="#059669" stroke="#a7f3d0" />
+          <text x="287" y="65" textAnchor="middle" fill="#ffffff" fontSize="9" fontFamily="JetBrains Mono, monospace" fontWeight="800" stroke="none">FUNCIONAL</text>
+          <text x="287" y="80" textAnchor="middle" fill="#d1fae5" fontSize="7.6" stroke="none">Fallo Seguro · SIL 1–4</text>
+
+          {/* Normative Grid */}
+          <rect x="24" y="102" width="150" height="40" rx="6" fill="#1e293b" stroke="#475569" strokeWidth="1.5" />
+          <text x="99" y="118" textAnchor="middle" fill="#fbbf24" fontSize="8.8" fontFamily="JetBrains Mono, monospace" fontWeight="800" stroke="none">ISO &amp; UNIÓN EUROPEA</text>
+          <text x="99" y="132" textAnchor="middle" fill="#e2e8f0" fontSize="7.6" stroke="none">ISO 12100/13849 · 2006/42/CE</text>
+
+          <rect x="186" y="102" width="150" height="40" rx="6" fill="#1e293b" stroke="#475569" strokeWidth="1.5" />
+          <text x="261" y="118" textAnchor="middle" fill="#fda4af" fontSize="8.8" fontFamily="JetBrains Mono, monospace" fontWeight="800" stroke="none">NFPA · ANSI · OSHA</text>
+          <text x="261" y="132" textAnchor="middle" fill="#e2e8f0" fontSize="7.6" stroke="none">NFPA 79/70E · R15.06 · 1910.147</text>
+
+          {/* IEC 61508 vs 61511 bottom bar */}
+          <rect x="24" y="150" width="150" height="40" rx="6" fill="#7c3aed" stroke="#ddd6fe" strokeWidth="1.6" />
+          <text x="99" y="166" textAnchor="middle" fill="#ffffff" fontSize="9" fontFamily="JetBrains Mono, monospace" fontWeight="800" stroke="none">IEC 61508 (E/E/PE)</text>
+          <text x="99" y="180" textAnchor="middle" fill="#ede9fe" fontSize="7.6" stroke="none">Marco multisectorial · SIL</text>
+
+          <rect x="186" y="150" width="150" height="40" rx="6" fill="#e11d48" stroke="#fecdd3" strokeWidth="1.6" />
+          <text x="261" y="166" textAnchor="middle" fill="#ffffff" fontSize="9" fontFamily="JetBrains Mono, monospace" fontWeight="800" stroke="none">IEC 61511 (SIS)</text>
+          <text x="261" y="180" textAnchor="middle" fill="#ffe4e6" fontSize="7.6" stroke="none">Procesos · Gestión cambio</text>
+        </g>
+      );
+
+    case 'cortina-seguridad':
+    case 'candado-loto':
+    case 'cobot-colaborativo':
+    case 'impresora-3d-industrial':
     case 'plc-arquitectura':
     case 'dcs-sala-control':
     case 'bus-profibus':

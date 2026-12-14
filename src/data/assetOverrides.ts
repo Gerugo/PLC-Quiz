@@ -1,7 +1,7 @@
 import type { VisualId } from '../types/game';
 
 /**
- * Banco completo de ilustraciones 3D isométricas realistas (43 componentes físicos en HD sobre #EBB93E: 33 Zona 1 + 10 Zona 2).
+ * Banco completo de ilustraciones 3D isométricas realistas (47 componentes físicos en HD sobre #EBB93E: 33 Zona 1 + 14 Zona 2).
  * Todas las imágenes son 100 % originales para publicación libre en GitHub Pages.
  */
 export const DEFAULT_3D_ILLUSTRATIONS: Partial<Record<VisualId, string>> = {
@@ -44,7 +44,7 @@ export const DEFAULT_3D_ILLUSTRATIONS: Partial<Record<VisualId, string>> = {
   solenoide: './images/components/solenoide.jpg',
   'memoria-forma': './images/components/memoria-forma.jpg',
 
-  // Zona 2 — Control PLC, CNC, DCS, Buses de Campo y IIoT (10/10 físicos en HD sobre #EBB93E)
+  // Zona 2 — Control PLC, CNC, DCS, Buses de Campo, IIoT y Seguridad (14/14 físicos en HD sobre #EBB93E)
   'plc-arquitectura': './images/components/plc-arquitectura.jpg',
   'cnc-fresadora': './images/components/cnc-fresadora.jpg',
   'dcs-sala-control': './images/components/dcs-sala-control.jpg',
@@ -55,6 +55,10 @@ export const DEFAULT_3D_ILLUSTRATIONS: Partial<Record<VisualId, string>> = {
   'firewall-ot': './images/components/firewall-ot.jpg',
   'gateway-protocolos': './images/components/gateway-protocolos.jpg',
   'iot-wireless-cloud': './images/components/iot-wireless-cloud.jpg',
+  'cortina-seguridad': './images/components/cortina-seguridad.jpg',
+  'candado-loto': './images/components/candado-loto.jpg',
+  'cobot-colaborativo': './images/components/cobot-colaborativo.jpg',
+  'impresora-3d-industrial': './images/components/impresora-3d-industrial.jpg',
 };
 
 /**

@@ -87,7 +87,7 @@ export const SKILLS: SkillDefinition[] = [
     shortLabel: 'Piezo y SMA',
   },
 
-  // ---- ZONA 2 (13 competencias) ----
+  // ---- ZONA 2 (16 competencias) ----
   {
     id: 'plc-arquitectura-scan',
     zoneId: 'zona-2',
@@ -178,6 +178,27 @@ export const SKILLS: SkillDefinition[] = [
     moduleId: 'semana-09',
     label: 'SOA/Gateways, 7 Pruebas de Integración y Mantenimiento',
     shortLabel: 'Pruebas y Mant.',
+  },
+  {
+    id: 'seguridad-ciber-fisica-funcional',
+    zoneId: 'zona-2',
+    moduleId: 'semana-10',
+    label: 'Seguridad Cibernética, Física (LOTO/Barreras) y Funcional',
+    shortLabel: 'Seguridad 3 Pilares',
+  },
+  {
+    id: 'normativas-sil-seguridad',
+    zoneId: 'zona-2',
+    moduleId: 'semana-10',
+    label: 'Normativas ISO/UE/NFPA/ANSI/OSHA e IEC 61508 vs 61511 (SIL)',
+    shortLabel: 'Normativas y SIL',
+  },
+  {
+    id: 'tendencias-industria-40',
+    zoneId: 'zona-2',
+    moduleId: 'semana-10',
+    label: 'Industria 4.0: Cobots, IIoT, IA/ML, Impresión 3D y Talento',
+    shortLabel: 'Industria 4.0 & Cobots',
   },
 ];
 

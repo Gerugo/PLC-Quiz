@@ -17,6 +17,7 @@ const CATEGORIES: Array<'Todos' | GlossaryEntry['category']> = [
   'Actuadores',
   'PLC y CNC',
   'Redes y Protocolos',
+  'Seguridad e Industria 4.0',
 ];
 
 export function EncyclopediaView({ unlockedIds, onSelectEntry }: EncyclopediaViewProps) {
@@ -74,7 +75,7 @@ export function EncyclopediaView({ unlockedIds, onSelectEntry }: EncyclopediaVie
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Buscar diferencial, PLC, CNC, PROFINET, OPC UA, MQTT, 4-20 mA…"
+            placeholder="Buscar diferencial, PLC, CNC, PROFINET, OPC UA, LOTO, SIL, Cobot…"
           />
         </div>
 

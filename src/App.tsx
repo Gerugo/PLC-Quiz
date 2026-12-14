@@ -344,7 +344,7 @@ export function App() {
       <HmiDialog
         open={infoOpen}
         title="AutoQuiz Industrial"
-        subtitle="v4.0 · Zona 1 y Zona 2 · Aprendizaje Visual Adaptativo"
+        subtitle="v4.1 · Zona 1 y Zona 2 Completas (Semanas 1–10)"
         onClose={() => setInfoOpen(false)}
       >
         <p style={{ marginTop: 0, color: 'var(--text-secondary)' }}>

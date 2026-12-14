@@ -9,6 +9,7 @@ import { SEMANA_06_QUESTIONS } from './modules/semana06';
 import { SEMANA_07_QUESTIONS } from './modules/semana07';
 import { SEMANA_08_QUESTIONS } from './modules/semana08';
 import { SEMANA_09_QUESTIONS } from './modules/semana09';
+import { SEMANA_10_QUESTIONS } from './modules/semana10';
 
 export const ZONES: ZoneDefinition[] = [
   {
@@ -24,11 +25,11 @@ export const ZONES: ZoneDefinition[] = [
   {
     id: 'zona-2',
     number: 2,
-    shortTitle: 'Zona 2 · Control y Redes',
-    title: 'Zona 2 · Control PLC, CNC/DCS, Comunicaciones e Integración IIoT',
-    period: 'Disponible en v4.0 · 126 retos adaptativos',
+    shortTitle: 'Zona 2 · Control, Redes y Seguridad',
+    title: 'Zona 2 · Control PLC, CNC/DCS, Comunicaciones, IIoT y Seguridad',
+    period: 'Completa en v4.1 · 160 retos adaptativos (Sem. 4–10)',
     description:
-      'Arquitectura PLC, puertas lógicas e IEC 61131-3, CNC (código G/M), DCS, buses de campo, Ethernet Industrial, PROFINET, OPC UA, ciberseguridad IEC 62443 e integración MES/ERP/IIoT.',
+      'Arquitectura PLC, tipos de datos e IEC 61131-3, CNC (código G/M), DCS, buses de campo, Ethernet Industrial, PROFINET, OPC UA, integración MES/ERP/IIoT y seguridad industrial (LOTO, ISO, UE, NFPA/ANSI/OSHA, SIL e Industria 4.0).',
     accent: 'emerald',
   },
   {
@@ -122,19 +123,19 @@ export const MODULES: ModuleDefinition[] = [
     questions: SEMANA_03_QUESTIONS,
   },
 
-  // ZONA 2 — JUGABLES EN V4.0 (126 PREGUNTAS ÚNICAS, SEMANAS 4 A 9)
+  // ZONA 2 — JUGABLES EN V4.1 (160 PREGUNTAS ÚNICAS, SEMANAS 4 A 10 COMPLETAS)
   {
     id: 'semana-04',
     zoneId: 'zona-2',
     code: 'SEM-04',
     weekLabel: 'Semana 4',
     title: 'Sistemas de Control: PLC y Lógica',
-    subtitle: 'Arquitectura interna (CPU, RAM, Firmware, E/S), ciclo de scan, puertas lógicas e IEC 61131-3 (LD, FBD, ST, IL, SFC).',
+    subtitle: 'Arquitectura interna (CPU, RAM, E/S), ciclo de scan y Watchdog, escalado, tipos de datos, puertas lógicas e IEC 61131-3.',
     status: 'available',
-    estimatedMinutes: 5,
+    estimatedMinutes: 6,
     sessionSize: 10,
     visualId: 'plc-arquitectura',
-    syllabusTopics: ['Arquitectura PLC', 'Ciclo de Scan', 'Puertas Lógicas', 'IEC 61131-3'],
+    syllabusTopics: ['Arquitectura PLC', 'Watchdog & Tipos de Datos', 'Puertas Lógicas', 'IEC 61131-3'],
     questions: SEMANA_04_QUESTIONS,
   },
   {
@@ -143,9 +144,9 @@ export const MODULES: ModuleDefinition[] = [
     code: 'SEM-05',
     weekLabel: 'Semana 5',
     title: 'Control Numérico (CNC) y DCS',
-    subtitle: 'Mecanizado CNC, flujo CAD→G/M-code (G00/G01/G02/G03/F/M), arquitectura DCS, historiador y comparativa DCS vs. PLC.',
+    subtitle: 'Mecanizado CNC, mano derecha X/Y/Z, código G/M, CNC vs. Robot, jerarquía PLC→HMI→SCADA→DCS y redistribución DCS.',
     status: 'available',
-    estimatedMinutes: 5,
+    estimatedMinutes: 6,
     sessionSize: 10,
     visualId: 'cnc-fresadora',
     syllabusTopics: ['Máquinas CNC', 'Código G y M', 'Arquitectura DCS', 'DCS vs. PLC'],
@@ -206,6 +207,20 @@ export const MODULES: ModuleDefinition[] = [
     visualId: 'iot-wireless-cloud',
     syllabusTopics: ['MQTT & Wireless IIoT', 'IEEE 802, PRP/HSR & EMC', 'Gateways & Legacy', '7 Pruebas & Mantenimiento'],
     questions: SEMANA_09_QUESTIONS,
+  },
+  {
+    id: 'semana-10',
+    zoneId: 'zona-2',
+    code: 'SEM-10',
+    weekLabel: 'Semana 10',
+    title: 'Seguridad Industrial y Tendencias 4.0',
+    subtitle: 'Seguridad cibernética, física (LOTO/cortinas) y funcional, normas ISO/UE/NFPA/ANSI/OSHA, IEC 61508 vs 61511 (SIL), Cobots, IA e Impresión 3D.',
+    status: 'available',
+    estimatedMinutes: 6,
+    sessionSize: 10,
+    visualId: 'cortina-seguridad',
+    syllabusTopics: ['3 Pilares & LOTO', 'ISO / UE / NFPA / OSHA', 'IEC 61508 vs 61511 (SIL)', 'Cobots, IA & Impresión 3D'],
+    questions: SEMANA_10_QUESTIONS,
   },
 
   // ZONAS 3–5 — ROADMAP VISIBLE

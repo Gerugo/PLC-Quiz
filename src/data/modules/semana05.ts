@@ -467,4 +467,91 @@ export const SEMANA_05_QUESTIONS: Question[] = [
       'Para una máquina o línea discreta concreta, un PLC ofrece el mejor equilibrio entre velocidad de scan (ms), coste, tamaño y sencillez de programación.',
     glossaryId: 'plc-arquitectura',
   },
+
+  // =========================================================================
+  // AMPLIACIÓN CLASE EN DIRECTO: EJES CNC, CNC vs ROBOT Y REDISTRIBUCIÓN DCS
+  // =========================================================================
+  {
+    id: 's5-23',
+    moduleId: 'semana-05',
+    skillId: 'cnc-programacion-gcode',
+    type: 'visual-quiz',
+    tag: 'CLASE PRÁCTICA · REGLA DE LA MANO DERECHA',
+    difficulty: 'medio',
+    visualId: 'cnc-fresadora',
+    visualCaption: 'Sistema de referencia cartesiano X, Y, Z en fresadoras y centros CNC.',
+    prompt: 'Según la regla de la mano derecha explicada en clase para orientar los ejes cartesianos de una máquina CNC, ¿hacia dónde apuntan X, Y y Z?',
+    options: [
+      'X hacia delante, Y hacia la izquierda y Z hacia arriba',
+      'X hacia arriba, Y hacia abajo y Z hacia atrás',
+      'Los tres ejes giran siempre en círculo sin direcciones fijas',
+      'Z controla el refrigerante y X/Y solo la velocidad del husillo',
+    ],
+    correctIndex: 0,
+    explanation:
+      'La convención cartesiana de la mano derecha fija una orientación inequívoca (X delante, Y izquierda, Z arriba) para que el modelo CAD y el G-code coincidan exactamente con la máquina.',
+    glossaryId: 'cnc-fresadora',
+  },
+  {
+    id: 's5-24',
+    moduleId: 'semana-05',
+    skillId: 'cnc-programacion-gcode',
+    type: 'visual-quiz',
+    tag: 'CLASE PRÁCTICA · CNC vs ROBOT INDUSTRIAL',
+    difficulty: 'medio',
+    visualId: 'cnc-fresadora',
+    visualCaption: 'Comparativa entre máquina herramienta CNC y brazo robótico articulado.',
+    prompt: '¿Qué diferencia práctica destaca entre una máquina CNC y un robot industrial articulado?',
+    options: [
+      'El CNC logra máxima precisión y rigidez en su tarea de mecanizado específica, pero con menos grados de libertad y menor versatilidad de reorientación que un robot',
+      'El robot industrial siempre es más rígido y preciso que una fresadora CNC en acero',
+      'El CNC no utiliza servomotores ni encoders, mientras que el robot sí',
+      'Ambos utilizan exactamente la misma estructura mecánica sin diferencias',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Las máquinas CNC sacrifican libertad de orientación a cambio de rigidez estructural y precisión micrométrica en arranque de viruta; los robots destacan por sus grados de libertad y versatilidad multifunción.',
+    glossaryId: 'cnc-fresadora',
+  },
+  {
+    id: 's5-25',
+    moduleId: 'semana-05',
+    skillId: 'dcs-y-comparativa',
+    type: 'sequence-order',
+    tag: 'ORDENAR · JERARQUÍA PLC → HMI → SCADA → DCS',
+    difficulty: 'basico',
+    visualId: 'dcs-sala-control',
+    directionHint: 'Ordena de menor a mayor alcance operativo en planta (de la señal bruta a la coordinación distribuida)',
+    prompt: 'Ordena correctamente la jerarquía operativa vista en clase desde el controlador local hasta la coordinación distribuida de planta:',
+    steps: [
+      { id: 'jer1', label: '1. PLC (Señal y control local)', detail: 'Opera con valores eléctricos brutos (ej. 5 V) y controla una máquina.' },
+      { id: 'jer2', label: '2. HMI (Interfaz legible)', detail: 'Traduce los valores del PLC a magnitudes comprensibles para el operario (ej. 30 °C).' },
+      { id: 'jer3', label: '3. SCADA (Supervisión multi-PLC)', detail: 'Centraliza la visualización, alarmas y datos de varios PLCs e instalaciones.' },
+      { id: 'jer4', label: '4. DCS (Control distribuido global)', detail: 'Coordina múltiples procesos redundantes con priorización y redistribución dinámica.' },
+    ],
+    explanation:
+      'Cada nivel añade contexto y capacidad de decisión: el PLC ejecuta a pie de máquina, el HMI traduce al operario, el SCADA supervisa múltiples PLCs y el DCS orquesta toda la planta.',
+    glossaryId: 'dcs-sala-control',
+  },
+  {
+    id: 's5-26',
+    moduleId: 'semana-05',
+    skillId: 'dcs-y-comparativa',
+    type: 'visual-quiz',
+    tag: 'CASO DE PLANTA · REDISTRIBUCIÓN EN DCS',
+    difficulty: 'taller',
+    visualId: 'dcs-sala-control',
+    visualCaption: 'Respuesta inteligente y redundante ante atasco en una línea paralela.',
+    prompt: 'En una planta grande con varias cintas y líneas paralelas gestionadas por un DCS, una cinta se atasca. ¿Cómo reacciona el DCS aprovechando su arquitectura distribuida?',
+    options: [
+      'Detiene obligatoriamente toda la fábrica entera hasta reiniciar manualmente cada PLC',
+      'Desvía el flujo de material hacia las líneas operativas y acelera dinámicamente el resto para mantener la producción estable',
+      'Borra el historial de alarmas del historiador para ocultar el atasco',
+      'Cambia el programa a código G00 para mover la cinta sin sensores',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Una gran fortaleza del DCS frente a controladores aislados es su capacidad de priorización y redistribución dinámica: aísla el fallo local y reequilibra la carga en el resto de la planta sin colapsar la producción.',
+    glossaryId: 'dcs-sala-control',
+  },
 ];

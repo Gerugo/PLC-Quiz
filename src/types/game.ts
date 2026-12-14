@@ -42,7 +42,7 @@ export type VisualId =
   | 'actuador-piezo'
   | 'solenoide'
   | 'memoria-forma'
-  // Zona 2 — Control PLC, CNC/DCS, Redes y Protocolos (Semanas 4–9)
+  // Zona 2 — Control PLC, CNC/DCS, Redes, Protocolos y Seguridad (Semanas 4–10)
   | 'plc-arquitectura'
   | 'puertas-logicas'
   | 'cnc-fresadora'
@@ -54,7 +54,12 @@ export type VisualId =
   | 'firewall-ot'
   | 'gateway-protocolos'
   | 'iot-wireless-cloud'
-  | 'arquitectura-iot-opcua';
+  | 'arquitectura-iot-opcua'
+  | 'cortina-seguridad'
+  | 'candado-loto'
+  | 'cobot-colaborativo'
+  | 'impresora-3d-industrial'
+  | 'normativa-seguridad-sil';
 
 export type SkillId =
   // Zona 1 (12 competencias)
@@ -70,7 +75,7 @@ export type SkillId =
   | 'actuadores-fluidos'
   | 'actuadores-electricos'
   | 'actuadores-especiales'
-  // Zona 2 (13 competencias)
+  // Zona 2 (16 competencias)
   | 'plc-arquitectura-scan'
   | 'puertas-logicas-operaciones'
   | 'lenguajes-iec-61131'
@@ -83,7 +88,10 @@ export type SkillId =
   | 'integracion-interoperabilidad'
   | 'sistemas-mes-erp-scm'
   | 'estandares-iot-ethernet'
-  | 'proyectos-pruebas-mantenimiento';
+  | 'proyectos-pruebas-mantenimiento'
+  | 'seguridad-ciber-fisica-funcional'
+  | 'normativas-sil-seguridad'
+  | 'tendencias-industria-40';
 
 export interface SkillDefinition {
   id: SkillId;
@@ -198,7 +206,8 @@ export type GlossaryCategory =
   | 'Sensores'
   | 'Actuadores'
   | 'PLC y CNC'
-  | 'Redes y Protocolos';
+  | 'Redes y Protocolos'
+  | 'Seguridad e Industria 4.0';
 
 export interface GlossaryEntry {
   id: string;
