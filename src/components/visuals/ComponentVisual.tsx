@@ -15,7 +15,8 @@ interface ComponentVisualProps {
 
 export function ComponentVisual({ visualId, label, compact = false }: ComponentVisualProps) {
   const imageSrc = resolveVisualImage(visualId);
-  const [imgFailed, setImgFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const imgFailed = Boolean(imageSrc && failedSrc === imageSrc);
 
   if (imageSrc && !imgFailed) {
     return (
@@ -25,7 +26,7 @@ export function ComponentVisual({ visualId, label, compact = false }: ComponentV
           alt={label}
           className="visual-stage__photo"
           loading="lazy"
-          onError={() => setImgFailed(true)}
+          onError={() => setFailedSrc(imageSrc)}
         />
       </div>
     );

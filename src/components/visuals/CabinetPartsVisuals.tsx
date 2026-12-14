@@ -196,6 +196,126 @@ export function renderCabinetPartSvg(visualId: VisualId): ReactNode | null {
         </g>
       );
 
+    case 'cuadro-fuerza-control':
+      return (
+        <g stroke={INK} strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="184" cy="190" rx="118" ry="10" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Open industrial cabinet enclosure */}
+          <polygon points="122,22 288,18 308,30 142,34" fill="#cbd5e1" />
+          <polygon points="142,34 308,30 308,184 142,188" fill="#64748b" />
+          <polygon points="150,42 298,38 298,176 150,180" fill="#94a3b8" />
+          {/* Open cabinet door left */}
+          <polygon points="64,30 142,34 142,188 64,176" fill="#cbd5e1" />
+          <polygon points="74,40 134,43 134,176 74,167" fill="#94a3b8" />
+          {/* Top DIN rail: Fuerza (breakers + contactor) */}
+          <rect x="160" y="54" width="128" height="32" rx="3" fill="#e2e8f0" />
+          <rect x="166" y="58" width="22" height="24" fill="#f8fafc" />
+          <rect x="192" y="58" width="24" height="24" fill="#0284c7" />
+          <rect x="220" y="58" width="24" height="24" fill="#334155" />
+          <rect x="248" y="58" width="34" height="24" fill="#475569" />
+          {/* Middle DIN rail: Control (PLC + 24V PSU + Switch) */}
+          <rect x="160" y="102" width="128" height="32" rx="3" fill="#475569" />
+          <rect x="166" y="106" width="44" height="24" fill="#334155" />
+          <circle cx="174" cy="116" r="3" fill="#22c55e" stroke="none" />
+          <rect x="216" y="106" width="30" height="24" fill="#cbd5e1" />
+          <rect x="252" y="106" width="30" height="24" fill="#1e293b" />
+          {/* Bottom DIN rail: Terminal blocks */}
+          <rect x="160" y="148" width="128" height="18" rx="2" fill="#cbd5e1" />
+          <rect x="220" y="148" width="18" height="18" fill="#16a34a" />
+          <rect x="238" y="148" width="18" height="18" fill="#facc15" />
+        </g>
+      );
+
+    case 'diferencial':
+      return (
+        <g stroke={INK} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="182" cy="186" rx="74" ry="11" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Light-grey DIN RCCB body */}
+          <polygon points="108,42 178,16 254,44 184,70" fill="#f1f5f9" />
+          <polygon points="108,42 184,70 184,182 108,154" fill="#cbd5e1" />
+          <polygon points="184,70 254,44 254,156 184,182" fill="#e2e8f0" />
+          {/* Toggle lever */}
+          <polygon points="196,104 220,95 220,124 196,133" fill="#0284c7" />
+          {/* Blue Test button */}
+          <polygon points="228,84 244,78 244,98 228,104" fill="#2563eb" />
+          {/* Green/red status window */}
+          <polygon points="198,84 216,77 216,89 198,96" fill="#22c55e" />
+        </g>
+      );
+
+    case 'magnetotermico':
+      return (
+        <g stroke={INK} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="182" cy="186" rx="78" ry="11" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* 3-pole MCB block */}
+          <polygon points="102,44 176,16 258,46 184,74" fill="#f1f5f9" />
+          <polygon points="102,44 184,74 184,184 102,154" fill="#cbd5e1" />
+          <polygon points="184,74 258,46 258,156 184,184" fill="#e2e8f0" />
+          {/* Pole seams */}
+          <line x1="208" y1="65" x2="208" y2="174" stroke="#94a3b8" strokeWidth="1.8" />
+          <line x1="234" y1="55" x2="234" y2="164" stroke="#94a3b8" strokeWidth="1.8" />
+          {/* Blue header band */}
+          <polygon points="186,82 256,56 256,74 186,100" fill="#0284c7" />
+          {/* Linked dark toggle bar */}
+          <polygon points="192,110 250,88 250,112 192,134" fill="#1e293b" />
+        </g>
+      );
+
+    case 'plc-s7':
+      return (
+        <g stroke={INK} strokeWidth="2.3" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="182" cy="186" rx="92" ry="12" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Modular dark-slate PLC CPU + I/O slice */}
+          <polygon points="88,44 186,18 272,48 174,74" fill="#64748b" />
+          <polygon points="88,44 174,74 174,176 88,146" fill="#334155" />
+          <polygon points="174,74 272,48 272,150 174,176" fill="#475569" />
+          {/* Front teal/dark faceplate */}
+          <polygon points="184,84 260,64 260,136 184,156" fill="#1e293b" />
+          <circle cx="196" cy="98" r="4" fill="#22c55e" stroke="none" />
+          <circle cx="210" cy="94" r="4" fill="#f59e0b" stroke="none" />
+          <circle cx="224" cy="90" r="4" fill="#38bdf8" stroke="none" />
+          <polygon points="194,126 218,120 218,142 194,148" fill="#0f172a" stroke="#94a3b8" />
+        </g>
+      );
+
+    case 'seta-emergencia':
+      return (
+        <g stroke={INK} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="180" cy="184" rx="76" ry="12" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Safety yellow enclosure box */}
+          <polygon points="104,90 180,60 256,90 180,120" fill="#fde047" />
+          <polygon points="104,90 180,120 180,178 104,148" fill="#eab308" />
+          <polygon points="180,120 256,90 256,148 180,178" fill="#ca8a04" />
+          {/* Red mushroom head */}
+          <ellipse cx="180" cy="84" rx="22" ry="11" fill="#1e293b" />
+          <rect x="166" y="64" width="28" height="22" fill="#b91c1c" />
+          <ellipse cx="180" cy="60" rx="44" ry="22" fill="#dc2626" />
+          <ellipse cx="180" cy="54" rx="44" ry="20" fill="#ef4444" />
+        </g>
+      );
+
+    case 'switch-industrial':
+      return (
+        <g stroke={INK} strokeWidth="2.3" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="182" cy="186" rx="72" ry="11" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Rugged metallic DIN Ethernet switch */}
+          <polygon points="116,40 184,18 248,42 180,64" fill="#94a3b8" />
+          <polygon points="116,40 180,64 180,178 116,154" fill="#334155" />
+          <polygon points="180,64 248,42 248,156 180,178" fill="#1e293b" />
+          {/* 4 RJ45 ports */}
+          {[0, 1, 2, 3].map((p) => (
+            <g key={p}>
+              <polygon
+                points={`194,${76 + p * 22} 218,${69 + p * 22} 218,${85 + p * 22} 194,${92 + p * 22}`}
+                fill="#0f172a"
+                stroke="#94a3b8"
+              />
+              <circle cx="228" cy={75 + p * 22} r="3" fill="#22c55e" stroke="none" />
+            </g>
+          ))}
+        </g>
+      );
+
     default:
       return null;
   }

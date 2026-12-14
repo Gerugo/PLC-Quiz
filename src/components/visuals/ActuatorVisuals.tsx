@@ -134,6 +134,70 @@ export function renderActuatorSvg(visualId: VisualId): ReactNode | null {
         </g>
       );
 
+    case 'cilindro-simple':
+      return (
+        <g stroke={INK} strokeWidth="2.3" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="180" cy="174" rx="116" ry="12" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Single-acting pneumatic cylinder with one air fitting */}
+          <polygon points="60,86 218,48 248,64 90,102" fill="#e2e8f0" />
+          <polygon points="60,86 90,102 90,146 60,130" fill="#64748b" />
+          <polygon points="90,102 248,64 248,108 90,146" fill="#cbd5e1" />
+          {/* Chrome piston rod */}
+          <polygon points="248,78 308,64 312,76 248,92" fill="#f8fafc" />
+          {/* Single blue pneumatic fitting */}
+          <circle cx="110" cy="76" r="8" fill="#0284c7" />
+        </g>
+      );
+
+    case 'motor-servo':
+    case 'motor-paso':
+      return (
+        <g stroke={INK} strokeWidth="2.3" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="180" cy="182" rx="94" ry="12" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Square industrial motor flange & body */}
+          <polygon points="84,72 192,40 244,62 136,94" fill="#475569" />
+          <polygon points="84,72 136,94 136,164 84,142" fill="#1e293b" />
+          <polygon points="136,94 244,62 244,132 136,164" fill="#334155" />
+          {/* Front flange & shaft */}
+          <polygon points="222,56 266,68 266,138 222,126" fill="#94a3b8" />
+          <polygon points="264,92 302,102 302,116 264,106" fill="#e2e8f0" />
+          {/* Top connector (servo orange / stepper dark) */}
+          <polygon points="146,38 176,30 190,38 160,46" fill={visualId === 'motor-servo' ? '#f97316' : '#0284c7'} />
+        </g>
+      );
+
+    case 'actuador-piezo':
+      return (
+        <g stroke={INK} strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="180" cy="182" rx="74" ry="11" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Stacked ceramic piezoelectric actuator column */}
+          <polygon points="140,152 180,136 220,152 180,168" fill="#64748b" />
+          {[0, 1, 2, 3, 4].map((i) => (
+            <g key={i} transform={`translate(0, ${-i * 18})`}>
+              <polygon points="148,136 180,124 212,136 180,148" fill={i % 2 === 0 ? '#f8fafc' : '#f59e0b'} />
+              <polygon points="148,136 180,148 180,158 148,146" fill={i % 2 === 0 ? '#cbd5e1' : '#d97706'} />
+              <polygon points="180,148 212,136 212,146 180,158" fill={i % 2 === 0 ? '#94a3b8' : '#b45309'} />
+            </g>
+          ))}
+          <polygon points="164,34 180,26 196,34 180,42" fill="#e2e8f0" />
+        </g>
+      );
+
+    case 'solenoide':
+      return (
+        <g stroke={INK} strokeWidth="2.3" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="180" cy="182" rx="84" ry="12" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Electromagnetic solenoid coil + DIN plug + brass plunger */}
+          <polygon points="108,58 176,34 240,58 172,82" fill="#334155" />
+          <polygon points="108,58 172,82 172,162 108,138" fill="#1e293b" />
+          <polygon points="172,82 240,58 240,138 172,162" fill="#475569" />
+          {/* Brass stem / plunger */}
+          <rect x="160" y="18" width="24" height="32" rx="4" fill="#d97706" />
+          {/* DIN connector side */}
+          <polygon points="240,86 276,76 276,120 240,130" fill="#0f172a" />
+        </g>
+      );
+
     default:
       return null;
   }

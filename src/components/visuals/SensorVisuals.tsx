@@ -275,6 +275,37 @@ export function renderSensorSvg(visualId: VisualId): ReactNode | null {
         </g>
       );
 
+    case 'sensor-magnetico':
+      return (
+        <g stroke={INK} strokeWidth="2.3" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="180" cy="176" rx="112" ry="12" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Pneumatic cylinder profile with T-slot magnetic Reed/Hall sensor */}
+          <polygon points="62,92 264,44 294,60 92,108" fill="#cbd5e1" />
+          <polygon points="62,92 92,108 92,148 62,132" fill="#64748b" />
+          <polygon points="92,108 294,60 294,100 92,148" fill="#94a3b8" />
+          {/* Mounted dark sensor block + LED */}
+          <polygon points="154,68 202,56 218,64 170,76" fill="#334155" />
+          <polygon points="170,76 218,64 218,80 170,92" fill="#1e293b" />
+          <circle cx="192" cy="76" r="4" fill="#f59e0b" stroke="none" />
+          <path d="M218 72c28 12 46 28 32 54" fill="none" stroke="#1e293b" strokeWidth="4.5" />
+        </g>
+      );
+
+    case 'sensor-vision':
+      return (
+        <g stroke={INK} strokeWidth="2.3" strokeLinejoin="round" strokeLinecap="round">
+          <ellipse cx="182" cy="182" rx="84" ry="12" fill="#c99824" stroke="none" opacity="0.5" />
+          {/* Smart industrial vision camera with LED ring light */}
+          <polygon points="104,48 186,26 246,50 164,72" fill="#475569" />
+          <polygon points="104,48 164,72 164,158 104,134" fill="#1e293b" />
+          <polygon points="164,72 246,50 246,136 164,158" fill="#334155" />
+          {/* Lens barrel & LED ring */}
+          <ellipse cx="206" cy="106" rx="28" ry="34" fill="#0f172a" stroke="#38bdf8" strokeWidth="3.5" />
+          <ellipse cx="208" cy="106" rx="16" ry="20" fill="#0284c7" />
+          <circle cx="203" cy="99" r="4.5" fill="#bae6fd" stroke="none" />
+        </g>
+      );
+
     default:
       return null;
   }
