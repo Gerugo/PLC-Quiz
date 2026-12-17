@@ -15,6 +15,7 @@ export const DEFAULT_PROGRESS: UserProgress = {
   recentQuestionIds: [],
   wrongQuestionIds: [],
   unlockedGlossaryIds: ['plc-s7', 'cuadro-fuerza-control', 'piramide-cim'],
+  completedPythonLessonIds: [],
   emergencyBestScore: 0,
   freeMode: true,
   soundEnabled: true,
@@ -37,6 +38,9 @@ export function loadProgress(): UserProgress {
         unlockedGlossaryIds: Array.isArray(parsed.unlockedGlossaryIds)
           ? parsed.unlockedGlossaryIds
           : DEFAULT_PROGRESS.unlockedGlossaryIds,
+        completedPythonLessonIds: Array.isArray(parsed.completedPythonLessonIds)
+          ? parsed.completedPythonLessonIds
+          : [],
       };
     }
 
@@ -55,6 +59,7 @@ export function loadProgress(): UserProgress {
         unlockedGlossaryIds: Array.isArray(parsed.unlockedGlossaryIds)
           ? parsed.unlockedGlossaryIds
           : DEFAULT_PROGRESS.unlockedGlossaryIds,
+        completedPythonLessonIds: [],
       };
     }
 

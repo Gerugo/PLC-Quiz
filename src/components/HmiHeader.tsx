@@ -1,6 +1,7 @@
 import {
   Award,
   BookOpen,
+  Code2,
   Compass,
   Cpu,
   Flame,
@@ -60,6 +61,16 @@ export function HmiHeader({
           >
             <Compass size={17} aria-hidden="true" />
             <span>Jugar</span>
+          </button>
+
+          <button
+            type="button"
+            className={`nav-tab ${view.name === 'python-home' ? 'nav-tab--active' : ''}`}
+            onClick={() => onNavigate({ name: 'python-home' })}
+            aria-current={view.name === 'python-home' ? 'page' : undefined}
+          >
+            <Code2 size={17} aria-hidden="true" />
+            <span>Python OT</span>
           </button>
 
           <button

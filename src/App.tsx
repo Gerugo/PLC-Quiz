@@ -7,10 +7,13 @@ import { EncyclopediaView } from './components/EncyclopediaView';
 import { HmiDialog } from './components/HmiDialog';
 import { HmiHeader } from './components/HmiHeader';
 import { ProgressView } from './components/ProgressView';
+import { PythonCourseView } from './components/PythonCourseView';
+import { PythonLessonView } from './components/PythonLessonView';
 import { QuizSessionView } from './components/QuizSessionView';
 import { ComponentVisual } from './components/visuals/ComponentVisual';
 import { ALL_QUESTIONS, MODULE_BY_ID, QUESTION_BY_ID } from './data/curriculum';
 import { GLOSSARY_BY_ID } from './data/glossary';
+import { ALL_PYTHON_LESSONS, PYTHON_LESSON_BY_ID } from './data/pythonCourse';
 import type { AppView, GlossaryEntry, Question, UserProgress } from './types/game';
 import { selectAdaptiveDeck, selectSmartWorkoutDeck } from './utils/adaptiveEngine';
 import { playHmiSound } from './utils/sound';
@@ -26,7 +29,9 @@ export function App() {
     view.name === 'play-module' ||
     view.name === 'play-adaptive' ||
     view.name === 'play-review' ||
-    view.name === 'play-emergency';
+    view.name === 'play-emergency' ||
+    view.name === 'python-lesson' ||
+    view.name === 'python-sandbox';
 
   useEffect(() => {
     document.documentElement.dataset.theme = progress.theme;
@@ -51,6 +56,13 @@ export function App() {
       document.title = 'Parada de Emergencia (60s) | AutoQuiz Industrial';
     } else if (view.name === 'encyclopedia') {
       document.title = 'Enciclopedia 3D | AutoQuiz Industrial';
+    } else if (view.name === 'python-home') {
+      document.title = 'Python OT · Curso desde cero | AutoQuiz Industrial';
+    } else if (view.name === 'python-lesson') {
+      const l = PYTHON_LESSON_BY_ID[view.lessonId];
+      document.title = `${l ? `${l.code} ${l.title}` : 'Lección Python'} | AutoQuiz Industrial`;
+    } else if (view.name === 'python-sandbox') {
+      document.title = 'Laboratorio libre Python 3 | AutoQuiz Industrial';
     }
   }, [view]);
 
@@ -151,6 +163,29 @@ export function App() {
     },
     [progress.soundEnabled]
   );
+
+  const handleCompletePythonLesson = useCallback(
+    (lessonId: string, xpReward: number) => {
+      playHmiSound('complete', progress.soundEnabled);
+      setProgress((prev) => {
+        if (prev.completedPythonLessonIds.includes(lessonId)) return prev;
+        return {
+          ...prev,
+          xp: prev.xp + xpReward,
+          completedPythonLessonIds: [...prev.completedPythonLessonIds, lessonId],
+        };
+      });
+    },
+    [progress.soundEnabled]
+  );
+
+  const handlePythonQuizBonus = useCallback(() => {
+    playHmiSound('correct', progress.soundEnabled);
+    setProgress((prev) => ({
+      ...prev,
+      xp: prev.xp + 15,
+    }));
+  }, [progress.soundEnabled]);
 
   const moduleSessionNonce = view.name === 'play-module' ? `${view.moduleId}:${view.sessionNonce}` : '';
   const moduleDeck = useMemo(() => {
@@ -295,6 +330,33 @@ export function App() {
             onSelectEntry={(entry) => setActiveGlossary(entry)}
           />
         )}
+
+        {view.name === 'python-home' && (
+          <PythonCourseView progress={progress} onNavigate={handleNavigate} />
+        )}
+
+        {view.name === 'python-lesson' && (
+          <PythonLessonView
+            mode="lesson"
+            lessonId={view.lessonId}
+            completedLessonIds={progress.completedPythonLessonIds}
+            onCompleteLesson={handleCompletePythonLesson}
+            onQuizBonus={handlePythonQuizBonus}
+            onNavigateLesson={(nextId) => handleNavigate({ name: 'python-lesson', lessonId: nextId })}
+            onExit={() => handleNavigate({ name: 'python-home' })}
+          />
+        )}
+
+        {view.name === 'python-sandbox' && (
+          <PythonLessonView
+            mode="sandbox"
+            completedLessonIds={progress.completedPythonLessonIds}
+            onCompleteLesson={handleCompletePythonLesson}
+            onQuizBonus={handlePythonQuizBonus}
+            onNavigateLesson={(nextId) => handleNavigate({ name: 'python-lesson', lessonId: nextId })}
+            onExit={() => handleNavigate({ name: 'python-home' })}
+          />
+        )}
       </main>
 
       {!isImmersivePlay && (
@@ -303,7 +365,9 @@ export function App() {
             <span>
               <strong>AutoQuiz Industrial</strong> · Aprende Automatización y Robótica jugando
             </span>
-            <span>{ALL_QUESTIONS.length} retos adaptativos · Ilustraciones 3D · Progreso guardado en tu navegador</span>
+            <span>
+              {ALL_QUESTIONS.length} retos adaptativos · {ALL_PYTHON_LESSONS.length} lecciones Python OT · Progreso guardado en tu navegador
+            </span>
           </div>
         </footer>
       )}
@@ -344,7 +408,7 @@ export function App() {
       <HmiDialog
         open={infoOpen}
         title="AutoQuiz Industrial"
-        subtitle="v4.1 · Zona 1 y Zona 2 Completas (Semanas 1–10)"
+        subtitle="v5.0 · Automatización (Sem. 1–10) + Curso Python OT"
         onClose={() => setInfoOpen(false)}
       >
         <p style={{ marginTop: 0, color: 'var(--text-secondary)' }}>

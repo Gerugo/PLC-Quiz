@@ -249,6 +249,7 @@ export interface UserProgress {
   recentQuestionIds: string[];
   wrongQuestionIds: string[];
   unlockedGlossaryIds: string[];
+  completedPythonLessonIds: string[];
   emergencyBestScore: number;
   freeMode: boolean;
   soundEnabled: boolean;
@@ -273,6 +274,9 @@ export interface AdaptiveDeckResult {
 
 export type AppView =
   | { name: 'dashboard' }
+  | { name: 'python-home' }
+  | { name: 'python-lesson'; lessonId: string }
+  | { name: 'python-sandbox' }
   | { name: 'challenges' }
   | { name: 'progress' }
   | { name: 'play-module'; moduleId: string; sessionNonce: number }

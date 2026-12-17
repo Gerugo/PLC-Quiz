@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
-import { Award, BrainCircuit, Play } from 'lucide-react';
+import { Award, BrainCircuit, Code2, Play } from 'lucide-react';
 import { ALL_QUESTIONS, AVAILABLE_ZONES } from '../data/curriculum';
 import { GLOSSARY_ENTRIES } from '../data/glossary';
+import { ALL_PYTHON_LESSONS } from '../data/pythonCourse';
 import { SKILLS } from '../data/skills';
 import type { AppView, UserProgress } from '../types/game';
 import { computeSkillMastery, countExploredQuestions } from '../utils/adaptiveEngine';
@@ -40,6 +41,13 @@ export function ProgressView({ progress, onNavigate }: ProgressViewProps) {
     () => countExploredQuestions(ALL_QUESTIONS, progress),
     [progress]
   );
+
+  const pythonDoneCount = useMemo(
+    () =>
+      ALL_PYTHON_LESSONS.filter((l) => progress.completedPythonLessonIds.includes(l.id)).length,
+    [progress.completedPythonLessonIds]
+  );
+  const pythonPct = Math.round((pythonDoneCount / ALL_PYTHON_LESSONS.length) * 100);
 
   return (
     <div className="container">
@@ -96,6 +104,39 @@ export function ProgressView({ progress, onNavigate }: ProgressViewProps) {
             <span>Enciclopedia 3D</span>
           </div>
         </div>
+      </section>
+
+      <section className="py-progress-strip" aria-label="Avance en el curso Python OT">
+        <div className="py-progress-strip__info">
+          <div className="py-progress-strip__title">
+            <Code2 size={18} aria-hidden="true" />
+            <strong>Curso Python OT · Fase 1 (Desde cero a Planta)</strong>
+            <span className="py-progress-strip__count">
+              {pythonDoneCount}/{ALL_PYTHON_LESSONS.length} lecciones ({pythonPct}%)
+            </span>
+          </div>
+          <div
+            className="progress-bar progress-bar--wide"
+            role="progressbar"
+            aria-label="Progreso en el curso Python OT"
+            aria-valuenow={pythonPct}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          >
+            <div
+              className="progress-bar__fill"
+              style={{ inlineSize: `${Math.max(pythonPct, pythonDoneCount > 0 ? 6 : 0)}%` }}
+            />
+          </div>
+        </div>
+        <button
+          type="button"
+          className="btn-3d btn-3d--green"
+          onClick={() => onNavigate({ name: 'python-home' })}
+        >
+          <Play size={15} aria-hidden="true" fill="currentColor" />
+          Ir a Python OT
+        </button>
       </section>
 
       <section className="skills-card" aria-labelledby="skills-heading">
