@@ -887,6 +887,11 @@ button:disabled {
   color: var(--amber);
 }
 
+.challenge-card__icon--green {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
 .challenge-card h2 {
   margin: 0;
   font-size: 1.2rem;
@@ -2722,6 +2727,288 @@ dialog.hmi-dialog::backdrop {
   color: var(--text-secondary);
 }
 
+.py-example-box--plc {
+  border-color: var(--brand);
+}
+
+.py-example-box__head--plc {
+  background: color-mix(in oklab, var(--brand) 22%, #1e293b);
+  color: #bae6fd;
+}
+
+/* Python Blitz Code Card inside QuizSessionView */
+.quiz-code-card {
+  margin-block-end: 1.15rem;
+  border-radius: var(--radius-md);
+  overflow: clip;
+  border: 2px solid #334155;
+  background: #0f172a;
+}
+
+.quiz-code-card__head {
+  padding: 0.45rem 0.9rem;
+  background: #1e293b;
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.quiz-code-snippet {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #f8fafc;
+}
+
+/* Live Mini Digital Twin Panel */
+.py-twin {
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-card);
+  background: var(--bg-subtle);
+  overflow: clip;
+}
+
+.py-twin__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.85rem;
+  background: var(--bg-surface);
+  border-block-end: 1.5px solid var(--border-card);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--brand);
+}
+
+.py-twin__live {
+  margin-inline-start: auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.py-twin__body {
+  padding: 0.75rem;
+}
+
+.py-twin-grid {
+  display: grid;
+}
+
+.py-twin-svg {
+  inline-size: 100%;
+  max-block-size: 182px;
+  display: block;
+  border-radius: var(--radius-sm);
+}
+
+.py-twin-panel {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.py-twin-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.65rem;
+}
+
+.py-twin-block {
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-card);
+  display: grid;
+  gap: 0.4rem;
+}
+
+.py-twin-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+}
+
+.py-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.py-reg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.52rem;
+  border-radius: 7px;
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border-card);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.py-reg-chip em {
+  font-style: normal;
+  color: var(--text-muted);
+}
+
+.py-coil-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border-card);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.py-coil-dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.py-coil-chip--on {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.py-coil-chip--on .py-coil-dot {
+  background: var(--green);
+}
+
+.py-coil-chip--amber {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.py-coil-chip--amber .py-coil-dot {
+  background: var(--amber);
+}
+
+.py-opc-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.py-opc-chip {
+  padding: 0.2rem 0.52rem;
+  border-radius: 7px;
+  background: var(--brand-soft);
+  border: 1px solid color-mix(in oklab, var(--brand) 35%, transparent);
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+}
+
+.py-mqtt-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.py-mqtt-topic {
+  color: #38bdf8;
+  font-weight: 800;
+}
+
+/* Pocket Cheatsheet Dialog */
+.py-cheat-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.py-cheat-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-card);
+}
+
+.py-cheat-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.py-cheat-table caption {
+  padding: 0.55rem 0.75rem;
+  text-align: start;
+  font-weight: 800;
+  font-size: 0.82rem;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border-block-end: 1.5px solid var(--border-card);
+}
+
+.py-cheat-table th,
+.py-cheat-table td {
+  padding: 0.48rem 0.7rem;
+  text-align: start;
+  border-block-end: 1px solid var(--border-card);
+}
+
+.py-cheat-table th {
+  font-weight: 800;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--brand);
+  background: var(--bg-surface);
+}
+
+.py-cheat-cards {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.py-cheat-card {
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border-card);
+}
+
+.py-cheat-card strong {
+  display: block;
+  font-size: 0.82rem;
+  margin-block-end: 0.35rem;
+  color: var(--brand);
+}
+
+.py-cheat-card pre {
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  border-radius: 6px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  overflow-x: auto;
+  line-height: 1.48;
+}
+
 /* ==========================================================================
    Footer & Accessibility Overrides
    ========================================================================== */
@@ -2762,6 +3049,8 @@ dialog.hmi-dialog::backdrop {
   .py-workspace,
   .py-editor-grid,
   .py-console,
+  .py-twin,
+  .quiz-code-card,
   dialog.hmi-dialog {
     border: 2px solid CanvasText;
   }

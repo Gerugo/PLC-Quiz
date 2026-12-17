@@ -185,10 +185,21 @@ export function QuestionStage({
       {/* 1. VISUAL QUIZ */}
       {question.type === 'visual-quiz' && (
         <>
-          <figure className="question-visual-figure">
-            <ComponentVisual visualId={question.visualId} label={question.visualCaption} />
-            <figcaption className="visual-caption">{question.visualCaption}</figcaption>
-          </figure>
+          {(!question.codeSnippet || question.visualId !== 'python-ot-codigo') && (
+            <figure className="question-visual-figure">
+              <ComponentVisual visualId={question.visualId} label={question.visualCaption} />
+              <figcaption className="visual-caption">{question.visualCaption}</figcaption>
+            </figure>
+          )}
+
+          {question.codeSnippet && (
+            <div className="quiz-code-card">
+              <div className="quiz-code-card__head">Python 3 · {question.visualCaption}</div>
+              <pre className="quiz-code-snippet">
+                <code>{question.codeSnippet}</code>
+              </pre>
+            </div>
+          )}
 
           <div className="option-list" role="group" aria-label="Opciones de respuesta">
             {shuffledOptions.map((opt, displayIdx) => {

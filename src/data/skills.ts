@@ -200,6 +200,22 @@ export const SKILLS: SkillDefinition[] = [
     label: 'Industria 4.0: Cobots, IIoT, IA/ML, Impresión 3D y Talento',
     shortLabel: 'Industria 4.0 & Cobots',
   },
+
+  // ---- PYTHON OT (2 competencias para Retos Rápidos de Código) ----
+  {
+    id: 'python-fundamentos-sintaxis',
+    zoneId: 'python-ot',
+    moduleId: 'python-blitz',
+    label: 'Python OT: Sintaxis, Escalado, Condicionales y Bucles',
+    shortLabel: 'Python Bases',
+  },
+  {
+    id: 'python-ot-comunicaciones-robotica',
+    zoneId: 'python-ot',
+    moduleId: 'python-blitz',
+    label: 'Python OT: Funciones, Modbus/MQTT/OPC UA y Robótica',
+    shortLabel: 'Python OT & Robot',
+  },
 ];
 
 export const SKILL_BY_ID: Record<SkillId, SkillDefinition> = Object.fromEntries(

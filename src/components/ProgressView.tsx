@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Award, BrainCircuit, Code2, Play } from 'lucide-react';
 import { ALL_QUESTIONS, AVAILABLE_ZONES } from '../data/curriculum';
 import { GLOSSARY_ENTRIES } from '../data/glossary';
+import { PYTHON_BLITZ_QUESTIONS } from '../data/modules/pythonRetos';
 import { ALL_PYTHON_LESSONS } from '../data/pythonCourse';
 import { SKILLS } from '../data/skills';
 import type { AppView, UserProgress } from '../types/game';
@@ -23,19 +24,32 @@ export function ProgressView({ progress, onNavigate }: ProgressViewProps) {
     ? Math.min(100, Math.round(((progress.xp - rank.minXp) / (rank.nextXp - rank.minXp)) * 100))
     : 100;
 
-  const skillMasteries = useMemo(
-    () => computeSkillMastery(ALL_QUESTIONS, progress),
-    [progress]
+  const allTrackedQuestions = useMemo(
+    () => [...ALL_QUESTIONS, ...PYTHON_BLITZ_QUESTIONS],
+    []
   );
 
-  const groupedByZone = useMemo(
-    () =>
-      AVAILABLE_ZONES.map((zone) => ({
-        zone,
-        items: skillMasteries.filter((sm) => sm.skill.zoneId === zone.id),
-      })),
-    [skillMasteries]
+  const skillMasteries = useMemo(
+    () => computeSkillMastery(allTrackedQuestions, progress),
+    [allTrackedQuestions, progress]
   );
+
+  const groupedByZone = useMemo(() => {
+    const groups = AVAILABLE_ZONES.map((zone) => ({
+      id: zone.id,
+      title: zone.shortTitle,
+      items: skillMasteries.filter((sm) => sm.skill.zoneId === zone.id),
+    }));
+    const pythonItems = skillMasteries.filter((sm) => sm.skill.zoneId === 'python-ot');
+    if (pythonItems.length > 0) {
+      groups.push({
+        id: 'python-ot',
+        title: 'Python OT · Retos de Código',
+        items: pythonItems,
+      });
+    }
+    return groups;
+  }, [skillMasteries]);
 
   const exploredCount = useMemo(
     () => countExploredQuestions(ALL_QUESTIONS, progress),
@@ -110,7 +124,7 @@ export function ProgressView({ progress, onNavigate }: ProgressViewProps) {
         <div className="py-progress-strip__info">
           <div className="py-progress-strip__title">
             <Code2 size={18} aria-hidden="true" />
-            <strong>Curso Python OT · Fase 1 (Desde cero a Planta)</strong>
+            <strong>Curso Python OT · Completo (Fase 1 + Fase 2)</strong>
             <span className="py-progress-strip__count">
               {pythonDoneCount}/{ALL_PYTHON_LESSONS.length} lecciones ({pythonPct}%)
             </span>
@@ -160,10 +174,10 @@ export function ProgressView({ progress, onNavigate }: ProgressViewProps) {
           </button>
         </div>
 
-        {groupedByZone.map(({ zone, items }) => (
-          <div key={zone.id} className="skills-zone-group">
+        {groupedByZone.map(({ id, title, items }) => (
+          <div key={id} className="skills-zone-group">
             <h3 className="skills-zone-title">
-              <span>{zone.shortTitle}</span>
+              <span>{title}</span>
               <span className="skills-zone-count">{items.length} competencias</span>
             </h3>
 

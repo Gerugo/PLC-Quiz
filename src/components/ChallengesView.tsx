@@ -1,5 +1,6 @@
-import { AlertTriangle, BrainCircuit, Play, RotateCcw } from 'lucide-react';
+import { AlertTriangle, BrainCircuit, Code2, Play, RotateCcw } from 'lucide-react';
 import { ALL_QUESTIONS } from '../data/curriculum';
+import { PYTHON_BLITZ_QUESTIONS } from '../data/modules/pythonRetos';
 import { SKILLS } from '../data/skills';
 import type { AppView, UserProgress } from '../types/game';
 import { computeSkillMastery } from '../utils/adaptiveEngine';
@@ -89,6 +90,28 @@ export function ChallengesView({ progress, onNavigate }: ChallengesViewProps) {
           >
             <RotateCcw size={17} aria-hidden="true" />
             Repasar Fallos ({progress.wrongQuestionIds.length})
+          </button>
+        </article>
+
+        <article className="challenge-card">
+          <div className="challenge-card__icon challenge-card__icon--green" aria-hidden="true">
+            <Code2 size={28} />
+          </div>
+          <h2>Retos Rápidos Python · Móvil</h2>
+          <p>
+            Caza el Bug y Predice la Salida en 10 retos cortos sin escribir código largo: sintaxis, 4–20 mA, bucles,
+            Modbus TCP, MQTT, OPC UA y Handshake.
+          </p>
+          <span className="challenge-card__stat">
+            Banco de {PYTHON_BLITZ_QUESTIONS.length} retos rápidos de código industrial
+          </span>
+          <button
+            type="button"
+            className="btn-3d btn-3d--green"
+            onClick={() => onNavigate({ name: 'play-python-blitz', sessionNonce: Date.now() })}
+          >
+            <Play size={17} aria-hidden="true" fill="currentColor" />
+            Jugar Retos Python
           </button>
         </article>
       </div>

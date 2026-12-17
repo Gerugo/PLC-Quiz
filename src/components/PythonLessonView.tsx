@@ -17,6 +17,7 @@ import {
   PYTHON_LESSON_BY_ID,
   PYTHON_SANDBOX_PRESETS,
 } from '../data/pythonCourse';
+import type { TwinVisualMode } from '../types/python';
 import { PythonCodeWorkspace } from './PythonCodeWorkspace';
 
 interface PythonLessonViewProps {
@@ -26,6 +27,7 @@ interface PythonLessonViewProps {
   onCompleteLesson: (lessonId: string, xpReward: number) => void;
   onQuizBonus: () => void;
   onNavigateLesson: (lessonId: string) => void;
+  onOpenCheatsheet: () => void;
   onExit: () => void;
 }
 
@@ -36,6 +38,7 @@ export function PythonLessonView({
   onCompleteLesson,
   onQuizBonus,
   onNavigateLesson,
+  onOpenCheatsheet,
   onExit,
 }: PythonLessonViewProps) {
   const lesson = mode === 'lesson' && lessonId ? PYTHON_LESSON_BY_ID[lessonId] : undefined;
@@ -43,6 +46,7 @@ export function PythonLessonView({
   const [code, setCode] = useState<string>(() =>
     lesson ? lesson.starterCode : PYTHON_SANDBOX_PRESETS[0].code
   );
+  const [sandboxPresetIdx, setSandboxPresetIdx] = useState(0);
   const [quizChoice, setQuizChoice] = useState<number | null>(null);
   const [quizRewarded, setQuizRewarded] = useState(false);
   const [hintIndex, setHintIndex] = useState(0);
@@ -63,6 +67,7 @@ export function PythonLessonView({
       setJustCompleted(false);
       setEarnedXpThisVisit(null);
     } else if (mode === 'sandbox') {
+      setSandboxPresetIdx(0);
       setCode(PYTHON_SANDBOX_PRESETS[0].code);
     }
   }, [mode, lesson?.id]);
@@ -78,6 +83,9 @@ export function PythonLessonView({
       : null;
 
   if (mode === 'sandbox') {
+    const activePreset = PYTHON_SANDBOX_PRESETS[sandboxPresetIdx] ?? PYTHON_SANDBOX_PRESETS[0];
+    const activeTwin: TwinVisualMode = activePreset.twinMode;
+
     return (
       <div className="play-shell">
         <div className="play-topbar">
@@ -92,7 +100,7 @@ export function PythonLessonView({
             </button>
             <div className="play-topbar__progress">
               <strong style={{ fontSize: '1rem', fontWeight: 800 }}>
-                Laboratorio libre · Python 3 en tu navegador
+                Laboratorio libre · Python 3 + planta_sim + Gemelo Digital
               </strong>
             </div>
             <span className="play-counter">Sandbox</span>
@@ -100,17 +108,21 @@ export function PythonLessonView({
         </div>
 
         <div className="container py-sandbox-wrap">
-          <div className="py-sandbox-presets" role="group" aria-label="Plantillas rápidas de ejemplo">
+          <div className="py-sandbox-presets" role="group" aria-label="Plantillas rápidas de taller">
             <span className="py-sandbox-presets__label">
               <Terminal size={15} aria-hidden="true" />
-              Plantillas de taller:
+              Plantillas con Gemelo Digital:
             </span>
-            {PYTHON_SANDBOX_PRESETS.map((preset) => (
+            {PYTHON_SANDBOX_PRESETS.map((preset, idx) => (
               <button
                 key={preset.id}
                 type="button"
-                className="nav-tab"
-                onClick={() => setCode(preset.code)}
+                className={`nav-tab ${sandboxPresetIdx === idx ? 'nav-tab--active' : ''}`}
+                aria-pressed={sandboxPresetIdx === idx}
+                onClick={() => {
+                  setSandboxPresetIdx(idx);
+                  setCode(preset.code);
+                }}
               >
                 {preset.label}
               </button>
@@ -120,8 +132,11 @@ export function PythonLessonView({
           <PythonCodeWorkspace
             code={code}
             onChangeCode={setCode}
-            starterCode={PYTHON_SANDBOX_PRESETS[0].code}
+            starterCode={activePreset.code}
+            twinMode={activeTwin}
+            fileName={`sandbox_${activePreset.id}`}
             runLabel="Ejecutar Python 3"
+            onOpenCheatsheet={onOpenCheatsheet}
           />
         </div>
       </div>
@@ -217,6 +232,17 @@ export function PythonLessonView({
                 <code>{lesson.exampleCode}</code>
               </pre>
             </div>
+
+            {lesson.plcCodeExample && (
+              <div className="py-example-box py-example-box--plc">
+                <div className="py-example-box__head py-example-box__head--plc">
+                  {lesson.plcCodeExample.title}
+                </div>
+                <pre>
+                  <code>{lesson.plcCodeExample.code}</code>
+                </pre>
+              </div>
+            )}
 
             <div className="py-plc-box">
               <Cpu size={18} aria-hidden="true" />
@@ -340,14 +366,17 @@ export function PythonLessonView({
           </section>
         </article>
 
-        {/* Right Column: Live Real Python 3 Workspace */}
+        {/* Right Column: Live Real Python 3 Workspace + Digital Twin */}
         <div className="py-editor-col">
           <PythonCodeWorkspace
             code={code}
             onChangeCode={setCode}
             starterCode={lesson.starterCode}
             testCode={lesson.testCode}
+            twinMode={lesson.twinMode}
+            fileName={`autoquiz_${lesson.id}`}
             runLabel="Ejecutar y comprobar"
+            onOpenCheatsheet={onOpenCheatsheet}
             onRunSuccess={() => {
               if (!alreadyCompleted && earnedXpThisVisit === null) {
                 setEarnedXpThisVisit(lesson.xpReward);
@@ -369,7 +398,7 @@ export function PythonLessonView({
                 <p>
                   {nextLesson
                     ? `Siguiente paso: ${nextLesson.code} · ${nextLesson.title}`
-                    : '¡Has completado toda la Fase 1 de Python OT! Prueba el Laboratorio libre o sigue en Jugar.'}
+                    : '¡Has completado todo el curso Python OT! Descarga tu proyecto .py o experimenta en el Laboratorio libre.'}
                 </p>
               </div>
 

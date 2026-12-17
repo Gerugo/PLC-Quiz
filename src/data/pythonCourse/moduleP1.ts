@@ -125,6 +125,7 @@ check('Se muestra mensaje en consola', 'PT100: 68.5 C' in USER_STDOUT, 'Asegúra
     exampleCode: `voltios = 5.0\npresion_bar = (voltios / 10) * 16\nprint(f"Presion actual: {presion_bar} bar")  # 8.0 bar`,
     plcConnection:
       'Es exactamente el escalado lineal que realizan los bloques NORM_X / SCALE_X en Siemens TIA Portal o el bloque SCL en Omron/Schneider, y el que usarás en Python al leer tarjetas analógicas.',
+    twinMode: 'tank',
     quickQuiz: {
       prompt: 'En un sensor de 0–10 V calibrado para 0–100 °C, si el borne marca 2.5 V, ¿cuántos °C calculará la fórmula?',
       options: ['2.5 °C', '25.0 °C', '50.0 °C', '75.0 °C'],
@@ -174,6 +175,7 @@ check('Funciona en los extremos (0 V -> 0 °C y 10 V -> 100 °C)', abs(float(s0.
     exampleCode: `corriente_ma = 8.0\nporcentaje = ((corriente_ma - 4) / 16) * 100\nprint(f"Nivel: {round(porcentaje, 1)} %")  # 25.0 %`,
     plcConnection:
       '4 mA = 0 %, 12 mA = 50 % y 20 mA = 100 %. Memorizar esta fórmula te servirá tanto en Python como en calibración de transmisores de presión y nivel en campo.',
+    twinMode: 'tank',
     quickQuiz: {
       prompt: 'Si un transmisor de nivel 4–20 mA mide exactamente 12 mA, ¿qué porcentaje de llenado indica?',
       options: ['12 %', '40 %', '50 %', '60 %'],

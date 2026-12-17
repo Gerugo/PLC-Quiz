@@ -1,23 +1,29 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
+  BookMarked,
   CheckCircle2,
   CornerDownRight,
+  Download,
   Play,
   RotateCcw,
   Square,
   Terminal,
   XCircle,
 } from 'lucide-react';
-import type { PythonEngineStatus, PythonRunResult } from '../types/python';
+import type { PythonEngineStatus, PythonRunResult, TwinVisualMode } from '../types/python';
 import { pythonRunner } from '../utils/pythonRunner';
+import { PythonDigitalTwin } from './PythonDigitalTwin';
 
 interface PythonCodeWorkspaceProps {
   code: string;
   onChangeCode: (next: string) => void;
   starterCode: string;
   testCode?: string;
+  twinMode?: TwinVisualMode;
+  fileName?: string;
   runLabel?: string;
+  onOpenCheatsheet?: () => void;
   onRunSuccess?: (result: PythonRunResult) => void;
   onRunError?: () => void;
 }
@@ -27,7 +33,10 @@ export function PythonCodeWorkspace({
   onChangeCode,
   starterCode,
   testCode = '',
+  twinMode,
+  fileName = 'script_python_ot',
   runLabel = 'Ejecutar y comprobar',
+  onOpenCheatsheet,
   onRunSuccess,
   onRunError,
 }: PythonCodeWorkspaceProps) {
@@ -68,6 +77,19 @@ export function PythonCodeWorkspace({
     } finally {
       setIsExecuting(false);
     }
+  };
+
+  const handleDownloadPy = () => {
+    const cleanName = fileName.endsWith('.py') ? fileName : `${fileName}.py`;
+    const blob = new Blob([code], { type: 'text/x-python;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = cleanName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
   };
 
   const handleInsertIndent = () => {
@@ -147,7 +169,29 @@ export function PythonCodeWorkspace({
             title="Insertar 4 espacios de sangría"
           >
             <CornerDownRight size={14} aria-hidden="true" />
-            <span>+4 espacios</span>
+            <span>+4 esp</span>
+          </button>
+
+          {onOpenCheatsheet && (
+            <button
+              type="button"
+              className="py-tool-btn"
+              onClick={onOpenCheatsheet}
+              title="Abrir chuleta rápida Python ↔ PLC"
+            >
+              <BookMarked size={14} aria-hidden="true" />
+              <span>Chuleta</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            className="py-tool-btn"
+            onClick={handleDownloadPy}
+            title="Descargar tu script como archivo .py"
+          >
+            <Download size={14} aria-hidden="true" />
+            <span>.py</span>
           </button>
 
           <button
@@ -198,7 +242,7 @@ export function PythonCodeWorkspace({
             value={code}
             onChange={(e) => onChangeCode(e.target.value)}
             onKeyDown={handleKeyDown}
-            rows={Math.max(8, Math.min(16, lineCount + 1))}
+            rows={Math.max(8, Math.min(18, lineCount + 1))}
             spellCheck={false}
             autoCapitalize="off"
             autoComplete="off"
@@ -233,6 +277,9 @@ export function PythonCodeWorkspace({
           </button>
         )}
       </div>
+
+      {/* Live Mini Digital Twin */}
+      {twinMode && <PythonDigitalTwin mode={twinMode} twin={result?.twin} />}
 
       {/* Console Output & Automated Checks */}
       <div className="py-console" aria-live="polite" aria-atomic="false">

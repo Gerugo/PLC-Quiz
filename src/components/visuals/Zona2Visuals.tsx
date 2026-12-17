@@ -268,6 +268,32 @@ export function renderZona2Svg(visualId: VisualId): ReactNode | null {
         </g>
       );
 
+    case 'python-ot-codigo':
+      return (
+        <g stroke={INK} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+          <rect x="14" y="12" width="332" height="186" rx="10" fill="#0f172a" />
+          {/* Top terminal window dots */}
+          <rect x="14" y="12" width="332" height="24" rx="10" fill="#1e293b" stroke="none" />
+          <circle cx="30" cy="24" r="4" fill="#ef4444" stroke="none" />
+          <circle cx="44" cy="24" r="4" fill="#f59e0b" stroke="none" />
+          <circle cx="58" cy="24" r="4" fill="#22c55e" stroke="none" />
+          <text x="180" y="27.5" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="JetBrains Mono, monospace" fontWeight="700" stroke="none">
+            python_ot_planta.py · Python 3 ↔ PLC
+          </text>
+          {/* Styled code lines */}
+          <text x="28" y="58" fill="#38bdf8" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="700" stroke="none">import planta_sim</text>
+          <text x="28" y="78" fill="#e2e8f0" fontSize="10" fontFamily="JetBrains Mono, monospace" stroke="none">plc = planta_sim.ModbusPLC()</text>
+          <text x="28" y="98" fill="#fde68a" fontSize="10" fontFamily="JetBrains Mono, monospace" stroke="none">temp = plc.leer_registro(40001) / 10</text>
+          <text x="28" y="118" fill="#c4b5fd" fontSize="10" fontFamily="JetBrains Mono, monospace" stroke="none">if temp &gt; 80:</text>
+          <text x="44" y="136" fill="#4ade80" fontSize="10" fontFamily="JetBrains Mono, monospace" stroke="none">plc.escribir_coil(1, True)</text>
+          {/* Output badge */}
+          <rect x="26" y="152" width="308" height="32" rx="7" fill="#052e16" stroke="#22c55e" strokeWidth="1.5" />
+          <text x="180" y="172" textAnchor="middle" fill="#4ade80" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="800" stroke="none">
+            ▶ RETO RÁPIDO · CAZA EL BUG / PREDICE SALIDA
+          </text>
+        </g>
+      );
+
     case 'cortina-seguridad':
     case 'candado-loto':
     case 'cobot-colaborativo':

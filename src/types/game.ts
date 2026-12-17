@@ -59,7 +59,8 @@ export type VisualId =
   | 'candado-loto'
   | 'cobot-colaborativo'
   | 'impresora-3d-industrial'
-  | 'normativa-seguridad-sil';
+  | 'normativa-seguridad-sil'
+  | 'python-ot-codigo';
 
 export type SkillId =
   // Zona 1 (12 competencias)
@@ -91,7 +92,9 @@ export type SkillId =
   | 'proyectos-pruebas-mantenimiento'
   | 'seguridad-ciber-fisica-funcional'
   | 'normativas-sil-seguridad'
-  | 'tendencias-industria-40';
+  | 'tendencias-industria-40'
+  | 'python-fundamentos-sintaxis'
+  | 'python-ot-comunicaciones-robotica';
 
 export interface SkillDefinition {
   id: SkillId;
@@ -131,6 +134,7 @@ export interface VisualQuizQuestion extends BaseQuestion {
   type: 'visual-quiz';
   visualId: VisualId;
   visualCaption: string;
+  codeSnippet?: string;
   options: [string, string, string, string];
   correctIndex: 0 | 1 | 2 | 3;
 }
@@ -283,4 +287,5 @@ export type AppView =
   | { name: 'play-adaptive'; sessionNonce: number }
   | { name: 'play-review'; sessionNonce: number }
   | { name: 'play-emergency' }
+  | { name: 'play-python-blitz'; sessionNonce: number }
   | { name: 'encyclopedia' };

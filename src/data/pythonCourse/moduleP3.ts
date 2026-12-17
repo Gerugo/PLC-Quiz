@@ -124,6 +124,7 @@ check('Utiliza un bucle for', 'for ' in USER_CODE, 'Usa un bucle for para recorr
     exampleCode: `segundos = 3\nwhile segundos > 0:\n    print("Arranque en:", segundos)\n    segundos -= 1\nprint("EN MARCHA")`,
     plcConnection:
       'En Semana 4 vimos por qué no se programan bucles while infinitos en un PLC (hacen saltar fallo de Watchdog). En scripts externos de Python, en cambio, un while controlado es perfecto para esperar a que un tanque llegue a nivel o reintentar una conexión Modbus 3 veces.',
+    twinMode: 'tank',
     quickQuiz: {
       prompt: '¿Por qué es peligroso olvidar actualizar la variable que controla un bucle while?',
       options: [

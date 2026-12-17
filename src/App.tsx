@@ -7,12 +7,14 @@ import { EncyclopediaView } from './components/EncyclopediaView';
 import { HmiDialog } from './components/HmiDialog';
 import { HmiHeader } from './components/HmiHeader';
 import { ProgressView } from './components/ProgressView';
+import { PythonCheatsheetDialog } from './components/PythonCheatsheetDialog';
 import { PythonCourseView } from './components/PythonCourseView';
 import { PythonLessonView } from './components/PythonLessonView';
 import { QuizSessionView } from './components/QuizSessionView';
 import { ComponentVisual } from './components/visuals/ComponentVisual';
 import { ALL_QUESTIONS, MODULE_BY_ID, QUESTION_BY_ID } from './data/curriculum';
 import { GLOSSARY_BY_ID } from './data/glossary';
+import { PYTHON_BLITZ_QUESTIONS } from './data/modules/pythonRetos';
 import { ALL_PYTHON_LESSONS, PYTHON_LESSON_BY_ID } from './data/pythonCourse';
 import type { AppView, GlossaryEntry, Question, UserProgress } from './types/game';
 import { selectAdaptiveDeck, selectSmartWorkoutDeck } from './utils/adaptiveEngine';
@@ -24,12 +26,14 @@ export function App() {
   const [view, setView] = useState<AppView>({ name: 'dashboard' });
   const [activeGlossary, setActiveGlossary] = useState<GlossaryEntry | null>(null);
   const [infoOpen, setInfoOpen] = useState(false);
+  const [cheatsheetOpen, setCheatsheetOpen] = useState(false);
 
   const isImmersivePlay =
     view.name === 'play-module' ||
     view.name === 'play-adaptive' ||
     view.name === 'play-review' ||
     view.name === 'play-emergency' ||
+    view.name === 'play-python-blitz' ||
     view.name === 'python-lesson' ||
     view.name === 'python-sandbox';
 
@@ -63,6 +67,8 @@ export function App() {
       document.title = `${l ? `${l.code} ${l.title}` : 'Lección Python'} | AutoQuiz Industrial`;
     } else if (view.name === 'python-sandbox') {
       document.title = 'Laboratorio libre Python 3 | AutoQuiz Industrial';
+    } else if (view.name === 'play-python-blitz') {
+      document.title = 'Retos Rápidos Python · Móvil | AutoQuiz Industrial';
     }
   }, [view]);
 
@@ -204,14 +210,33 @@ export function App() {
   }, [adaptiveSessionNonce]);
 
   const reviewSessionNonce = view.name === 'play-review' ? view.sessionNonce : 0;
+  const allQuestionMap = useMemo<Record<string, Question>>(
+    () => ({
+      ...QUESTION_BY_ID,
+      ...Object.fromEntries(PYTHON_BLITZ_QUESTIONS.map((q) => [q.id, q])),
+    }),
+    []
+  );
   const reviewQuestions = useMemo(
     () =>
       progress.wrongQuestionIds
-        .map((id) => QUESTION_BY_ID[id])
+        .map((id) => allQuestionMap[id])
         .filter((q): q is Question => Boolean(q)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [reviewSessionNonce]
+    [reviewSessionNonce, allQuestionMap]
   );
+
+  const pythonBlitzNonce = view.name === 'play-python-blitz' ? view.sessionNonce : 0;
+  const pythonBlitzDeck = useMemo(() => {
+    if (view.name !== 'play-python-blitz') return null;
+    return selectAdaptiveDeck(
+      PYTHON_BLITZ_QUESTIONS,
+      progress,
+      10,
+      [...ALL_QUESTIONS, ...PYTHON_BLITZ_QUESTIONS]
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pythonBlitzNonce]);
 
   const openGlossaryById = useCallback((glossaryId: string) => {
     const found = GLOSSARY_BY_ID[glossaryId];
@@ -332,7 +357,35 @@ export function App() {
         )}
 
         {view.name === 'python-home' && (
-          <PythonCourseView progress={progress} onNavigate={handleNavigate} />
+          <PythonCourseView
+            progress={progress}
+            onNavigate={handleNavigate}
+            onOpenCheatsheet={() => setCheatsheetOpen(true)}
+          />
+        )}
+
+        {view.name === 'play-python-blitz' && pythonBlitzDeck && (
+          <QuizSessionView
+            key={`pyblitz-${view.sessionNonce}`}
+            title="Retos Rápidos Python · Caza el Bug"
+            questions={pythonBlitzDeck.questions}
+            adaptiveMeta={{
+              freshCount: pythonBlitzDeck.freshCount,
+              reinforceCount: pythonBlitzDeck.reinforceCount,
+              reviewCount: pythonBlitzDeck.reviewCount,
+              targetedSkills: pythonBlitzDeck.targetedSkills,
+            }}
+            onRecordAnswer={handleRecordAnswer}
+            onCompleteSession={() => {
+              playHmiSound('complete', progress.soundEnabled);
+              setProgress((p) => ({ ...p, xp: p.xp + 50 }));
+            }}
+            onPlayNewSet={() =>
+              handleNavigate({ name: 'play-python-blitz', sessionNonce: Date.now() })
+            }
+            onExit={() => handleNavigate({ name: 'python-home' })}
+            onOpenGlossary={openGlossaryById}
+          />
         )}
 
         {view.name === 'python-lesson' && (
@@ -343,6 +396,7 @@ export function App() {
             onCompleteLesson={handleCompletePythonLesson}
             onQuizBonus={handlePythonQuizBonus}
             onNavigateLesson={(nextId) => handleNavigate({ name: 'python-lesson', lessonId: nextId })}
+            onOpenCheatsheet={() => setCheatsheetOpen(true)}
             onExit={() => handleNavigate({ name: 'python-home' })}
           />
         )}
@@ -354,6 +408,7 @@ export function App() {
             onCompleteLesson={handleCompletePythonLesson}
             onQuizBonus={handlePythonQuizBonus}
             onNavigateLesson={(nextId) => handleNavigate({ name: 'python-lesson', lessonId: nextId })}
+            onOpenCheatsheet={() => setCheatsheetOpen(true)}
             onExit={() => handleNavigate({ name: 'python-home' })}
           />
         )}
@@ -366,7 +421,7 @@ export function App() {
               <strong>AutoQuiz Industrial</strong> · Aprende Automatización y Robótica jugando
             </span>
             <span>
-              {ALL_QUESTIONS.length} retos adaptativos · {ALL_PYTHON_LESSONS.length} lecciones Python OT · Progreso guardado en tu navegador
+              {ALL_QUESTIONS.length + PYTHON_BLITZ_QUESTIONS.length} retos · {ALL_PYTHON_LESSONS.length} lecciones Python OT · Gemelo Digital
             </span>
           </div>
         </footer>
@@ -404,11 +459,17 @@ export function App() {
         )}
       </HmiDialog>
 
+      {/* Native <dialog> — Python ↔ PLC Pocket Cheatsheet */}
+      <PythonCheatsheetDialog
+        open={cheatsheetOpen}
+        onClose={() => setCheatsheetOpen(false)}
+      />
+
       {/* Native <dialog> — Info & Reset */}
       <HmiDialog
         open={infoOpen}
         title="AutoQuiz Industrial"
-        subtitle="v5.0 · Automatización (Sem. 1–10) + Curso Python OT"
+        subtitle="v6.0 · Automatización + Python OT Completo + Gemelo Digital"
         onClose={() => setInfoOpen(false)}
       >
         <p style={{ marginTop: 0, color: 'var(--text-secondary)' }}>

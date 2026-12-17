@@ -22,6 +22,7 @@ export const MODULE_P2_LESSONS: PythonLesson[] = [
     exampleCode: `temp_cuadro = 38\nif temp_cuadro > 35:\n    ventilador = True\nelse:\n    ventilador = False\nprint("Ventilador:", ventilador)`,
     plcConnection:
       'Un bloque if / else en Python funciona igual que un comparador (>) activando una bobina en Ladder o un bloque IF ... THEN ... ELSE en Texto Estructurado (ST/SCL).',
+    twinMode: 'tank',
     quickQuiz: {
       prompt: '¿Qué falla en este código Python?',
       codeSnippet: `if presion > 8\n    print("ALTA PRESION")`,
@@ -79,6 +80,7 @@ check('En el límite exacto 80 °C (> 80) mantiene False', s_edge.get('alarma') 
     exampleCode: `carga_pct = 88\nif carga_pct >= 95:\n    luz = "ROJA"\nelif carga_pct >= 80:\n    luz = "AMBAR"\nelse:\n    luz = "VERDE"\nprint("Baliza:", luz)`,
     plcConnection:
       'Diagnosticar automáticamente < 4 mA como "HILO ROTO" antes de escalar el valor evita que el PLC interprete un cable cortado como "depósito vacío" y desborde el tanque.',
+    twinMode: 'tank',
     quickQuiz: {
       prompt: 'En un bloque if / elif / else, si se cumplen tanto la condición del if como la del elif, ¿qué ocurre?',
       options: [
@@ -135,6 +137,7 @@ check('Con 21.8 mA detecta "SOBRECARGA"', s_ov.get('estado') == 'SOBRECARGA', f'
     exampleCode: `pieza_detectada = True\nrobot_en_home = True\nfallo_activo = False\n\npermiso = pieza_detectada and robot_en_home and (not fallo_activo)\nprint("Permiso:", permiso)  # True`,
     plcConnection:
       'Es exactamente la misma lógica booleana que cableas en serie/paralelo en un cuadro eléctrico o programas en KOP/FUP/ST. Aquí la condición (not seta_pulsada) actúa como el contacto NC de la seta.',
+    twinMode: 'conveyor',
     quickQuiz: {
       prompt: 'Si puerta_cerrada = True y seta_pulsada = True, ¿qué valor devuelve puerta_cerrada and (not seta_pulsada)?',
       options: ['True', 'False', '"False"', 'Error de tipos'],
@@ -185,6 +188,7 @@ check('Bloquea (False) si la puerta está abierta', s_door.get('arrancar') is Fa
     exampleCode: `temp = 65\nif 50 <= temp <= 70:\n    print("Zona optima")\nelse:\n    print("Ajustar calefaccion")`,
     plcConnection:
       'Definir bandas seguras ("banda muerta" o zona normal) evita que una bomba o electroválvula esté arrancando y parando cada segundo (castañeteo), alargando la vida útil del contactor.',
+    twinMode: 'tank',
     quickQuiz: {
       prompt: 'Si nivel = 80, ¿qué devuelve la expresión 20 <= nivel <= 80?',
       options: ['True (porque <= incluye el 80)', 'False', '80', 'Error de sintaxis'],

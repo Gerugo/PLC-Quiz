@@ -1,5 +1,6 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
+  BookMarked,
   Check,
   Clock,
   Code2,
@@ -11,17 +12,32 @@ import {
 import {
   ALL_PYTHON_LESSONS,
   AVAILABLE_PYTHON_MODULES,
-  PYTHON_MODULES,
 } from '../data/pythonCourse';
+import { PYTHON_BLITZ_QUESTIONS } from '../data/modules/pythonRetos';
 import type { AppView, UserProgress } from '../types/game';
 import { pythonRunner } from '../utils/pythonRunner';
 
 interface PythonCourseViewProps {
   progress: UserProgress;
   onNavigate: (view: AppView) => void;
+  onOpenCheatsheet: () => void;
 }
 
-export function PythonCourseView({ progress, onNavigate }: PythonCourseViewProps) {
+export function PythonCourseView({
+  progress,
+  onNavigate,
+  onOpenCheatsheet,
+}: PythonCourseViewProps) {
+  const [activePhase, setActivePhase] = useState<1 | 2>(() => {
+    const phase1Ids = AVAILABLE_PYTHON_MODULES.filter((m) => m.phase === 1).flatMap((m) =>
+      m.lessons.map((l) => l.id)
+    );
+    const phase1AllDone = phase1Ids.every((id) =>
+      progress.completedPythonLessonIds.includes(id)
+    );
+    return phase1AllDone ? 2 : 1;
+  });
+
   // Start warming up Pyodide quietly in the background only when entering Python OT
   useEffect(() => {
     pythonRunner.preload();
@@ -37,12 +53,21 @@ export function PythonCourseView({ progress, onNavigate }: PythonCourseViewProps
     [completedSet]
   );
 
-  const nextLesson = useMemo(
-    () => ALL_PYTHON_LESSONS.find((l) => !completedSet.has(l.id)) ?? ALL_PYTHON_LESSONS[0],
-    [completedSet]
+  const phaseModules = useMemo(
+    () => AVAILABLE_PYTHON_MODULES.filter((m) => m.phase === activePhase),
+    [activePhase]
   );
 
-  const upcomingModules = PYTHON_MODULES.filter((m) => m.status === 'coming-soon');
+  const nextLesson = useMemo(() => {
+    const phaseLessons = phaseModules.flatMap((m) => m.lessons);
+    return (
+      phaseLessons.find((l) => !completedSet.has(l.id)) ??
+      ALL_PYTHON_LESSONS.find((l) => !completedSet.has(l.id)) ??
+      phaseLessons[0] ??
+      ALL_PYTHON_LESSONS[0]
+    );
+  }, [phaseModules, completedSet]);
+
   const totalPct = Math.round((completedCount / ALL_PYTHON_LESSONS.length) * 100);
 
   return (
@@ -52,13 +77,12 @@ export function PythonCourseView({ progress, onNavigate }: PythonCourseViewProps
         <div>
           <span className="spotlight-pill">
             <Sparkles size={14} aria-hidden="true" />
-            Curso interactivo desde cero · Python 3 real en tu navegador
+            Curso completo · 28 lecciones + Gemelo Digital + Python 3 real
           </span>
-          <h1 id="py-hero-title">Python OT: de cero a Automatización y Robótica</h1>
+          <h1 id="py-hero-title">Python OT: de cero a Modbus, OPC UA y Robótica</h1>
           <p>
-            Pensado para aprender <strong>sin experiencia previa en programación</strong>. Cada lección explica un
-            concepto en 2 minutos, lo conecta con PLCs y sensores reales y te deja escribir y ejecutar Python de verdad
-            con corrección automática.
+            Aprende <strong>desde cero absoluto</strong> hasta programar un PLC Modbus virtual, publicar en MQTT,
+            supervisar nodos OPC UA y mover una célula Pick &amp; Place animada en tiempo real con tu código Python.
           </p>
 
           <div className="spotlight-actions">
@@ -70,7 +94,18 @@ export function PythonCourseView({ progress, onNavigate }: PythonCourseViewProps
               <Play size={18} aria-hidden="true" fill="currentColor" />
               {completedCount === 0
                 ? `Empezar desde cero (${nextLesson.code})`
-                : `Continuar (${nextLesson.code} · ${nextLesson.title})`}
+                : `Continuar (${nextLesson.code})`}
+            </button>
+
+            <button
+              type="button"
+              className="btn-3d btn-3d--violet"
+              onClick={() =>
+                onNavigate({ name: 'play-python-blitz', sessionNonce: Date.now() })
+              }
+            >
+              <Zap size={17} aria-hidden="true" />
+              Retos rápidos ({PYTHON_BLITZ_QUESTIONS.length})
             </button>
 
             <button
@@ -81,21 +116,31 @@ export function PythonCourseView({ progress, onNavigate }: PythonCourseViewProps
               <Terminal size={17} aria-hidden="true" />
               Laboratorio libre
             </button>
+
+            <button
+              type="button"
+              className="btn-3d btn-3d--neutral"
+              onClick={onOpenCheatsheet}
+            >
+              <BookMarked size={17} aria-hidden="true" />
+              Chuleta Python ↔ PLC
+            </button>
           </div>
         </div>
 
         <div className="py-hero-card" aria-label="Resumen de avance en Python OT">
           <div className="py-hero-card__code" aria-hidden="true">
-            <span className="py-code-cmt"># Tu primer script industrial</span>
-            <code>voltios = 6.5</code>
-            <code>temp = (voltios / 10) * 100</code>
-            <code>print(f"Horno: {'{temp}'} C")</code>
-            <span className="py-code-out">▶ Horno: 65.0 C</span>
+            <span className="py-code-cmt"># Gemelo Digital conectado a tu código</span>
+            <code>import planta_sim</code>
+            <code>plc = planta_sim.ModbusPLC()</code>
+            <code>robot = planta_sim.RobotCelda()</code>
+            <code>robot.mover(160, 50, 10)</code>
+            <span className="py-code-out">▶ Pieza paletizada · Coil Q1 ON</span>
           </div>
 
           <div className="py-hero-card__progress">
             <div className="py-hero-card__progress-row">
-              <strong>Tu progreso Fase 1</strong>
+              <strong>Tu progreso Python OT</strong>
               <span>
                 {completedCount}/{ALL_PYTHON_LESSONS.length} lecciones ({totalPct}%)
               </span>
@@ -117,19 +162,42 @@ export function PythonCourseView({ progress, onNavigate }: PythonCourseViewProps
         </div>
       </section>
 
-      {/* Step-by-step Modules (P0 to P3) */}
+      {/* Phase 1 / Phase 2 Switcher */}
       <section aria-labelledby="py-path-heading">
         <div className="path-section-head">
           <div>
-            <h2 id="py-path-heading">Fase 1 · Fundamentos de Python para Planta (P0–P3)</h2>
+            <h2 id="py-path-heading">Itinerario Paso a Paso</h2>
             <p style={{ margin: '0.2rem 0 0', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
-              Todas las lecciones están abiertas: puedes seguir el orden recomendado o saltar a practicar cualquier tema.
+              Todas las lecciones están abiertas: sigue el orden guiado o salta directamente a redes y robótica.
             </p>
           </div>
         </div>
 
+        <div className="zone-switcher" role="group" aria-label="Fases del curso Python OT">
+          <button
+            type="button"
+            className={`zone-tab ${activePhase === 1 ? 'zone-tab--active' : ''}`}
+            aria-pressed={activePhase === 1}
+            onClick={() => setActivePhase(1)}
+          >
+            <span>Fase 1 · Desde cero a Planta (P0–P3)</span>
+            <span className="zone-tab__count">16 lecciones</span>
+          </button>
+
+          <button
+            type="button"
+            className={`zone-tab ${activePhase === 2 ? 'zone-tab--active' : ''}`}
+            aria-pressed={activePhase === 2}
+            onClick={() => setActivePhase(2)}
+          >
+            <span>Fase 2 · Redes OT, Robótica y Gemelo Digital (P4–P6)</span>
+            <span className="zone-tab__count">12 lecciones</span>
+            <span className="zone-tab__new">Nuevo</span>
+          </button>
+        </div>
+
         <div className="py-modules-stack">
-          {AVAILABLE_PYTHON_MODULES.map((mod) => {
+          {phaseModules.map((mod) => {
             const modDone = mod.lessons.filter((l) => completedSet.has(l.id)).length;
             const modPct = Math.round((modDone / mod.lessons.length) * 100);
 
@@ -203,24 +271,6 @@ export function PythonCourseView({ progress, onNavigate }: PythonCourseViewProps
               </article>
             );
           })}
-        </div>
-      </section>
-
-      {/* Upcoming Phase 2 Roadmap */}
-      <section className="roadmap-strip" aria-labelledby="py-roadmap-title">
-        <h2 id="py-roadmap-title">Próxima Fase 2 · Python Industrial Avanzado (P4–P6)</h2>
-        <p className="roadmap-strip__sub">
-          En cuanto domines las bases de Fase 1, desbloquearemos los módulos avanzados de comunicaciones y robótica:
-        </p>
-        <div className="roadmap-pills">
-          {upcomingModules.map((mod) => (
-            <div key={mod.id} className="roadmap-item">
-              <span>
-                {mod.code} · {mod.levelLabel}
-              </span>
-              <strong>{mod.title}</strong>
-            </div>
-          ))}
         </div>
       </section>
     </div>
